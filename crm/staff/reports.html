@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reports - Staff CRM</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #fff9fa 0%,
+          #fff0f5 25%,
+          #f0fff0 50%,
+          #e8f5e9 75%,
+          #e0f2e0 100%
+        );
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        color: #1e293b;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        background: linear-gradient(145deg, #ffffff 0%, #fafafa 100%);
+        color: #1e293b;
+        padding: 20px 0;
+        overflow-y: auto;
+        z-index: 1000;
+        box-shadow: 2px 0 20px rgba(255, 182, 193, 0.15);
+        border-right: 1px solid #ffe6eb;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar-header {
+        padding: 0 24px 24px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .sidebar-header h3 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ff6b8b, #6b9b6b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .user-info {
+        padding: 20px 24px;
+        border-bottom: 1px solid #ffe6eb;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(145deg, #ffb6c7, #b4e0b4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e293b;
+        font-size: 24px;
+        box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+      }
+
+      .user-details {
+        flex: 1;
+      }
+
+      .user-name {
+        font-weight: 700;
+        color: #1e293b;
+        font-size: 16px;
+      }
+
+      .user-id {
+        font-size: 12px;
+        color: #ff6b8b;
+        font-weight: 600;
+      }
+
+      .nav-links-container {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .nav-link {
+        color: #334155;
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: all 0.2s;
+        cursor: pointer;
+        border-left: 4px solid transparent;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: #fff1f3;
+        color: #ff6b8b;
+        border-left-color: #ff6b8b;
+      }
+
+      .nav-link i {
+        width: 22px;
+        font-size: 18px;
+        color: #6b9b6b;
+      }
+
+      .nav-link:hover i,
+      .nav-link.active i {
+        color: #ff6b8b;
+      }
+
+      .main-content {
+        margin-left: 280px;
+        padding: 20px;
+      }
+
+      .top-bar {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        padding: 15px 25px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(255, 182, 193, 0.15);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #ffe6eb;
+      }
+
+      .staff-info h4 {
+        margin: 0;
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      .staff-info span {
+        color: #6b9b6b;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .logout-btn {
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1.5px solid #ffd9e0;
+        padding: 8px 22px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .logout-btn:hover {
+        background: #fff1f3;
+        border-color: #ff6b8b;
+      }
+
+      .section-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(5px);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(107, 155, 107, 0.1);
+        border: 1px solid #e6f3e6;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .card-header h5 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0;
+      }
+
+      .card-header h5 i {
+        margin-right: 10px;
+        color: #ff6b8b;
+      }
+
+      .reports-list {
+        max-height: 600px;
+        overflow-y: auto;
+      }
+
+      .report-entry {
+        background: #fff5f7;
+        padding: 18px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+        border-left: 4px solid #6b9b6b;
+      }
+
+      .report-entry .date {
+        color: #ff6b8b;
+        font-weight: 600;
+        font-size: 12px;
+      }
+
+      .report-entry .type {
+        color: #6b9b6b;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-left: 10px;
+      }
+
+      .report-entry .details {
+        color: #334155;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+
+      .report-entry .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 8px;
+        font-size: 12px;
+      }
+
+      .report-entry .stats span {
+        color: #ff6b8b;
+        font-weight: 600;
+      }
+
+      .summary-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .summary-card {
+        background: #fff5f7;
+        padding: 20px;
+        border-radius: 20px;
+        text-align: center;
+        border-left: 4px solid #ff6b8b;
+      }
+
+      .summary-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+      }
+
+      .summary-label {
+        color: #475569;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .mobile-toggle {
+        display: none;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1001;
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1px solid #ffd9e0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          position: fixed;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+        }
+
+        .mobile-toggle {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="mobile-toggle" id="sidebarToggle">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>Staff CRM</h3>
+      </div>
+
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="user-details">
+          <div class="user-name">Loading...</div>
+          <div class="user-id">Loading...</div>
+        </div>
+      </div>
+
+      <div class="nav-links-container">
+        <nav>
+          <a href="dashboard.html" class="nav-link">
+            <i class="fas fa-home"></i> Dashboard
+          </a>
+          <a href="attendance.html" class="nav-link">
+            <i class="fas fa-calendar-check"></i> Staff Attendance
+          </a>
+          <a href="commitment.html" class="nav-link">
+            <i class="fas fa-clock"></i> Commitments
+          </a>
+          <a href="lead.html" class="nav-link">
+            <i class="fas fa-chart-line"></i> Lead Generate
+          </a>
+          <a href="registered.html" class="nav-link">
+            <i class="fas fa-user-graduate"></i> Registered
+          </a>
+          <a href="pending.html" class="nav-link">
+            <i class="fas fa-hourglass-half"></i> Pending
+          </a>
+          <a href="rejected.html" class="nav-link">
+            <i class="fas fa-times-circle"></i> Rejected
+          </a>
+          <a href="courses.html" class="nav-link">
+            <i class="fas fa-book"></i> Courses
+          </a>
+          <a href="trainers.html" class="nav-link">
+            <i class="fas fa-chalkboard-teacher"></i> Trainers
+          </a>
+          <a href="payment.html" class="nav-link">
+            <i class="fas fa-credit-card"></i> Payment Details
+          </a>
+          <a href="reports.html" class="nav-link active">
+            <i class="fas fa-file-alt"></i> View Reports
+          </a>
+          <a href="support.html" class="nav-link">
+            <i class="fab fa-whatsapp"></i> Admin Support
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="staff-info">
+          <h4>Welcome, <span id="staffName">Sarah Johnson</span></h4>
+          <span
+            ><i class="far fa-calendar-alt"></i> <span id="currentDate"></span
+          ></span>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+
+      <!-- Reports Section -->
+      <div class="section-card">
+        <div class="card-header">
+          <h5><i class="fas fa-chart-pie"></i> Reports Summary</h5>
+        </div>
+
+        <div class="summary-cards">
+          <div class="summary-card">
+            <div class="summary-value" id="totalMorningReports">0</div>
+            <div class="summary-label">Morning Reports</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-value" id="totalEveningReports">0</div>
+            <div class="summary-label">Evening Reports</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-value" id="totalConversions">0</div>
+            <div class="summary-label">Total Conversions</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-value" id="totalLeads">0</div>
+            <div class="summary-label">Total Leads</div>
+          </div>
+        </div>
+
+        <div class="card-header">
+          <h5><i class="fas fa-file-alt"></i> All Staff Reports</h5>
+        </div>
+        <div class="reports-list" id="reportsList"></div>
+      </div>
+    </div>
+
+    <script>
+      let morningReports = [
+        {
+          date: "March 9, 2026",
+          plannedVisits: 12,
+          targetConversions: 5,
+          activeLeads: 8,
+          timestamp: "2026-03-09T09:00:00",
+        },
+        {
+          date: "March 8, 2026",
+          plannedVisits: 10,
+          targetConversions: 4,
+          activeLeads: 7,
+          timestamp: "2026-03-08T09:00:00",
+        },
+        {
+          date: "March 7, 2026",
+          plannedVisits: 8,
+          targetConversions: 3,
+          activeLeads: 6,
+          timestamp: "2026-03-07T09:00:00",
+        },
+      ];
+
+      let eveningReports = [
+        {
+          date: "March 9, 2026",
+          visitsCompleted: 3,
+          conversions: 2,
+          newLeads: 4,
+          pending: 2,
+          timestamp: "2026-03-09T18:00:00",
+        },
+        {
+          date: "March 8, 2026",
+          visitsCompleted: 4,
+          conversions: 3,
+          newLeads: 3,
+          pending: 1,
+          timestamp: "2026-03-08T18:00:00",
+        },
+        {
+          date: "March 7, 2026",
+          visitsCompleted: 2,
+          conversions: 1,
+          newLeads: 2,
+          pending: 2,
+          timestamp: "2026-03-07T18:00:00",
+        },
+      ];
+
+      document.addEventListener("DOMContentLoaded", function () {
+        loadUserInfo();
+        updateDateTime();
+        updateReportsList();
+        updateSummary();
+
+        document
+          .getElementById("sidebarToggle")
+          ?.addEventListener("click", function () {
+            document.getElementById("sidebar").classList.toggle("active");
+          });
+      });
+
+      function loadUserInfo() {
+        let staffInfo = localStorage.getItem("loggedInStaff");
+        if (staffInfo) {
+          let staff = JSON.parse(staffInfo);
+          document.querySelector(".user-name").textContent = staff.name;
+          document.querySelector(".user-id").textContent =
+            `Staff ID: ${staff.id}`;
+          document.getElementById("staffName").textContent = staff.name;
+        } else {
+          window.location.href = "index.html";
+        }
+      }
+
+      function updateDateTime() {
+        let now = new Date();
+        document.getElementById("currentDate").textContent =
+          now.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+      }
+
+      function updateSummary() {
+        document.getElementById("totalMorningReports").textContent =
+          morningReports.length;
+        document.getElementById("totalEveningReports").textContent =
+          eveningReports.length;
+
+        let totalConversions = eveningReports.reduce(
+          (sum, report) => sum + report.conversions,
+          0,
+        );
+        document.getElementById("totalConversions").textContent =
+          totalConversions;
+
+        let totalLeads = morningReports.reduce(
+          (sum, report) => sum + report.activeLeads,
+          0,
+        );
+        document.getElementById("totalLeads").textContent = totalLeads;
+      }
+
+      function updateReportsList() {
+        let reportsList = document.getElementById("reportsList");
+        if (!reportsList) return;
+
+        reportsList.innerHTML = "";
+
+        let allReports = [...morningReports, ...eveningReports].sort(
+          (a, b) => new Date(b.timestamp) - new Date(a.timestamp),
+        );
+
+        if (allReports.length === 0) {
+          reportsList.innerHTML =
+            '<div style="text-align: center; color: #475569; padding: 20px;">No reports available</div>';
+          return;
+        }
+
+        allReports.forEach((report) => {
+          let div = document.createElement("div");
+          div.className = "report-entry";
+
+          let type = report.plannedVisits !== undefined ? "Morning" : "Evening";
+          let details = "";
+
+          if (type === "Morning") {
+            details = `
+                        <div class="stats">
+                            <div>Planned Visits: <span>${report.plannedVisits}</span></div>
+                            <div>Target Conversions: <span>${report.targetConversions}</span></div>
+                            <div>Active Leads: <span>${report.activeLeads}</span></div>
+                        </div>
+                    `;
+          } else {
+            details = `
+                        <div class="stats">
+                            <div>Visits Completed: <span>${report.visitsCompleted}</span></div>
+                            <div>Conversions: <span>${report.conversions}</span></div>
+                            <div>New Leads: <span>${report.newLeads}</span></div>
+                            <div>Pending: <span>${report.pending}</span></div>
+                        </div>
+                    `;
+          }
+
+          div.innerHTML = `
+                    <div class="date">${report.date} <span class="type">${type} Report</span></div>
+                    <div class="details">${details}</div>
+                `;
+
+          reportsList.appendChild(div);
+        });
+      }
+
+      function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          localStorage.removeItem("loggedInStaff");
+          window.location.href = "index.html";
+        }
+      }
+    </script>
+  </body>
+</html>

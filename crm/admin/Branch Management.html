@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Branch Manager | Green & Pink Harmony</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #fff5f8 0%, #f0f7f2 100%);
+        min-height: 100vh;
+        padding: 32px 40px;
+      }
+      .app-container {
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+      /* Header - green pink gradient */
+      .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-bottom: 40px;
+        background: linear-gradient(
+          115deg,
+          rgba(44, 122, 77, 0.12) 0%,
+          rgba(232, 106, 146, 0.1) 100%
+        );
+        backdrop-filter: blur(6px);
+        padding: 20px 32px;
+        border-radius: 60px;
+        border: 1px solid rgba(232, 106, 146, 0.3);
+        box-shadow: 0 6px 18px rgba(44, 122, 77, 0.08);
+      }
+      .dashboard-header h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #1e5f3a, #e86a92, #2b7a4b);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        letter-spacing: -0.3px;
+      }
+      .dashboard-header h1 i {
+        background: linear-gradient(145deg, #2c7a4d, #e86a92);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        font-size: 2rem;
+      }
+      /* Light Pink Add Button - elegant */
+      .add-branch-btn {
+        background: linear-gradient(105deg, #ffe4ed 0%, #ffd6e2 100%);
+        border: 1px solid #fbc4d4;
+        padding: 14px 34px;
+        border-radius: 56px;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #b35f7c;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(232, 106, 146, 0.2);
+        letter-spacing: 0.3px;
+      }
+      .add-branch-btn i {
+        color: #dd7a9c;
+        font-size: 1.1rem;
+        transition: 0.2s;
+      }
+      .add-branch-btn:hover {
+        background: linear-gradient(105deg, #ffd9e6 0%, #ffc9d9 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 22px rgba(232, 106, 146, 0.35);
+        border-color: #e86a92;
+        color: #9e4e6e;
+      }
+      .add-branch-btn:hover i {
+        color: #e86a92;
+        transform: scale(1.05);
+      }
+      /* Cards grid - more breathing space */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+        margin-bottom: 48px;
+      }
+      @media (max-width: 1100px) {
+        .cards-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        body {
+          padding: 24px 28px;
+        }
+      }
+      @media (max-width: 680px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .header-row {
+          flex-direction: column;
+          align-items: stretch;
+          text-align: center;
+        }
+      }
+      /* Card styling with green/pink accents */
+      .branch-stat-card {
+        background: #ffffff;
+        border-radius: 32px;
+        padding: 28px 26px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border: 1px solid rgba(232, 106, 146, 0.2);
+        box-shadow:
+          0 10px 24px rgba(0, 0, 0, 0.04),
+          0 2px 6px rgba(232, 106, 146, 0.08);
+      }
+      .branch-stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow:
+          0 24px 40px -14px rgba(232, 106, 146, 0.4),
+          0 12px 20px rgba(44, 122, 77, 0.1);
+        border-color: #f0b6ca;
+        background: #fefefd;
+      }
+      .card-icon {
+        font-size: 2.4rem;
+        background: linear-gradient(135deg, #2f8b57, #e86a92);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        margin-bottom: 18px;
+      }
+      .branch-stat-card h2 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: #1e5631;
+        letter-spacing: -0.3px;
+        margin-bottom: 8px;
+      }
+      .branch-stat-card p {
+        color: #5a6e5f;
+        font-weight: 500;
+        margin-top: 12px;
+        font-size: 0.92rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .stat-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: #e86a92;
+        margin-top: 16px;
+        background: #fff0f5;
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 40px;
+        border: 1px solid #ffe0ea;
+      }
+      /* Detail panel - refined spacing */
+      .branch-detail-panel {
+        background: white;
+        border-radius: 40px;
+        margin-top: 32px;
+        border: 1px solid #f3d5e2;
+        box-shadow: 0 16px 32px rgba(90, 70, 75, 0.1);
+        overflow: hidden;
+      }
+      .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 28px 36px;
+        background: linear-gradient(135deg, #fff8fb 0%, #fef3f7 100%);
+        border-bottom: 2px solid #fadce8;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .detail-header h3 {
+        font-size: 1.7rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #1c673f, #e86a92);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .close-detail {
+        background: #ffffff;
+        border: 1px solid #f7cdde;
+        padding: 10px 28px;
+        border-radius: 48px;
+        font-weight: 600;
+        color: #c27795;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 0.9rem;
+      }
+      .close-detail:hover {
+        background: #ffeef4;
+        border-color: #e86a92;
+        color: #a65172;
+        transform: scale(0.97);
+      }
+      .form-details-container {
+        padding: 32px 36px 36px;
+      }
+      .form-section {
+        margin-bottom: 38px;
+        background: #fefcfd;
+        border-radius: 28px;
+        border: 1px solid #fae4ef;
+        overflow: hidden;
+      }
+      .section-title {
+        background: linear-gradient(95deg, #fbf3f7, #fff7fa);
+        padding: 18px 28px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #2a7850;
+        border-bottom: 1px solid #f3dee9;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .info-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 32px;
+        padding: 28px;
+      }
+      .info-field {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        flex-wrap: wrap;
+        border-bottom: 1px dashed #f2dfe8;
+        padding-bottom: 14px;
+      }
+      .info-field .field-label {
+        font-weight: 700;
+        color: #dc8aaa;
+        min-width: 145px;
+        font-size: 0.9rem;
+      }
+      .info-field .field-value {
+        color: #2a5a3c;
+        font-weight: 500;
+        flex: 1;
+        font-size: 0.96rem;
+        word-break: break-word;
+      }
+      .staff-table-wrapper,
+      .trainer-table-wrapper {
+        padding: 0 28px 28px 28px;
+        overflow-x: auto;
+      }
+      .staff-table,
+      .trainer-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        margin-bottom: 6px;
+      }
+      .staff-table th,
+      .trainer-table th {
+        background: #f8eef3;
+        color: #2a7850;
+        font-weight: 700;
+        padding: 16px 14px;
+        text-align: left;
+        font-size: 0.85rem;
+      }
+      .staff-table td,
+      .trainer-table td {
+        padding: 14px 14px;
+        border-bottom: 1px solid #f8e4ef;
+        color: #41634e;
+        font-size: 0.9rem;
+      }
+      .staff-table tr:hover,
+      .trainer-table tr:hover {
+        background: #fffafc;
+      }
+      .two-col-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 28px;
+        margin-bottom: 28px;
+      }
+      .all-branches-form {
+        padding: 24px 28px 32px;
+      }
+      .branch-item-card {
+        background: #ffffff;
+        border-radius: 28px;
+        margin-bottom: 32px;
+        border: 1px solid #f5deea;
+        transition: 0.2s;
+      }
+      .branch-item-header {
+        background: linear-gradient(95deg, #fcf5f9, #ffffff);
+        padding: 18px 28px;
+        border-bottom: 1px solid #f5deea;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #2a7850;
+      }
+      .branch-item-body {
+        padding: 24px 28px;
+      }
+      @media (max-width: 680px) {
+        .info-form-grid,
+        .two-col-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-details-container {
+          padding: 20px;
+        }
+        .detail-header {
+          padding: 20px 24px;
+        }
+        .section-title {
+          padding: 14px 20px;
+        }
+      }
+      /* Modal with green/pink vibe */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(34, 58, 44, 0.7);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        visibility: hidden;
+        opacity: 0;
+        transition: 0.25s;
+      }
+      .modal-overlay.active {
+        visibility: visible;
+        opacity: 1;
+      }
+      .modal-container {
+        background: white;
+        width: 90%;
+        max-width: 860px;
+        max-height: 88vh;
+        overflow-y: auto;
+        border-radius: 52px;
+        padding: 32px 40px 40px;
+        box-shadow: 0 32px 52px rgba(140, 80, 95, 0.3);
+        border: 1px solid #ffd9e6;
+      }
+      .modal-container h2 {
+        background: linear-gradient(115deg, #236b46, #e86a92);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        margin-bottom: 28px;
+        font-weight: 800;
+        font-size: 1.85rem;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 30px;
+      }
+      .full-width {
+        grid-column: span 2;
+      }
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .form-field label {
+        font-weight: 600;
+        color: #c7688a;
+        font-size: 0.85rem;
+        letter-spacing: 0.3px;
+      }
+      .form-field input,
+      .form-field textarea {
+        padding: 13px 18px;
+        border-radius: 36px;
+        border: 1.5px solid #f0d2df;
+        background: #ffffff;
+        font-size: 0.9rem;
+        transition: 0.2s;
+      }
+      .form-field input:focus,
+      .form-field textarea:focus {
+        outline: none;
+        border-color: #e86a92;
+        box-shadow: 0 0 0 3px rgba(232, 106, 146, 0.2);
+      }
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 20px;
+        margin-top: 36px;
+      }
+      .btn-submit,
+      .btn-cancel {
+        padding: 12px 30px;
+        border-radius: 48px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: 0.2s;
+      }
+      .btn-submit {
+        background: linear-gradient(115deg, #2c7a4d, #e86a92);
+        color: white;
+        box-shadow: 0 6px 14px rgba(232, 106, 146, 0.3);
+      }
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(232, 106, 146, 0.4);
+      }
+      .btn-cancel {
+        background: #fff0f5;
+        color: #c27795;
+        border: 1px solid #fad0df;
+      }
+      .btn-cancel:hover {
+        background: #ffe6ef;
+        color: #aa5e7e;
+      }
+      .badge-trainer {
+        background: #eef4ea;
+        color: #2c7a4d;
+        font-size: 0.7rem;
+        padding: 3px 12px;
+        border-radius: 40px;
+        margin-left: 10px;
+        font-weight: 600;
+      }
+      /* extra spacing for all content */
+      .branch-item-body .staff-table-wrapper,
+      .branch-item-body .trainer-table-wrapper {
+        padding: 0;
+        margin-top: 12px;
+      }
+      .branch-item-body .staff-table,
+      .branch-item-body .trainer-table {
+        margin-bottom: 16px;
+      }
+      .two-col-grid .info-field {
+        padding-bottom: 10px;
+      }
+      .detail-header h3 i {
+        color: #e86a92;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="header-row">
+        <div class="dashboard-header">
+          <h1><i class="fas fa-building"></i> Branch Management</h1>
+        </div>
+        <button class="add-branch-btn" id="openAddBranchBtn">
+          <i class="fas fa-plus-circle"></i> <span>Add New Branch</span>
+        </button>
+      </div>
+      <div class="cards-grid" id="statsCardsGrid"></div>
+      <div id="branchDetailContainer"></div>
+    </div>
+
+    <!-- Modal Add Branch -->
+    <div id="branchModal" class="modal-overlay">
+      <div class="modal-container">
+        <h2><i class="fas fa-building"></i> Register New Branch</h2>
+        <form id="newBranchForm">
+          <div class="form-grid">
+            <div class="form-field full-width">
+              <label>Branch Name *</label>
+              <input
+                type="text"
+                id="branchName"
+                placeholder="e.g. Riverside Centre"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label>Branch Code</label>
+              <input type="text" id="branchCode" placeholder="BR-009" />
+            </div>
+            <div class="form-field">
+              <label>Established Year</label>
+              <input type="number" id="estYear" placeholder="2024" />
+            </div>
+            <div class="form-field">
+              <label>Address Line *</label>
+              <input
+                type="text"
+                id="address1"
+                placeholder="Street, Area"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label>City *</label>
+              <input type="text" id="city" placeholder="Mumbai" required />
+            </div>
+            <div class="form-field">
+              <label>State</label>
+              <input type="text" id="state" value="Maharashtra" />
+            </div>
+            <div class="form-field">
+              <label>Pincode</label>
+              <input type="text" id="pincode" placeholder="400001" />
+            </div>
+            <div class="form-field">
+              <label>Phone Number *</label>
+              <input
+                type="tel"
+                id="phone"
+                placeholder="+91 9876543210"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label>Email ID</label>
+              <input type="email" id="email" placeholder="branch@example.com" />
+            </div>
+            <div class="form-field">
+              <label>Branch Manager</label>
+              <input type="text" id="manager" placeholder="Full name" />
+            </div>
+            <div class="form-field">
+              <label>Total Staff Count</label>
+              <input type="number" id="staffCount" value="4" />
+            </div>
+            <div class="form-field">
+              <label>Current Students</label>
+              <input type="number" id="studentsCount" value="20" />
+            </div>
+            <div class="form-field">
+              <label>Monthly Revenue (₹)</label>
+              <input type="text" id="revenue" placeholder="e.g. 1,20,000" />
+            </div>
+            <div class="form-field full-width">
+              <label>Additional Notes / Facilities</label>
+              <textarea
+                rows="2"
+                id="facilities"
+                placeholder="Smart classrooms, parking, etc."
+              ></textarea>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" id="closeModalBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-save"></i> Create Branch
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Branch Data with trainers
+      let branches = [
+        {
+          id: 1,
+          name: "Downtown Branch",
+          code: "DT-101",
+          established: 2018,
+          address: "Main Street, City Center",
+          city: "Metropolis",
+          state: "California",
+          pincode: "400001",
+          phone: "+91 98765 43210",
+          email: "downtown@branch.com",
+          manager: "Riya Mehta",
+          staffCount: 4,
+          students: 45,
+          revenue: "₹1.85 Lakh",
+          facilities: "24/7 access, cafeteria, library, smart boards",
+          staffDetails: [
+            {
+              name: "Arjun Singh",
+              role: "Senior Instructor",
+              experience: "8 yrs",
+              contact: "9876512345",
+            },
+            {
+              name: "Neha Verma",
+              role: "Academic Coordinator",
+              experience: "5 yrs",
+              contact: "9876512346",
+            },
+            {
+              name: "Karthik Iyer",
+              role: "Marketing Head",
+              experience: "4 yrs",
+              contact: "9876512347",
+            },
+            {
+              name: "Meera Nair",
+              role: "Admin Lead",
+              experience: "6 yrs",
+              contact: "9876512348",
+            },
+          ],
+          trainers: [
+            {
+              name: "Dr. Sneha Patil",
+              specialization: "Full Stack Development",
+              certification: "AWS Certified",
+              experience: "9 yrs",
+              coursesHandled: "MERN, Python, DevOps",
+              contact: "9988001122",
+            },
+            {
+              name: "Rahul Khanna",
+              specialization: "Data Science & AI",
+              certification: "TensorFlow Certified",
+              experience: "6 yrs",
+              coursesHandled: "ML, Deep Learning, NLP",
+              contact: "9988001133",
+            },
+            {
+              name: "Meera Iyengar",
+              specialization: "UI/UX & Frontend",
+              certification: "Google UX Design",
+              experience: "5 yrs",
+              coursesHandled: "React, Figma, Angular",
+              contact: "9988001144",
+            },
+          ],
+        },
+        {
+          id: 2,
+          name: "Northside Campus",
+          code: "NS-202",
+          established: 2020,
+          address: "North Avenue, Sector 12",
+          city: "Northwood",
+          state: "Texas",
+          pincode: "110045",
+          phone: "+91 98765 43211",
+          email: "north@branch.com",
+          manager: "Vikram Seth",
+          staffCount: 4,
+          students: 38,
+          revenue: "₹1.68 Lakh",
+          facilities: "Sports complex, transport facility, modern library",
+          staffDetails: [
+            {
+              name: "Anjali Desai",
+              role: "Head of Operations",
+              experience: "7 yrs",
+              contact: "9988776655",
+            },
+            {
+              name: "Rohit Nair",
+              role: "Senior Faculty",
+              experience: "5 yrs",
+              contact: "9988776656",
+            },
+            {
+              name: "Pooja Mishra",
+              role: "Student Coordinator",
+              experience: "3 yrs",
+              contact: "9988776657",
+            },
+            {
+              name: "Kunal Joshi",
+              role: "IT Support",
+              experience: "2 yrs",
+              contact: "9988776658",
+            },
+          ],
+          trainers: [
+            {
+              name: "Amit Sharma",
+              specialization: "Cybersecurity",
+              certification: "CEH, CISSP",
+              experience: "10 yrs",
+              coursesHandled: "Network Security, Ethical Hacking",
+              contact: "9911223344",
+            },
+            {
+              name: "Swati Bansal",
+              specialization: "Cloud Computing",
+              certification: "Azure Solutions Architect",
+              experience: "7 yrs",
+              coursesHandled: "AWS, Azure, GCP",
+              contact: "9911223355",
+            },
+          ],
+        },
+        {
+          id: 3,
+          name: "West End Hub",
+          code: "WE-303",
+          established: 2021,
+          address: "Westside Plaza, Link Road",
+          city: "Westown",
+          state: "Arizona",
+          pincode: "400062",
+          phone: "+91 98765 43212",
+          email: "westend@branch.com",
+          manager: "Simran Kaur",
+          staffCount: 4,
+          students: 29,
+          revenue: "₹1.25 Lakh",
+          facilities: "Modern labs, co-working lounge, rooftop garden",
+          staffDetails: [
+            {
+              name: "Alok Ranjan",
+              role: "Faculty Lead",
+              experience: "4 yrs",
+              contact: "8877665544",
+            },
+            {
+              name: "Divya Gupta",
+              role: "Placement Officer",
+              experience: "3 yrs",
+              contact: "8877665545",
+            },
+            {
+              name: "Tanvi Shah",
+              role: "Admin Executive",
+              experience: "2 yrs",
+              contact: "8877665546",
+            },
+            {
+              name: "Rohan Malhotra",
+              role: "Career Counselor",
+              experience: "3 yrs",
+              contact: "8877665547",
+            },
+          ],
+          trainers: [
+            {
+              name: "Vikram Jadhav",
+              specialization: "Mobile App Dev",
+              certification: "Flutter Certified",
+              experience: "5 yrs",
+              coursesHandled: "Flutter, Kotlin, iOS",
+              contact: "9000011122",
+            },
+            {
+              name: "Neha Srinivas",
+              specialization: "Digital Marketing",
+              certification: "Google Ads Certified",
+              experience: "4 yrs",
+              coursesHandled: "SEO, Social Media, Analytics",
+              contact: "9000011133",
+            },
+            {
+              name: "Pranav Deshmukh",
+              specialization: "Blockchain",
+              certification: "Ethereum Developer",
+              experience: "3 yrs",
+              coursesHandled: "Solidity, Web3, Smart Contracts",
+              contact: "9000011144",
+            },
+          ],
+        },
+      ];
+      let nextId = 4;
+
+      function renderSummaryCards() {
+        const totalBranches = branches.length;
+        const totalStaff = branches.reduce((s, b) => s + b.staffCount, 0);
+        const totalStudents = branches.reduce((s, b) => s + b.students, 0);
+        const totalTrainers = branches.reduce(
+          (s, b) => s + (b.trainers?.length || 0),
+          0,
+        );
+        const totalRevenueSum = branches.reduce((s, b) => {
+          let val = b.revenue.replace(/[^0-9.-]/g, "");
+          let num = parseFloat(val);
+          return s + (isNaN(num) ? 0 : num);
+        }, 0);
+        const formattedRevenue = totalRevenueSum
+          ? `₹${(totalRevenueSum / 100000).toFixed(2)} Lakh`
+          : "₹0 Lakh";
+        const allCard = `<div class="branch-stat-card" data-card-type="all"><div class="card-icon"><i class="fas fa-chalkboard-user"></i></div><h2>${totalBranches} Branches</h2><p><i class="fas fa-users"></i> ${totalStaff} Staff &nbsp;|&nbsp; <i class="fas fa-chalkboard"></i> ${totalTrainers} Trainers</p><div class="stat-label">🎓 ${totalStudents} Students | ${formattedRevenue}</div><p style="font-size:0.7rem; margin-top:12px;">Click for all details</p></div>`;
+        let indCards = "";
+        branches.forEach((b) => {
+          indCards += `<div class="branch-stat-card" data-card-type="branch" data-branch-id="${b.id}"><div class="card-icon"><i class="fas fa-store"></i></div><h2>${b.name}</h2><p><i class="fas fa-user-tie"></i> ${b.staffCount} Staff | 🎓 ${b.students} Students | 🧑‍🏫 ${b.trainers?.length || 0} Trainers</p><div class="stat-label">💰 ${b.revenue}</div><p><i class="fas fa-map-marker-alt"></i> ${b.city}</p></div>`;
+        });
+        document.getElementById("statsCardsGrid").innerHTML =
+          allCard + indCards;
+        document.querySelectorAll(".branch-stat-card").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (card.getAttribute("data-card-type") === "all")
+              showAllBranchesFormStyle();
+            else {
+              const id = parseInt(card.getAttribute("data-branch-id"));
+              const branch = branches.find((b) => b.id === id);
+              if (branch) showBranchDetailsFormStyle(branch);
+            }
+          });
+        });
+      }
+
+      function showBranchDetailsFormStyle(branch) {
+        const staffRows = branch.staffDetails
+          .map(
+            (s) =>
+              `<tr><td><i class="fas fa-user-circle"></i> ${s.name}</td><td>${s.role}</td><td>${s.experience}</td><td>${s.contact}</td></tr>`,
+          )
+          .join("");
+        const trainerRows = branch.trainers?.length
+          ? branch.trainers
+              .map(
+                (t) =>
+                  `<tr><td><i class="fas fa-chalkboard-teacher"></i> ${t.name}</td><td>${t.specialization}</td><td>${t.certification || "—"}</td><td>${t.experience}</td><td>${t.coursesHandled || "—"}</td><td>${t.contact}</td></tr>`,
+              )
+              .join("")
+          : `<tr><td colspan="6" style="text-align:center;">No dedicated trainers assigned yet</td></tr>`;
+        const html = `
+      <div class="branch-detail-panel">
+        <div class="detail-header"><h3><i class="fas fa-code-branch"></i> ${branch.name} <span style="font-size:0.85rem; background:#ffeef4; padding:5px 16px; border-radius:40px;">${branch.code || "—"}</span></h3><button class="close-detail" id="closeDetailBtn"><i class="fas fa-times"></i> Close Panel</button></div>
+        <div class="form-details-container">
+          <div class="form-section"><div class="section-title"><i class="fas fa-building"></i> Branch Information</div><div class="info-form-grid">
+            <div class="info-field"><span class="field-label"><i class="fas fa-tag"></i> Branch Code:</span><span class="field-value">${branch.code || "—"}</span></div>
+            <div class="info-field"><span class="field-label"><i class="fas fa-calendar"></i> Established:</span><span class="field-value">${branch.established || "—"}</span></div>
+            <div class="info-field"><span class="field-label"><i class="fas fa-map-pin"></i> Address:</span><span class="field-value">${branch.address}, ${branch.city}, ${branch.state} - ${branch.pincode}</span></div>
+            <div class="info-field"><span class="field-label"><i class="fas fa-phone-alt"></i> Phone:</span><span class="field-value">${branch.phone}</span></div>
+            <div class="info-field"><span class="field-label"><i class="fas fa-envelope"></i> Email:</span><span class="field-value">${branch.email || "—"}</span></div>
+            <div class="info-field"><span class="field-label"><i class="fas fa-user-tie"></i> Manager:</span><span class="field-value">${branch.manager || "—"}</span></div>
+            <div class="info-field"><span class="field-label"><i class="fas fa-users"></i> Staff Strength:</span><span class="field-value">${branch.staffCount} members</span></div>
+            <div class="info-field"><span class="field-label"><i class="fas fa-graduation-cap"></i> Students:</span><span class="field-value">${branch.students} enrolled</span></div>
+            <div class="info-field"><span class="field-label"><i class="fas fa-rupee-sign"></i> Revenue:</span><span class="field-value">${branch.revenue}</span></div>
+            <div class="info-field"><span class="field-label"><i class="fas fa-wifi"></i> Facilities:</span><span class="field-value">${branch.facilities || "Standard"}</span></div>
+          </div></div>
+          <div class="form-section staff-section"><div class="section-title"><i class="fas fa-user-friends"></i> Staff Members (${branch.staffDetails.length})</div><div class="staff-table-wrapper"><table class="staff-table"><thead><tr><th>Full Name</th><th>Designation</th><th>Experience</th><th>Contact</th></tr></thead><tbody>${staffRows}</tbody></table></div></div>
+          <div class="form-section staff-section"><div class="section-title"><i class="fas fa-chalkboard-teacher"></i> Expert Trainers (${branch.trainers?.length || 0}) <span class="badge-trainer">Specialized faculty</span></div><div class="trainer-table-wrapper"><table class="trainer-table"><thead><tr><th>Trainer Name</th><th>Specialization</th><th>Certification</th><th>Experience</th><th>Courses Handled</th><th>Contact</th></tr></thead><tbody>${trainerRows}</tbody></table></div></div>
+        </div>
+      </div>`;
+        document.getElementById("branchDetailContainer").innerHTML = html;
+        document
+          .getElementById("closeDetailBtn")
+          ?.addEventListener(
+            "click",
+            () =>
+              (document.getElementById("branchDetailContainer").innerHTML = ""),
+          );
+      }
+
+      function showAllBranchesFormStyle() {
+        let allHtml = `<div class="branch-detail-panel"><div class="detail-header"><h3><i class="fas fa-globe-americas"></i> All Branches Overview</h3><button class="close-detail" id="closeDetailBtn"><i class="fas fa-times"></i> Close</button></div><div class="all-branches-form">`;
+        branches.forEach((br) => {
+          const staffRows = br.staffDetails
+            .map(
+              (s) =>
+                `<tr><td>${s.name}</td><td>${s.role}</td><td>${s.experience}</td><td>${s.contact}</td></tr>`,
+            )
+            .join("");
+          const trainerRows = br.trainers?.length
+            ? br.trainers
+                .map(
+                  (t) =>
+                    `<tr><td>${t.name}</td><td>${t.specialization}</td><td>${t.certification || "—"}</td><td>${t.experience}</td><td>${t.coursesHandled || "—"}</td><td>${t.contact}</td></tr>`,
+                )
+                .join("")
+            : `<tr><td colspan="6" style="text-align:center;">No trainers assigned</td></tr>`;
+          allHtml += `<div class="branch-item-card"><div class="branch-item-header"><i class="fas fa-building"></i> ${br.name} <span style="font-size:0.8rem; background:#ffeef4; padding:3px 14px; border-radius:30px;">${br.code || "—"}</span></div><div class="branch-item-body"><div class="two-col-grid">
+        <div class="info-field"><span class="field-label">📍 Address:</span><span class="field-value">${br.address}, ${br.city}</span></div>
+        <div class="info-field"><span class="field-label">📞 Phone:</span><span class="field-value">${br.phone}</span></div>
+        <div class="info-field"><span class="field-label">👨‍💼 Manager:</span><span class="field-value">${br.manager || "—"}</span></div>
+        <div class="info-field"><span class="field-label">👥 Staff/Trainers:</span><span class="field-value">${br.staffCount} staff | ${br.trainers?.length || 0} trainers</span></div>
+        <div class="info-field"><span class="field-label">💰 Revenue:</span><span class="field-value">${br.revenue}</span></div>
+        <div class="info-field"><span class="field-label">📧 Email:</span><span class="field-value">${br.email || "—"}</span></div>
+      </div><div style="margin-top: 18px;"><strong><i class="fas fa-users"></i> Staff Members:</strong></div><div class="staff-table-wrapper" style="padding:0 0 12px 0;"><table class="staff-table"><thead> <tr><th>Name</th><th>Role</th><th>Experience</th><th>Contact</th></tr> </thead><tbody>${staffRows}</tbody></table></div>
+      <div style="margin-top: 14px;"><strong><i class="fas fa-chalkboard-teacher"></i> Trainers & Specialists:</strong></div><div class="trainer-table-wrapper" style="padding:0 0 12px 0;"><table class="trainer-table"><thead> <tr><th>Name</th><th>Specialization</th><th>Certification</th><th>Experience</th><th>Courses Handled</th><th>Contact</th></tr> </thead><tbody>${trainerRows}</tbody></table></div></div></div>`;
+        });
+        allHtml += `</div></div>`;
+        document.getElementById("branchDetailContainer").innerHTML = allHtml;
+        document
+          .getElementById("closeDetailBtn")
+          ?.addEventListener(
+            "click",
+            () =>
+              (document.getElementById("branchDetailContainer").innerHTML = ""),
+          );
+      }
+
+      function addNewBranch(formData) {
+        const newId = nextId++;
+        const staffNum = parseInt(formData.staffCount) || 4;
+        let newStaff = [];
+        for (let i = 1; i <= Math.min(staffNum, 6); i++) {
+          newStaff.push({
+            name: `Staff ${i}`,
+            role:
+              i === 1 ? "Coordinator" : i === 2 ? "Senior Faculty" : "Faculty",
+            experience: `${1 + (i % 3)} yrs`,
+            contact: `90000${i}00`,
+          });
+        }
+        if (!newStaff.length)
+          newStaff = [
+            {
+              name: "New Staff",
+              role: "General",
+              experience: "1 yr",
+              contact: "000000",
+            },
+          ];
+        const defaultTrainers = [
+          {
+            name: "Prof. Aditya Joshi",
+            specialization: "Full Stack & AI",
+            certification: "Oracle Certified",
+            experience: "7 yrs",
+            coursesHandled: "Java, Spring Boot, React",
+            contact: "9988776601",
+          },
+          {
+            name: "Ms. Kavita Reddy",
+            specialization: "Data Analytics",
+            certification: "Microsoft Certified",
+            experience: "5 yrs",
+            coursesHandled: "Power BI, SQL, Tableau",
+            contact: "9988776602",
+          },
+        ];
+        const newBranch = {
+          id: newId,
+          name: formData.name,
+          code: formData.code || `BR-${newId}`,
+          established: formData.estYear ? parseInt(formData.estYear) : 2025,
+          address: formData.address1,
+          city: formData.city,
+          state: formData.state || "Not specified",
+          pincode: formData.pincode || "NA",
+          phone: formData.phone,
+          email: formData.email || "branch@mail.com",
+          manager: formData.manager || "To be assigned",
+          staffCount: staffNum,
+          students: parseInt(formData.studentsCount) || 0,
+          revenue: formData.revenue ? `₹${formData.revenue}` : "₹0",
+          facilities: formData.facilities || "Standard amenities",
+          staffDetails: newStaff,
+          trainers: defaultTrainers,
+        };
+        branches.push(newBranch);
+        renderSummaryCards();
+        showBranchDetailsFormStyle(newBranch);
+      }
+
+      const modal = document.getElementById("branchModal"),
+        openBtn = document.getElementById("openAddBranchBtn"),
+        closeModalBtn = document.getElementById("closeModalBtn"),
+        form = document.getElementById("newBranchForm");
+      function resetForm() {
+        document.getElementById("branchName").value = "";
+        document.getElementById("branchCode").value = "";
+        document.getElementById("estYear").value = "";
+        document.getElementById("address1").value = "";
+        document.getElementById("city").value = "";
+        document.getElementById("state").value = "Maharashtra";
+        document.getElementById("pincode").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("manager").value = "";
+        document.getElementById("staffCount").value = "4";
+        document.getElementById("studentsCount").value = "20";
+        document.getElementById("revenue").value = "";
+        document.getElementById("facilities").value = "";
+      }
+      openBtn.addEventListener("click", () => {
+        resetForm();
+        modal.classList.add("active");
+      });
+      function closeModal() {
+        modal.classList.remove("active");
+      }
+      closeModalBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const formData = {
+          name: document.getElementById("branchName").value.trim(),
+          code: document.getElementById("branchCode").value.trim(),
+          estYear: document.getElementById("estYear").value.trim(),
+          address1: document.getElementById("address1").value.trim(),
+          city: document.getElementById("city").value.trim(),
+          state: document.getElementById("state").value.trim(),
+          pincode: document.getElementById("pincode").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          manager: document.getElementById("manager").value.trim(),
+          staffCount: document.getElementById("staffCount").value,
+          studentsCount: document.getElementById("studentsCount").value,
+          revenue: document.getElementById("revenue").value.trim(),
+          facilities: document.getElementById("facilities").value.trim(),
+        };
+        if (
+          !formData.name ||
+          !formData.address1 ||
+          !formData.city ||
+          !formData.phone
+        ) {
+          alert("Please fill Branch Name, Address, City and Phone");
+          return;
+        }
+        addNewBranch(formData);
+        closeModal();
+      });
+      renderSummaryCards();
+    </script>
+  </body>
+</html>

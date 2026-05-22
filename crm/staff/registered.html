@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registered Students - Staff CRM</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #fff9fa 0%,
+          #fff0f5 25%,
+          #f0fff0 50%,
+          #e8f5e9 75%,
+          #e0f2e0 100%
+        );
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        color: #1e293b;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        background: linear-gradient(145deg, #ffffff 0%, #fafafa 100%);
+        color: #1e293b;
+        padding: 20px 0;
+        overflow-y: auto;
+        z-index: 1000;
+        box-shadow: 2px 0 20px rgba(255, 182, 193, 0.15);
+        border-right: 1px solid #ffe6eb;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar-header {
+        padding: 0 24px 24px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .sidebar-header h3 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ff6b8b, #6b9b6b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .user-info {
+        padding: 20px 24px;
+        border-bottom: 1px solid #ffe6eb;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(145deg, #ffb6c7, #b4e0b4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e293b;
+        font-size: 24px;
+        box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+      }
+
+      .user-details {
+        flex: 1;
+      }
+
+      .user-name {
+        font-weight: 700;
+        color: #1e293b;
+        font-size: 16px;
+      }
+
+      .user-id {
+        font-size: 12px;
+        color: #ff6b8b;
+        font-weight: 600;
+      }
+
+      .nav-links-container {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .nav-link {
+        color: #334155;
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: all 0.2s;
+        cursor: pointer;
+        border-left: 4px solid transparent;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: #fff1f3;
+        color: #ff6b8b;
+        border-left-color: #ff6b8b;
+      }
+
+      .nav-link i {
+        width: 22px;
+        font-size: 18px;
+        color: #6b9b6b;
+      }
+
+      .nav-link:hover i,
+      .nav-link.active i {
+        color: #ff6b8b;
+      }
+
+      .main-content {
+        margin-left: 280px;
+        padding: 20px;
+      }
+
+      .top-bar {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        padding: 15px 25px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(255, 182, 193, 0.15);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #ffe6eb;
+      }
+
+      .staff-info h4 {
+        margin: 0;
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      .staff-info span {
+        color: #6b9b6b;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .logout-btn {
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1.5px solid #ffd9e0;
+        padding: 8px 22px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .logout-btn:hover {
+        background: #fff1f3;
+        border-color: #ff6b8b;
+      }
+
+      .section-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(5px);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(107, 155, 107, 0.1);
+        border: 1px solid #e6f3e6;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #ffe6eb;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .card-header h5 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0;
+      }
+
+      .card-header h5 i {
+        margin-right: 10px;
+        color: #ff6b8b;
+      }
+
+      .search-box {
+        margin-bottom: 20px;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 14px 20px;
+        border: 1.5px solid #ffe6eb;
+        border-radius: 40px;
+        font-size: 14px;
+        background: #ffffff;
+        color: #1e293b;
+        transition: all 0.2s;
+      }
+
+      .search-box input:focus {
+        outline: none;
+        border-color: #ffb6c7;
+        box-shadow: 0 0 0 3px rgba(255, 182, 199, 0.2);
+      }
+
+      .search-box i {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #ff6b8b;
+      }
+
+      .search-wrapper {
+        position: relative;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 40px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 600;
+      }
+
+      .btn-primary {
+        background: #ff6b8b;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #ff4d6d;
+        transform: scale(0.98);
+      }
+
+      .btn-success {
+        background: #6b9b6b;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background: #5a835a;
+        transform: scale(0.98);
+      }
+
+      .btn-danger {
+        background: #dc3545;
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background: #bb2d3b;
+        transform: scale(0.98);
+      }
+
+      .btn-info-custom {
+        background: #0dcaf0;
+        color: white;
+      }
+      .btn-info-custom:hover {
+        background: #0bb5d8;
+      }
+
+      .table-responsive {
+        overflow-x: auto;
+        border-radius: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #fff5f7;
+        padding: 16px 16px;
+        text-align: left;
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 13px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      tr:hover {
+        background: #fffafb;
+      }
+
+      .action-btn {
+        padding: 6px 12px;
+        margin: 0 3px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .action-btn.edit {
+        background: #fff1f3;
+        color: #ff6b8b;
+      }
+
+      .action-btn.delete {
+        background: #fee2e5;
+        color: #e63946;
+      }
+
+      .action-btn.payment {
+        background: #e6f3e6;
+        color: #2d6a4f;
+      }
+
+      .action-btn.receipt {
+        background: #e1f5fe;
+        color: #0277bd;
+      }
+
+      .action-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(0.95);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .student-id-badge {
+        background: #fff1f3;
+        color: #ff6b8b;
+        padding: 4px 8px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+      }
+
+      .mobile-toggle {
+        display: none;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1001;
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1px solid #ffd9e0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 182, 193, 0.3);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 28px;
+        width: 90%;
+        max-width: 800px;
+        max-height: 90vh;
+        overflow-y: auto;
+        border: 2px solid #ffe6eb;
+        box-shadow: 0 20px 60px rgba(255, 107, 139, 0.15);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .modal-header h3 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: #94a3b8;
+      }
+
+      .close-btn:hover {
+        color: #ff6b8b;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #334155;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1.5px solid #ffe6eb;
+        border-radius: 12px;
+        font-size: 14px;
+        background: #ffffff;
+        color: #1e293b;
+        transition: all 0.2s;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: #ffb6c7;
+        box-shadow: 0 0 0 3px rgba(255, 182, 199, 0.2);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .btn-group .btn {
+        flex: 1;
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 40px;
+        color: #64748b;
+      }
+
+      .fee-summary-box {
+        background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        border-radius: 20px;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 5px solid #6b9b6b;
+      }
+
+      .receipt-card {
+        background: #fffef7;
+        border: 1px solid #e0e7ff;
+        border-radius: 20px;
+        padding: 20px;
+        margin-top: 20px;
+        font-family: monospace;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          position: fixed;
+        }
+        .sidebar.active {
+          transform: translateX(0);
+        }
+        .main-content {
+          margin-left: 0;
+        }
+        .mobile-toggle {
+          display: block;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="mobile-toggle" id="sidebarToggle">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header"><h3>Staff CRM</h3></div>
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar"><i class="fas fa-user"></i></div>
+        <div class="user-details">
+          <div class="user-name">Loading...</div>
+          <div class="user-id">Loading...</div>
+        </div>
+      </div>
+      <div class="nav-links-container">
+        <nav>
+          <a href="dashboard.html" class="nav-link"
+            ><i class="fas fa-home"></i> Dashboard</a
+          >
+          <a href="attendance.html" class="nav-link"
+            ><i class="fas fa-calendar-check"></i> Staff Attendance</a
+          >
+          <a href="commitment.html" class="nav-link"
+            ><i class="fas fa-clock"></i> Commitments</a
+          >
+          <a href="lead.html" class="nav-link"
+            ><i class="fas fa-chart-line"></i> Lead Generate</a
+          >
+          <a href="registered.html" class="nav-link active"
+            ><i class="fas fa-user-graduate"></i> Registered</a
+          >
+          <a href="pending.html" class="nav-link"
+            ><i class="fas fa-hourglass-half"></i> Pending</a
+          >
+          <a href="rejected.html" class="nav-link"
+            ><i class="fas fa-times-circle"></i> Rejected</a
+          >
+          <a href="courses.html" class="nav-link"
+            ><i class="fas fa-book"></i> Courses</a
+          >
+          <a href="trainers.html" class="nav-link"
+            ><i class="fas fa-chalkboard-teacher"></i> Trainers</a
+          >
+          <a href="payment.html" class="nav-link"
+            ><i class="fas fa-credit-card"></i> Payment Details</a
+          >
+          <a href="reports.html" class="nav-link"
+            ><i class="fas fa-file-alt"></i> View Reports</a
+          >
+          <a href="support.html" class="nav-link"
+            ><i class="fab fa-whatsapp"></i> Admin Support</a
+          >
+        </nav>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="top-bar">
+        <div class="staff-info">
+          <h4>Welcome, <span id="staffName">Staff</span></h4>
+          <span
+            ><i class="far fa-calendar-alt"></i> <span id="currentDate"></span
+          ></span>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+
+      <div class="section-card">
+        <div class="card-header">
+          <h5>
+            <i class="fas fa-user-graduate"></i> Registered Students | Payment
+            Management
+          </h5>
+        </div>
+        <div class="search-box">
+          <div class="search-wrapper">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search by Student ID, Name, Course, Phone..."
+            />
+            <i class="fas fa-search"></i>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="registeredTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Modal - Form Format (Now redirects to payment.html) -->
+    <div id="paymentModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>
+            <i class="fas fa-credit-card" style="color: #6b9b6b"></i> Payment
+            Form
+          </h3>
+          <button class="close-btn" onclick="closeModal('paymentModal')">
+            &times;
+          </button>
+        </div>
+        <div id="paymentFormContainer"></div>
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="redirectToPaymentPage()">
+            <i class="fas fa-rupee-sign"></i> Process Payment
+          </button>
+          <button class="btn btn-primary" onclick="closeModal('paymentModal')">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div id="receiptModal" class="modal">
+      <div class="modal-content" style="max-width: 550px">
+        <div class="modal-header">
+          <h3><i class="fas fa-receipt"></i> Payment Receipt</h3>
+          <button class="close-btn" onclick="closeModal('receiptModal')">
+            &times;
+          </button>
+        </div>
+        <div id="receiptContent"></div>
+        <div class="btn-group" style="margin-top: 20px">
+          <button class="btn btn-info-custom" onclick="window.print()">
+            <i class="fas fa-print"></i> Print Receipt
+          </button>
+          <button class="btn btn-primary" onclick="closeModal('receiptModal')">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="editStudentModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-edit"></i> Edit Student</h3>
+          <button class="close-btn" onclick="closeModal('editStudentModal')">
+            &times;
+          </button>
+        </div>
+        <div id="editStudentFormContainer"></div>
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="saveStudentChanges()">
+            Save Changes
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="closeModal('editStudentModal')"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div id="deleteConfirmModal" class="modal">
+      <div class="modal-content" style="max-width: 400px; text-align: center">
+        <i
+          class="fas fa-exclamation-triangle"
+          style="font-size: 48px; color: #dc3545"
+        ></i>
+        <h3>Confirm Delete</h3>
+        <p id="deleteStudentName"></p>
+        <div class="btn-group">
+          <button class="btn btn-danger" onclick="confirmDelete()">
+            Delete
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="closeModal('deleteConfirmModal')"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Student Data
+      let students = [
+        {
+          id: "STU001",
+          name: "Alice Johnson",
+          course: "Web Development",
+          phone: "123-456-7890",
+          email: "alice@email.com",
+          status: "registered",
+          totalFee: 50000,
+          paidAmount: 50000,
+          pendingAmount: 0,
+          paymentHistory: [
+            {
+              date: "2025-03-15",
+              amount: 50000,
+              transactionId: "TXN1001",
+              mode: "Online",
+            },
+          ],
+        },
+        {
+          id: "STU002",
+          name: "Bob Smith",
+          course: "Data Science",
+          phone: "123-456-7891",
+          email: "bob@email.com",
+          status: "registered",
+          totalFee: 60000,
+          paidAmount: 20000,
+          pendingAmount: 40000,
+          paymentHistory: [
+            {
+              date: "2025-03-10",
+              amount: 20000,
+              transactionId: "TXN1005",
+              mode: "Cash",
+            },
+          ],
+        },
+        {
+          id: "STU003",
+          name: "Carol White",
+          course: "UI/UX Design",
+          phone: "123-456-7892",
+          email: "carol@email.com",
+          status: "registered",
+          totalFee: 45000,
+          paidAmount: 15000,
+          pendingAmount: 30000,
+          paymentHistory: [
+            {
+              date: "2025-03-10",
+              amount: 15000,
+              transactionId: "TXN1002",
+              mode: "Card",
+            },
+          ],
+        },
+        {
+          id: "STU004",
+          name: "David Brown",
+          course: "Mobile Development",
+          phone: "123-456-7893",
+          email: "david@email.com",
+          status: "registered",
+          totalFee: 55000,
+          paidAmount: 0,
+          pendingAmount: 55000,
+          paymentHistory: [],
+        },
+        {
+          id: "STU007",
+          name: "Grace Lee",
+          course: "Data Science",
+          phone: "123-456-7896",
+          email: "grace@email.com",
+          status: "registered",
+          totalFee: 60000,
+          paidAmount: 60000,
+          pendingAmount: 0,
+          paymentHistory: [
+            {
+              date: "2025-03-01",
+              amount: 60000,
+              transactionId: "TXN1003",
+              mode: "Online",
+            },
+          ],
+        },
+        {
+          id: "STU008",
+          name: "Henry Wilson",
+          course: "UI/UX Design",
+          phone: "123-456-7897",
+          email: "henry@email.com",
+          status: "registered",
+          totalFee: 45000,
+          paidAmount: 45000,
+          pendingAmount: 0,
+          paymentHistory: [
+            {
+              date: "2025-03-12",
+              amount: 45000,
+              transactionId: "TXN1004",
+              mode: "Bank Transfer",
+            },
+          ],
+        },
+        {
+          id: "STU009",
+          name: "Iris Chen",
+          course: "Cloud Computing",
+          phone: "123-456-7898",
+          email: "iris@email.com",
+          status: "registered",
+          totalFee: 70000,
+          paidAmount: 25000,
+          pendingAmount: 45000,
+          paymentHistory: [
+            {
+              date: "2025-03-05",
+              amount: 25000,
+              transactionId: "TXN1006",
+              mode: "Cash",
+            },
+          ],
+        },
+      ];
+
+      let registeredStudents = students.filter(
+        (s) => s.status === "registered",
+      );
+      let currentEditStudentId = null,
+        studentToDelete = null,
+        currentPaymentStudent = null;
+
+      document.addEventListener("DOMContentLoaded", () => {
+        loadUserInfo();
+        updateDateTime();
+        updateRegisteredTable();
+        document
+          .getElementById("searchInput")
+          ?.addEventListener("keyup", filterRegisteredStudents);
+        document
+          .getElementById("sidebarToggle")
+          ?.addEventListener("click", () =>
+            document.getElementById("sidebar").classList.toggle("active"),
+          );
+      });
+
+      function loadUserInfo() {
+        let staffInfo = localStorage.getItem("loggedInStaff");
+        if (staffInfo) {
+          let staff = JSON.parse(staffInfo);
+          document.querySelector(".user-name").textContent = staff.name;
+          document.querySelector(".user-id").textContent =
+            `Staff ID: ${staff.id}`;
+          document.getElementById("staffName").textContent = staff.name;
+        } else {
+          window.location.href = "index.html";
+        }
+      }
+      function updateDateTime() {
+        let now = new Date();
+        document.getElementById("currentDate").textContent =
+          now.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+      }
+
+      function filterRegisteredStudents() {
+        let term = document.getElementById("searchInput").value.toLowerCase();
+        let tbody = document.getElementById("registeredTable");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+        let filtered = registeredStudents.filter(
+          (s) =>
+            s.id.toLowerCase().includes(term) ||
+            s.name.toLowerCase().includes(term) ||
+            s.course.toLowerCase().includes(term) ||
+            s.phone.includes(term),
+        );
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="no-results"><i class="fas fa-search"></i><br>No registered students found. 2</td></tr>`;
+          return;
+        }
+        filtered.forEach((s) => addStudentRow(s));
+      }
+
+      function updateRegisteredTable() {
+        registeredStudents = students.filter((s) => s.status === "registered");
+        let tbody = document.getElementById("registeredTable");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+        registeredStudents.forEach((s) => addStudentRow(s));
+      }
+
+      function addStudentRow(s) {
+        let row = document.getElementById("registeredTable").insertRow();
+        row.innerHTML = `
+        <td><span class="student-id-badge">${s.id}</span></td>
+        <td><strong>${s.name}</strong></td>
+        <td>${s.course}</td>
+        <td>${s.phone}</td>
+        <td style="white-space: nowrap;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="action-btn payment" onclick="openPaymentModal('${s.id}')"><i class="fas fa-credit-card"></i> Payment</button>
+            <button class="action-btn receipt" onclick="viewReceipt('${s.id}')"><i class="fas fa-receipt"></i> Receipt</button>
+          </div>
+        </td>
+        <td style="white-space: nowrap;">
+          <button class="action-btn edit" onclick="editStudent('${s.id}')"><i class="fas fa-edit"></i> Edit</button>
+          <button class="action-btn delete" onclick="deleteStudent('${s.id}')"><i class="fas fa-trash"></i> Delete</button>
+        </td>
+      `;
+      }
+
+      function openPaymentModal(studentId) {
+        let student = students.find((s) => s.id === studentId);
+        if (!student) return;
+        currentPaymentStudent = studentId;
+
+        let historyHtml = "";
+        if (student.paymentHistory && student.paymentHistory.length > 0) {
+          historyHtml =
+            `<div style="background:#f9fafb; border-radius:16px; padding:12px; margin-top:15px;">
+          <strong><i class="fas fa-history"></i> Recent Payments</strong>
+          <ul style="margin-top:8px; margin-bottom:0;">` +
+            student.paymentHistory
+              .slice(-3)
+              .map(
+                (p) =>
+                  `<li><i class="fas fa-rupee-sign"></i> ₹${p.amount} | ${p.date} | ${p.transactionId} | ${p.mode}</li>`,
+              )
+              .join("") +
+            `</ul></div>`;
+        }
+
+        let container = document.getElementById("paymentFormContainer");
+        container.innerHTML = `
+        <div class="form-row">
+          <div class="form-group"><label>Student Name</label><input type="text" class="form-control" value="${student.name}" readonly></div>
+          <div class="form-group"><label>Course</label><input type="text" class="form-control" value="${student.course}" readonly></div>
+        </div>
+        <div class="fee-summary-box">
+          <div class="form-row" style="margin-bottom:0;">
+            <div><strong>💰 Total Fee:</strong><br> <span style="font-size:18px;">₹${student.totalFee.toLocaleString()}</span></div>
+            <div><strong>✅ Paid:</strong><br> <span style="font-size:18px;color:#2d6a4f;">₹${student.paidAmount.toLocaleString()}</span></div>
+            <div><strong>⏳ Pending:</strong><br> <span style="font-size:18px;color:#c62828;">₹${student.pendingAmount.toLocaleString()}</span></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Payment Amount (₹) *</label><input type="number" class="form-control" id="payAmount" placeholder="Enter amount" value="${student.pendingAmount > 0 ? Math.min(10000, student.pendingAmount) : 0}" step="500"></div>
+          <div class="form-group"><label>Transaction ID *</label><input type="text" class="form-control" id="transId" placeholder="e.g., TXN2025001"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Payment Mode</label><select class="form-control" id="payMode"><option value="Cash">Cash</option><option value="Online">Online</option><option value="Card">Card</option><option value="Bank Transfer">Bank Transfer</option></select></div>
+          <div class="form-group"><label>Payment Date</label><input type="date" class="form-control" id="payDate" value="${new Date().toISOString().split("T")[0]}"></div>
+        </div>
+        ${historyHtml}
+        <div class="alert alert-info mt-3" style="background:#e3f2fd; border-radius:12px; padding:12px;">
+          <i class="fas fa-info-circle"></i> Click "Process Payment" to proceed to the Payment Details page.
+        </div>
+      `;
+        document.getElementById("paymentModal").classList.add("active");
+      }
+
+      // Redirect to Payment Details page with student data in localStorage
+      function redirectToPaymentPage() {
+        if (!currentPaymentStudent) {
+          alert("No student selected.");
+          return;
+        }
+
+        let student = students.find((s) => s.id === currentPaymentStudent);
+        if (student) {
+          // Store the selected student data in localStorage to be used on payment.html page
+          localStorage.setItem(
+            "selectedStudentForPayment",
+            JSON.stringify({
+              id: student.id,
+              name: student.name,
+              course: student.course,
+              totalFee: student.totalFee,
+              paidAmount: student.paidAmount,
+              pendingAmount: student.pendingAmount,
+            }),
+          );
+
+          // Close the modal
+          closeModal("paymentModal");
+
+          // Redirect to payment details page
+          window.location.href = "payment.html";
+        } else {
+          alert("Student data not found.");
+        }
+      }
+
+      function viewReceipt(studentId) {
+        let student = students.find((s) => s.id === studentId);
+        if (
+          !student ||
+          !student.paymentHistory ||
+          student.paymentHistory.length === 0
+        ) {
+          alert("No payment records available to generate receipt.");
+          return;
+        }
+        let lastPayment =
+          student.paymentHistory[student.paymentHistory.length - 1];
+        let receiptHtml = `
+        <div class="receipt-card">
+          <div style="text-align:center; border-bottom:2px dashed #ccc; padding-bottom:12px; margin-bottom:12px;">
+            <h3 style="margin:0;">🏫 Staff CRM Academy</h3>
+            <p style="margin:5px 0 0;">Authorized Payment Receipt</p>
+          </div>
+          <div class="form-row" style="margin-bottom:10px;">
+            <div><strong>Receipt No:</strong><br>${lastPayment.transactionId}</div>
+            <div><strong>Date:</strong><br>${lastPayment.date}</div>
+          </div>
+          <div><strong>Student Name:</strong> ${student.name}</div>
+          <div><strong>Student ID:</strong> ${student.id}</div>
+          <div><strong>Course:</strong> ${student.course}</div>
+          <div style="background:#f0fdf4; padding:10px; border-radius:12px; margin:12px 0;">
+            <strong>Amount Paid:</strong> <span style="font-size:22px;color:#2d6a4f;">₹${lastPayment.amount.toLocaleString()}</span>
+          </div>
+          <div class="form-row">
+            <div><strong>Payment Mode:</strong> ${lastPayment.mode}</div>
+            <div><strong>Total Fee:</strong> ₹${student.totalFee.toLocaleString()}</div>
+          </div>
+          <div class="form-row">
+            <div><strong>Total Paid:</strong> ₹${student.paidAmount.toLocaleString()}</div>
+            <div><strong>Balance:</strong> ₹${student.pendingAmount.toLocaleString()}</div>
+          </div>
+          <hr>
+          <p style="text-align:center; font-size:11px; color:#64748b;">This is a computer-generated receipt. Thank you for your payment.</p>
+        </div>
+      `;
+        document.getElementById("receiptContent").innerHTML = receiptHtml;
+        document.getElementById("receiptModal").classList.add("active");
+      }
+
+      function editStudent(id) {
+        let s = students.find((s) => s.id === id);
+        if (!s) return;
+        currentEditStudentId = id;
+        let container = document.getElementById("editStudentFormContainer");
+        container.innerHTML = `<div class="form-row"><div class="form-group"><label>Full Name</label><input type="text" id="editName" class="form-control" value="${s.name}"></div>
+      <div class="form-group"><label>Phone</label><input type="text" id="editPhone" class="form-control" value="${s.phone}"></div></div>
+      <div class="form-group"><label>Course</label><input type="text" id="editCourse" class="form-control" value="${s.course}"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="editEmail" class="form-control" value="${s.email || ""}"></div>
+      <div class="form-row"><div class="form-group"><label>Total Fee (₹)</label><input type="number" id="editTotalFee" class="form-control" value="${s.totalFee}"></div>
+      <div class="form-group"><label>Status</label><select id="editStatus" class="form-control"><option ${s.status === "registered" ? "selected" : ""}>registered</option><option>lead</option><option>pending</option><option>rejected</option></select></div></div>`;
+        document.getElementById("editStudentModal").classList.add("active");
+      }
+
+      function saveStudentChanges() {
+        let s = students.find((s) => s.id === currentEditStudentId);
+        if (s) {
+          s.name = document.getElementById("editName").value;
+          s.phone = document.getElementById("editPhone").value;
+          s.course = document.getElementById("editCourse").value;
+          s.email = document.getElementById("editEmail").value;
+          let newTotal = parseFloat(
+            document.getElementById("editTotalFee").value,
+          );
+          if (!isNaN(newTotal) && newTotal > 0) {
+            s.totalFee = newTotal;
+            s.pendingAmount = newTotal - s.paidAmount;
+            if (s.pendingAmount < 0) s.pendingAmount = 0;
+          }
+          s.status = document.getElementById("editStatus").value;
+          updateRegisteredTable();
+          closeModal("editStudentModal");
+          alert("Student updated successfully!");
+        }
+      }
+
+      function deleteStudent(id) {
+        let s = students.find((s) => s.id === id);
+        if (s) {
+          studentToDelete = id;
+          document.getElementById("deleteStudentName").innerText =
+            `Delete "${s.name}"?`;
+          document.getElementById("deleteConfirmModal").classList.add("active");
+        }
+      }
+      function confirmDelete() {
+        if (studentToDelete) {
+          students = students.filter((s) => s.id !== studentToDelete);
+          registeredStudents = registeredStudents.filter(
+            (s) => s.id !== studentToDelete,
+          );
+          updateRegisteredTable();
+          closeModal("deleteConfirmModal");
+          alert("Student deleted");
+          studentToDelete = null;
+        }
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("active");
+      }
+      function logout() {
+        if (confirm("Logout?")) {
+          localStorage.removeItem("loggedInStaff");
+          window.location.href = "index.html";
+        }
+      }
+      window.onclick = (e) => {
+        if (e.target.classList.contains("modal"))
+          e.target.classList.remove("active");
+      };
+    </script>
+  </body>
+</html>

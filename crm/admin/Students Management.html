@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Students Management | Admin CRM</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        background: transparent;
+        padding: 0;
+      }
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        background: rgba(255, 255, 255, 0.7);
+        padding: 16px 24px;
+        border-radius: 28px;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(230, 201, 210, 0.5);
+      }
+      .dashboard-header h1 {
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, #2e7d32, #c2185b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+      .stat-card {
+        background: rgba(255, 255, 245, 0.95);
+        backdrop-filter: blur(2px);
+        padding: 24px 20px;
+        border-radius: 28px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 1px solid rgba(200, 230, 180, 0.6);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      }
+      .stat-card:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 250, 0.98);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+      .stat-card.active {
+        background: linear-gradient(95deg, #e8f5e9, #ffe4ec);
+        border: 2px solid #2e7d32;
+      }
+      .stat-card h3 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #b26a84;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #2b6e47;
+      }
+      .search-section {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .search-box {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        background: white;
+        border-radius: 60px;
+        padding: 6px 24px;
+        border: 2px solid #e6c9d2;
+        transition: all 0.2s;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      }
+      .search-box:focus-within {
+        border-color: #c2185b;
+        box-shadow: 0 4px 12px rgba(194, 24, 91, 0.1);
+      }
+      .search-box i {
+        color: #c45c7a;
+        font-size: 1.1rem;
+        margin-right: 12px;
+      }
+      .search-box input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        padding: 14px 0;
+        font-size: 0.95rem;
+        outline: none;
+        color: #2c3e2f;
+      }
+      .search-box input::placeholder {
+        color: #bf8d9b;
+      }
+      .clear-search {
+        background: none;
+        border: none;
+        color: #c45c7a;
+        cursor: pointer;
+        font-size: 1rem;
+        padding: 8px;
+        border-radius: 50%;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .clear-search:hover {
+        background: #ffe4ec;
+        transform: scale(1.1);
+      }
+      /* Light Pink Gradient Button */
+      .add-student-btn {
+        background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+        color: #a13e5c;
+        border: none;
+        padding: 12px 32px;
+        border-radius: 60px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        box-shadow: 0 2px 8px rgba(244, 143, 177, 0.3);
+      }
+      .add-student-btn:hover {
+        background: linear-gradient(135deg, #f9a8c0, #f06292);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(244, 143, 177, 0.4);
+      }
+      .students-table-container {
+        background: white;
+        border-radius: 32px;
+        padding: 24px;
+        overflow-x: auto;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        border: 1px solid #ffe0e8;
+      }
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #f0e2e8;
+      }
+      .section-title i {
+        font-size: 1.3rem;
+        color: #c2185b;
+      }
+      .section-title h3 {
+        color: #236b46;
+        font-weight: 600;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        padding: 16px 12px;
+        background: #faf0f3;
+        color: #5a3e48;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+      td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #f0e2e8;
+        color: #2c3e2f;
+        font-size: 0.9rem;
+      }
+      .status-badge {
+        padding: 5px 14px;
+        border-radius: 40px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        display: inline-block;
+        letter-spacing: 0.3px;
+      }
+      .status-registered {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border-left: 3px solid #2e7d32;
+      }
+      .status-pending {
+        background: #fff8e1;
+        color: #f57c00;
+        border-left: 3px solid #f57c00;
+      }
+      .status-rejected {
+        background: #ffebee;
+        color: #d32f2f;
+        border-left: 3px solid #d32f2f;
+      }
+      .view-btn {
+        background: linear-gradient(95deg, #e8f5e9, #fce4ec);
+        border: none;
+        border-radius: 40px;
+        padding: 8px 20px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #2e7d32;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .view-btn:hover {
+        background: #2e7d32;
+        color: white;
+        transform: translateY(-2px);
+      }
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(8px);
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        animation: fadeIn 0.2s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal-content {
+        background: white;
+        border-radius: 36px;
+        max-width: 620px;
+        width: 90%;
+        max-height: 85vh;
+        overflow-y: auto;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        animation: slideUp 0.3s ease;
+      }
+      @keyframes slideUp {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px 28px 16px;
+        border-bottom: 2px solid #ffe0e8;
+        border-radius: 36px 36px 0 0;
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 10;
+      }
+      .modal-header h2 {
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, #2e7d32, #c2185b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .close-modal {
+        font-size: 32px;
+        cursor: pointer;
+        color: #c45c7a;
+        transition: 0.2s;
+        line-height: 1;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+      }
+      .close-modal:hover {
+        background: #ffe4ec;
+        color: #b84c6f;
+      }
+      .modal-body {
+        padding: 24px 28px 32px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .form-group.full-width {
+        grid-column: span 2;
+      }
+      .form-group label {
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #b26a84;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        padding: 12px 16px;
+        border: 2px solid #f0e2e8;
+        border-radius: 24px;
+        font-size: 0.9rem;
+        outline: none;
+        transition: all 0.2s;
+        background: #fefcfd;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: #c2185b;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.1);
+      }
+      .detail-view {
+        background: #fefafc;
+        border-radius: 28px;
+        padding: 8px 0;
+      }
+      .detail-row {
+        display: flex;
+        padding: 14px 0;
+        border-bottom: 1px solid #f0e2e8;
+      }
+      .detail-label {
+        font-weight: 700;
+        width: 140px;
+        color: #b26a84;
+        font-size: 0.85rem;
+      }
+      .detail-value {
+        flex: 1;
+        color: #2c3e2f;
+        font-weight: 500;
+      }
+      .submit-btn {
+        background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+        color: #a13e5c;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 60px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 24px;
+        font-size: 1rem;
+        transition: 0.3s ease;
+      }
+      .submit-btn:hover {
+        background: linear-gradient(135deg, #f9a8c0, #f06292);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(244, 143, 177, 0.3);
+      }
+      .empty-state {
+        text-align: center;
+        padding: 48px;
+        color: #bf8d9b;
+      }
+      .search-highlight {
+        background-color: #fff3cd;
+        padding: 0 2px;
+        border-radius: 4px;
+      }
+      @media (max-width: 640px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-group.full-width {
+          grid-column: span 1;
+        }
+        .detail-label {
+          width: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="studentApp"></div>
+
+    <script>
+      // Initial Students Data with 10+ fields
+      let studentsMaster = [
+        {
+          id: "S1001",
+          name: "Aarav Sharma",
+          phone: "+91 98765 10001",
+          email: "aarav.sharma@example.com",
+          course: "Full Stack",
+          status: "registered",
+          registeredDate: "2026-03-20",
+          address: "42 Green Park, New Delhi",
+          gender: "Male",
+          dob: "1998-05-12",
+          emergencyContact: "+91 99887 65544",
+          education: "B.Tech CSE",
+          feeStatus: "Paid",
+        },
+        {
+          id: "S1002",
+          name: "Vivaan Gupta",
+          phone: "+91 98765 10002",
+          email: "vivaan.gupta@example.com",
+          course: "Data Science",
+          status: "registered",
+          registeredDate: "2026-03-18",
+          address: "15 Lake View, Mumbai",
+          gender: "Male",
+          dob: "1999-08-23",
+          emergencyContact: "+91 98765 43210",
+          education: "MCA",
+          feeStatus: "Pending",
+        },
+        {
+          id: "S1003",
+          name: "Ananya Reddy",
+          phone: "+91 98765 10003",
+          email: "ananya.reddy@example.com",
+          course: "UI/UX",
+          status: "registered",
+          registeredDate: "2026-03-22",
+          address: "7 Brigade Road, Bangalore",
+          gender: "Female",
+          dob: "2000-01-15",
+          emergencyContact: "+91 87654 32109",
+          education: "B.Des",
+          feeStatus: "Paid",
+        },
+        {
+          id: "S1004",
+          name: "Diya Patil",
+          phone: "+91 98765 10004",
+          email: "diya.patil@example.com",
+          course: "Digital Marketing",
+          status: "pending",
+          registeredDate: "2026-03-15",
+          address: "22 FC Road, Pune",
+          gender: "Female",
+          dob: "2001-03-10",
+          emergencyContact: "+91 99887 12345",
+          education: "B.Com",
+          feeStatus: "Pending",
+        },
+        {
+          id: "S1005",
+          name: "Reyansh Nair",
+          phone: "+91 98765 10005",
+          email: "reyansh.nair@example.com",
+          course: "Full Stack",
+          status: "registered",
+          registeredDate: "2026-03-10",
+          address: "9 Marine Drive, Kochi",
+          gender: "Male",
+          dob: "1997-11-20",
+          emergencyContact: "+91 96543 21789",
+          education: "BCA",
+          feeStatus: "Paid",
+        },
+        {
+          id: "S1006",
+          name: "Sanya Verma",
+          phone: "+91 98765 10006",
+          email: "sanya.verma@example.com",
+          course: "Data Science",
+          status: "pending",
+          registeredDate: "2026-03-05",
+          address: "33 Civil Lines, Lucknow",
+          gender: "Female",
+          dob: "2000-07-18",
+          emergencyContact: "+91 88765 43219",
+          education: "B.Sc Statistics",
+          feeStatus: "Pending",
+        },
+        {
+          id: "S1007",
+          name: "Krishna Iyer",
+          phone: "+91 98765 10007",
+          email: "krishna.iyer@example.com",
+          course: "UI/UX",
+          status: "registered",
+          registeredDate: "2026-03-23",
+          address: "12 Anna Nagar, Chennai",
+          gender: "Male",
+          dob: "1999-04-05",
+          emergencyContact: "+91 98456 78901",
+          education: "B.Arch",
+          feeStatus: "Paid",
+        },
+        {
+          id: "S1008",
+          name: "Myra Singh",
+          phone: "+91 98765 10008",
+          email: "myra.singh@example.com",
+          course: "Digital Marketing",
+          status: "rejected",
+          registeredDate: "2026-03-21",
+          address: "5 Park Street, Kolkata",
+          gender: "Female",
+          dob: "2001-09-12",
+          emergencyContact: "+91 90012 34567",
+          education: "BBA",
+          feeStatus: "Refunded",
+        },
+        {
+          id: "S1009",
+          name: "Rohan Mehta",
+          phone: "+91 98765 10009",
+          email: "rohan.mehta@example.com",
+          course: "Full Stack",
+          status: "registered",
+          registeredDate: "2026-03-19",
+          address: "78 Andheri East, Mumbai",
+          gender: "Male",
+          dob: "1998-12-01",
+          emergencyContact: "+91 99888 77665",
+          education: "B.E. IT",
+          feeStatus: "Paid",
+        },
+        {
+          id: "S1010",
+          name: "Priya Nair",
+          phone: "+91 98765 10010",
+          email: "priya.nair@example.com",
+          course: "Data Science",
+          status: "pending",
+          registeredDate: "2026-03-17",
+          address: "45 Viman Nagar, Pune",
+          gender: "Female",
+          dob: "2000-02-28",
+          emergencyContact: "+91 87654 11223",
+          education: "M.Sc Data Science",
+          feeStatus: "Pending",
+        },
+        {
+          id: "S1011",
+          name: "Arjun Kapoor",
+          phone: "+91 98765 10011",
+          email: "arjun.kapoor@example.com",
+          course: "UI/UX",
+          status: "registered",
+          registeredDate: "2026-03-14",
+          address: "19 Indiranagar, Bangalore",
+          gender: "Male",
+          dob: "1999-06-22",
+          emergencyContact: "+91 99887 65432",
+          education: "BFA",
+          feeStatus: "Paid",
+        },
+        {
+          id: "S1012",
+          name: "Neha Joshi",
+          phone: "+91 98765 10012",
+          email: "neha.joshi@example.com",
+          course: "Digital Marketing",
+          status: "registered",
+          registeredDate: "2026-03-12",
+          address: "56 Baner Road, Pune",
+          gender: "Female",
+          dob: "2001-10-30",
+          emergencyContact: "+91 96543 21098",
+          education: "MBA",
+          feeStatus: "Paid",
+        },
+      ];
+
+      let statusFilter = "all";
+      let searchQuery = "";
+
+      function getFilteredStudents() {
+        let filtered = [...studentsMaster];
+        if (statusFilter !== "all") {
+          filtered = filtered.filter((s) => s.status === statusFilter);
+        }
+        if (searchQuery.trim() !== "") {
+          const q = searchQuery.toLowerCase();
+          filtered = filtered.filter(
+            (s) =>
+              s.name.toLowerCase().includes(q) ||
+              s.id.toLowerCase().includes(q) ||
+              s.phone.includes(q) ||
+              s.email.toLowerCase().includes(q),
+          );
+        }
+        return filtered;
+      }
+
+      function getStatusCounts() {
+        return {
+          total: studentsMaster.length,
+          registered: studentsMaster.filter((s) => s.status === "registered")
+            .length,
+          pending: studentsMaster.filter((s) => s.status === "pending").length,
+          rejected: studentsMaster.filter((s) => s.status === "rejected")
+            .length,
+        };
+      }
+
+      // Function to highlight search term in text
+      function highlightText(text, search) {
+        if (!search.trim()) return text;
+        const regex = new RegExp(
+          `(${search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`,
+          "gi",
+        );
+        return text.replace(regex, '<span class="search-highlight">$1</span>');
+      }
+
+      // Professional Modal for View Details
+      function showStudentDetailsModal(student) {
+        // Remove any existing modals first
+        const existingModal = document.querySelector(".modal");
+        if (existingModal) {
+          existingModal.remove();
+        }
+
+        const modalDiv = document.createElement("div");
+        modalDiv.className = "modal";
+        modalDiv.style.display = "flex";
+        modalDiv.innerHTML = `
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2><i class="fas fa-id-card"></i> Complete Student Profile</h2>
+            <span class="close-modal">&times;</span>
+          </div>
+          <div class="modal-body">
+            <div class="detail-view">
+              <div class="detail-row"><div class="detail-label">Student ID</div><div class="detail-value"><strong>${student.id}</strong></div></div>
+              <div class="detail-row"><div class="detail-label">Full Name</div><div class="detail-value">${student.name}</div></div>
+              <div class="detail-row"><div class="detail-label">Phone Number</div><div class="detail-value">${student.phone}</div></div>
+              <div class="detail-row"><div class="detail-label">Email Address</div><div class="detail-value">${student.email}</div></div>
+              <div class="detail-row"><div class="detail-label">Date of Birth</div><div class="detail-value">${student.dob || "Not specified"}</div></div>
+              <div class="detail-row"><div class="detail-label">Gender</div><div class="detail-value">${student.gender || "Not specified"}</div></div>
+              <div class="detail-row"><div class="detail-label">Course Enrolled</div><div class="detail-value">${student.course}</div></div>
+              <div class="detail-row"><div class="detail-label">Registration Status</div><div class="detail-value"><span class="status-badge status-${student.status}">${student.status.toUpperCase()}</span></div></div>
+              <div class="detail-row"><div class="detail-label">Registered Date</div><div class="detail-value">${student.registeredDate}</div></div>
+              <div class="detail-row"><div class="detail-label">Address</div><div class="detail-value">${student.address}</div></div>
+              <div class="detail-row"><div class="detail-label">Education</div><div class="detail-value">${student.education || "Not provided"}</div></div>
+              <div class="detail-row"><div class="detail-label">Emergency Contact</div><div class="detail-value">${student.emergencyContact || "Not provided"}</div></div>
+              <div class="detail-row"><div class="detail-label">Fee Status</div><div class="detail-value">${student.feeStatus || "Pending"}</div></div>
+            </div>
+            <button class="submit-btn" id="closeDetailBtn">Close Profile</button>
+          </div>
+        </div>
+      `;
+        document.body.appendChild(modalDiv);
+
+        const closeModal = () => {
+          modalDiv.remove();
+        };
+
+        modalDiv.querySelector(".close-modal").onclick = closeModal;
+        modalDiv.querySelector("#closeDetailBtn").onclick = closeModal;
+        modalDiv.onclick = (e) => {
+          if (e.target === modalDiv) closeModal();
+        };
+      }
+
+      // Professional Registration Form Modal with Light Pink Button
+      function showAddStudentModal() {
+        const existingModal = document.querySelector(".modal");
+        if (existingModal) {
+          existingModal.remove();
+        }
+
+        const modalDiv = document.createElement("div");
+        modalDiv.className = "modal";
+        modalDiv.style.display = "flex";
+        modalDiv.innerHTML = `
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2><i class="fas fa-user-graduate"></i> Register New Student</h2>
+            <span class="close-modal">&times;</span>
+          </div>
+          <div class="modal-body">
+            <form id="studentRegistrationForm">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label><i class="fas fa-user"></i> Full Name *</label>
+                  <input type="text" id="regFullName" required placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-phone"></i> Phone Number *</label>
+                  <input type="tel" id="regPhone" required placeholder="+91 XXXXXXXXXX">
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-envelope"></i> Email Address *</label>
+                  <input type="email" id="regEmail" required placeholder="student@example.com">
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-calendar-alt"></i> Date of Birth</label>
+                  <input type="date" id="regDob">
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-venus-mars"></i> Gender</label>
+                  <select id="regGender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-book"></i> Course *</label>
+                  <select id="regCourse">
+                    <option value="Full Stack">Full Stack Development</option>
+                    <option value="Data Science">Data Science & AI</option>
+                    <option value="UI/UX">UI/UX Design</option>
+                    <option value="Digital Marketing">Digital Marketing</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-flag-checkered"></i> Status</label>
+                  <select id="regStatus">
+                    <option value="pending">Pending Review</option>
+                    <option value="registered">Registered</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-graduation-cap"></i> Education</label>
+                  <input type="text" id="regEducation" placeholder="B.Tech, MCA, etc.">
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-address-card"></i> Emergency Contact</label>
+                  <input type="text" id="regEmergency" placeholder="Alternate phone number">
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-dollar-sign"></i> Fee Status</label>
+                  <select id="regFeeStatus">
+                    <option value="Pending">Pending</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Partial">Partial</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label><i class="fas fa-map-marker-alt"></i> Residential Address</label>
+                  <textarea id="regAddress" rows="2" placeholder="Full address with city, pincode"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="submit-btn"><i class="fas fa-save"></i> Register Student</button>
+            </form>
+          </div>
+        </div>
+      `;
+        document.body.appendChild(modalDiv);
+
+        const closeModal = () => {
+          modalDiv.remove();
+        };
+
+        modalDiv.querySelector(".close-modal").onclick = closeModal;
+        modalDiv.onclick = (e) => {
+          if (e.target === modalDiv) closeModal();
+        };
+
+        const form = document.getElementById("studentRegistrationForm");
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const newId = "S" + (Math.floor(Math.random() * 9000) + 1000);
+          const newStudent = {
+            id: newId,
+            name: document.getElementById("regFullName").value.trim(),
+            phone: document.getElementById("regPhone").value.trim(),
+            email: document.getElementById("regEmail").value.trim(),
+            dob: document.getElementById("regDob").value || "Not specified",
+            gender: document.getElementById("regGender").value,
+            course: document.getElementById("regCourse").value,
+            status: document.getElementById("regStatus").value,
+            education:
+              document.getElementById("regEducation").value || "Not specified",
+            emergencyContact:
+              document.getElementById("regEmergency").value || "Not specified",
+            feeStatus: document.getElementById("regFeeStatus").value,
+            address:
+              document.getElementById("regAddress").value || "Not specified",
+            registeredDate: new Date().toISOString().slice(0, 10),
+          };
+          studentsMaster.unshift(newStudent);
+          closeModal();
+          refreshStudentsView();
+          alert(
+            `✅ Student registered successfully!\nID: ${newId}\nName: ${newStudent.name}`,
+          );
+        };
+      }
+
+      function clearSearch() {
+        searchQuery = "";
+        const searchInput = document.getElementById("globalSearchInput");
+        if (searchInput) {
+          searchInput.value = "";
+          searchInput.focus();
+        }
+        refreshStudentsView();
+      }
+
+      function attachViewEvents() {
+        // Attach view button events
+        document.querySelectorAll(".view-btn").forEach((btn) => {
+          btn.removeEventListener("click", btn._viewHandler);
+          const handler = () => {
+            const student = studentsMaster.find(
+              (s) => s.id === btn.getAttribute("data-id"),
+            );
+            if (student) {
+              showStudentDetailsModal(student);
+            }
+          };
+          btn._viewHandler = handler;
+          btn.addEventListener("click", handler);
+        });
+      }
+
+      function attachEvents() {
+        // Status filter cards
+        document.querySelectorAll(".stat-card").forEach((card) => {
+          card.removeEventListener("click", card._clickHandler);
+          const handler = () => {
+            statusFilter = card.getAttribute("data-status");
+            refreshStudentsView();
+          };
+          card._clickHandler = handler;
+          card.addEventListener("click", handler);
+        });
+
+        // Search input with real-time typing
+        const searchInput = document.getElementById("globalSearchInput");
+        if (searchInput) {
+          searchInput.removeEventListener("input", searchInput._inputHandler);
+          const inputHandler = (e) => {
+            searchQuery = e.target.value;
+            refreshStudentsView();
+          };
+          searchInput._inputHandler = inputHandler;
+          searchInput.addEventListener("input", inputHandler);
+        }
+
+        // Add student modal trigger
+        const addBtn = document.getElementById("openAddModalBtn");
+        if (addBtn) {
+          addBtn.removeEventListener("click", addBtn._clickHandler);
+          addBtn._clickHandler = () => showAddStudentModal();
+          addBtn.addEventListener("click", addBtn._clickHandler);
+        }
+
+        // Attach view button events after table is rendered
+        attachViewEvents();
+      }
+
+      function renderInitialLayout() {
+        const counts = getStatusCounts();
+        const filtered = getFilteredStudents();
+        const hasActiveSearch = searchQuery.trim() !== "";
+
+        return `
+        <div class="dashboard-header">
+          <h1><i class="fas fa-graduation-cap"></i> Student Management</h1>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card ${statusFilter === "all" ? "active" : ""}" data-status="all"><h3><i class="fas fa-users"></i> Total Students</h3><div class="stat-number">${counts.total}</div></div>
+          <div class="stat-card ${statusFilter === "registered" ? "active" : ""}" data-status="registered"><h3><i class="fas fa-check-circle"></i> Registered</h3><div class="stat-number">${counts.registered}</div></div>
+          <div class="stat-card ${statusFilter === "pending" ? "active" : ""}" data-status="pending"><h3><i class="fas fa-hourglass-half"></i> Pending</h3><div class="stat-number">${counts.pending}</div></div>
+          <div class="stat-card ${statusFilter === "rejected" ? "active" : ""}" data-status="rejected"><h3><i class="fas fa-times-circle"></i> Rejected</h3><div class="stat-number">${counts.rejected}</div></div>
+        </div>
+        <div class="search-section">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="globalSearchInput" placeholder="Search by Name, ID, Phone or Email..." value="${searchQuery.replace(/"/g, "&quot;")}" autocomplete="off">
+            ${hasActiveSearch ? '<button class="clear-search" id="clearSearchBtn"><i class="fas fa-times-circle"></i></button>' : ""}
+          </div>
+          <button class="add-student-btn" id="openAddModalBtn"><i class="fas fa-plus-circle"></i> Register New Student</button>
+        </div>
+        <div class="students-table-container">
+          <div class="section-title">
+            <i class="fas fa-table-list"></i>
+            <h3>Student Records <span style="color:#c45c7a;">(${filtered.length} entries${hasActiveSearch ? ` matched for "${searchQuery}"` : ""})</span></h3>
+          </div>
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Phone</th><th>Course</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              ${
+                filtered.length === 0
+                  ? '<tr><td colspan="6" class="empty-state"><i class="fas fa-folder-open"></i> No students found matching your filters</td></tr>'
+                  : filtered
+                      .map(
+                        (s) => `
+                  <tr>
+                    <td><strong>${s.id}</strong></td>
+                    <td>${hasActiveSearch ? highlightText(s.name, searchQuery) : s.name}</td>
+                    <td>${hasActiveSearch ? highlightText(s.phone, searchQuery) : s.phone}</td>
+                    <td>${s.course}</td>
+                    <td><span class="status-badge status-${s.status}">${s.status.toUpperCase()}</span></td>
+                    <td><button class="view-btn" data-id="${s.id}"><i class="fas fa-eye"></i> Full Profile</button></td>
+                  </tr>
+              `,
+                      )
+                      .join("")
+              }
+            </tbody>
+          </table>
+        </div>
+      `;
+      }
+
+      function refreshStudentsView() {
+        const container = document.getElementById("studentApp");
+        if (container) {
+          container.innerHTML = renderInitialLayout();
+          attachEvents();
+
+          // Add clear search button handler
+          const clearBtn = document.getElementById("clearSearchBtn");
+          if (clearBtn) {
+            clearBtn.onclick = clearSearch;
+          }
+        }
+      }
+
+      // Initialize
+      refreshStudentsView();
+    </script>
+  </body>
+</html>

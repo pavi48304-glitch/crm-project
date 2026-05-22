@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Staff Productivity Tracker | Student Conversion</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(145deg, #fef7f9 0%, #fff1f5 100%);
+        padding: 28px 24px;
+        min-height: 100vh;
+      }
+
+      .dashboard-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 28px;
+        background: white;
+        padding: 20px 32px;
+        border-radius: 48px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(230, 157, 179, 0.3);
+      }
+
+      .title-section h1 {
+        font-size: 1.9rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #c4416b, #2c7a4d);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .date-picker-btn {
+        background: linear-gradient(95deg, #c4416b, #e05e86);
+        border: none;
+        border-radius: 40px;
+        padding: 10px 20px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+        box-shadow: 0 2px 8px rgba(196, 65, 107, 0.2);
+      }
+
+      .date-picker-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(196, 65, 107, 0.3);
+      }
+
+      .date-badge {
+        background: linear-gradient(135deg, #e8f5e9, #c8e6d9);
+        border-radius: 40px;
+        padding: 10px 24px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #2c7a4d;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 1px solid #b8dfc2;
+      }
+
+      .date-badge:hover {
+        background: linear-gradient(135deg, #d4f0d6, #b8dfc2);
+        transform: scale(1.02);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 28px;
+      }
+
+      @media (max-width: 900px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: 28px;
+        padding: 20px;
+        border: 1px solid #ffe2ec;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: all 0.2s;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(196, 65, 107, 0.08);
+      }
+
+      .stat-icon {
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, #ffe4ec, #ffd5e2);
+        border-radius: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #c4416b;
+      }
+
+      .stat-info h3 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #2d1c24;
+      }
+
+      .stat-info p {
+        font-size: 0.8rem;
+        color: #bc8b9b;
+      }
+
+      .branch-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+        background: white;
+        padding: 12px 20px;
+        border-radius: 60px;
+        border: 1px solid #ffe2ec;
+      }
+
+      .branch-tab {
+        padding: 8px 24px;
+        border-radius: 40px;
+        border: none;
+        background: transparent;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: #5e3c48;
+      }
+
+      .branch-tab.active {
+        background: linear-gradient(95deg, #c4416b, #e05e86);
+        color: white;
+        box-shadow: 0 4px 12px rgba(196, 65, 107, 0.3);
+      }
+
+      .branch-tab:hover:not(.active) {
+        background: #ffe4ec;
+      }
+
+      .search-section {
+        margin-bottom: 28px;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        background: white;
+        border-radius: 60px;
+        padding: 12px 24px;
+        border: 1px solid #ffe2ec;
+        transition: all 0.2s;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        max-width: 400px;
+      }
+
+      .search-box i {
+        color: #c85c7e;
+        font-size: 1.1rem;
+      }
+
+      .search-box input {
+        border: none;
+        background: transparent;
+        padding: 8px 14px;
+        font-size: 0.95rem;
+        outline: none;
+        flex: 1;
+        color: #2d1c24;
+      }
+
+      .search-box input::placeholder {
+        color: #bc8b9b;
+      }
+
+      .clear-search-btn {
+        background: none;
+        border: none;
+        color: #c85c7e;
+        cursor: pointer;
+        font-size: 1rem;
+        padding: 0 8px;
+        transition: 0.2s;
+      }
+
+      .clear-search-btn:hover {
+        transform: scale(1.1);
+      }
+
+      .reports-table-container {
+        background: white;
+        border-radius: 32px;
+        border: 1px solid #ffe2ec;
+        overflow-x: auto;
+        margin-bottom: 28px;
+      }
+
+      .reports-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px;
+      }
+
+      th,
+      td {
+        padding: 16px 14px;
+        text-align: left;
+        border-bottom: 1px solid #f0e2e8;
+      }
+
+      th {
+        background: linear-gradient(95deg, #fef5f8, #f9eef2);
+        font-weight: 700;
+        color: #c4416b;
+        font-size: 0.85rem;
+      }
+
+      tr:hover {
+        background: linear-gradient(90deg, #fefafc, #f9f0f5);
+      }
+
+      .staff-name {
+        font-weight: 700;
+        color: #2d1c24;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .branch-badge {
+        background: linear-gradient(135deg, #f0eef2, #e9e4e8);
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+      }
+
+      .number-badge {
+        background: linear-gradient(135deg, #e8f0fe, #dde7f5);
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        display: inline-block;
+      }
+
+      .status-badge {
+        padding: 5px 12px;
+        border-radius: 40px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        width: fit-content;
+      }
+
+      .status-completed {
+        background: linear-gradient(135deg, #e8f5e9, #c8e6d9);
+        color: #2e7d32;
+      }
+
+      .status-pending {
+        background: linear-gradient(135deg, #fff3e0, #ffe0b5);
+        color: #e67e22;
+      }
+
+      .status-partial {
+        background: linear-gradient(135deg, #fff0f5, #ffe0ec);
+        color: #c85c7e;
+      }
+
+      .status-zero {
+        background: linear-gradient(135deg, #f5f5f5, #ececec);
+        color: #9e9e9e;
+      }
+
+      .view-report-btn {
+        background: linear-gradient(135deg, #fef0f4, #ffe4ec);
+        border: none;
+        color: #c85c7e;
+        cursor: pointer;
+        padding: 6px 14px;
+        border-radius: 30px;
+        transition: 0.2s;
+        font-weight: 500;
+      }
+
+      .view-report-btn:hover {
+        background: linear-gradient(135deg, #ffe4ec, #ffd5e2);
+        transform: scale(1.02);
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 6px;
+        background: #f0e2e8;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #c4416b, #e86a92, #2c7a4d);
+        border-radius: 10px;
+        transition: width 0.3s;
+      }
+
+      .empty-message {
+        text-align: center;
+        padding: 60px;
+        color: #bc8b9b;
+      }
+
+      .future-badge {
+        background: linear-gradient(135deg, #ffe8e0, #ffd9cc);
+        color: #d97706;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        border-radius: 20px;
+        display: inline-block;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        visibility: hidden;
+        opacity: 0;
+        transition: 0.25s;
+      }
+
+      .modal-overlay.active {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .modal-content {
+        background: linear-gradient(135deg, white, #fffbfd);
+        max-width: 500px;
+        width: 90%;
+        border-radius: 48px;
+        padding: 32px;
+        border: 1px solid #ffd9e4;
+        max-height: 85vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #fadce8;
+      }
+
+      .modal-header h2 {
+        font-size: 1.5rem;
+        color: #c4416b;
+      }
+
+      .close-modal {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #bc8b9b;
+      }
+
+      .report-detail-item {
+        margin-bottom: 16px;
+        padding: 12px;
+        background: linear-gradient(135deg, #fefafb, #fff5f8);
+        border-radius: 24px;
+        border-left: 3px solid #c4416b;
+      }
+
+      .detail-label {
+        font-weight: 700;
+        color: #c85c7e;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .detail-value {
+        color: #2d1c24;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+
+      .insight-box {
+        background: linear-gradient(95deg, #fff0f3, #ffe8ef, #e8f5e9);
+        padding: 16px;
+        border-radius: 24px;
+        margin-top: 16px;
+        text-align: center;
+      }
+
+      .date-nav {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <div class="header">
+        <div class="title-section">
+          <h1>
+            <i class="fas fa-chalkboard-user"></i> Staff Productivity Tracker
+          </h1>
+        </div>
+        <div class="header-actions">
+          <div class="date-nav">
+            <button id="prevDayBtn" class="date-picker-btn">
+              <i class="fas fa-chevron-left"></i> Prev
+            </button>
+            <div id="datePickerBadge" class="date-badge">
+              <i class="fas fa-calendar-day"></i>
+              <span id="currentDateDisplay"></span>
+              <i class="fas fa-caret-down"></i>
+            </div>
+            <button id="nextDayBtn" class="date-picker-btn">
+              Next <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="branch-tabs" id="branchTabs"></div>
+
+      <!-- Search Box moved under branch tabs -->
+      <div class="search-section">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input
+            type="text"
+            id="searchStaffInput"
+            placeholder="Search staff name..."
+            autocomplete="off"
+          />
+          <button
+            id="clearSearchBtn"
+            class="clear-search-btn"
+            style="display: none"
+          >
+            <i class="fas fa-times-circle"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="reports-table-container">
+        <table class="reports-table">
+          <thead>
+            <tr>
+              <th>Staff Name</th>
+              <th>Branch</th>
+              <th>
+                📋 Morning Commitment<br /><span style="font-size: 0.7rem"
+                  >(Students to convert)</span
+                >
+              </th>
+              <th>
+                ✅ Evening Completion<br /><span style="font-size: 0.7rem"
+                  >(Students converted)</span
+                >
+              </th>
+              <th>📊 Conversion Rate</th>
+              <th>Status</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="reportsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="reportModal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2><i class="fas fa-chart-line"></i> Staff Conversion Details</h2>
+          <button class="close-modal" id="closeModalBtn">&times;</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script>
+      // Base staff data (past dates - March 25, 24, 23)
+      const baseStaffReports = [
+        {
+          id: 1,
+          staffName: "Rahul Verma",
+          branch: "Downtown",
+          morningTarget: 28,
+          eveningCompleted: 28,
+          completionTime: "6:30 PM",
+          date: "2025-03-25",
+        },
+        {
+          id: 2,
+          staffName: "Arjun Nair",
+          branch: "Downtown",
+          morningTarget: 12,
+          eveningCompleted: 8,
+          completionTime: null,
+          date: "2025-03-25",
+        },
+        {
+          id: 3,
+          staffName: "Pooja Menon",
+          branch: "Downtown",
+          morningTarget: 5,
+          eveningCompleted: 5,
+          completionTime: "4:00 PM",
+          date: "2025-03-25",
+        },
+        {
+          id: 4,
+          staffName: "Meera Nair",
+          branch: "Downtown",
+          morningTarget: 20,
+          eveningCompleted: 20,
+          completionTime: "3:30 PM",
+          date: "2025-03-25",
+        },
+        {
+          id: 5,
+          staffName: "Dr. Priya Sharma",
+          branch: "Northside",
+          morningTarget: 25,
+          eveningCompleted: 20,
+          completionTime: null,
+          date: "2025-03-25",
+        },
+        {
+          id: 6,
+          staffName: "Swati Deshmukh",
+          branch: "Northside",
+          morningTarget: 8,
+          eveningCompleted: 8,
+          completionTime: "7:00 PM",
+          date: "2025-03-25",
+        },
+        {
+          id: 7,
+          staffName: "Kunal Joshi",
+          branch: "Northside",
+          morningTarget: 15,
+          eveningCompleted: 12,
+          completionTime: null,
+          date: "2025-03-25",
+        },
+        {
+          id: 8,
+          staffName: "Rohit Nair",
+          branch: "Northside",
+          morningTarget: 30,
+          eveningCompleted: 30,
+          completionTime: "5:45 PM",
+          date: "2025-03-25",
+        },
+        {
+          id: 9,
+          staffName: "Ankit Mehta",
+          branch: "West End",
+          morningTarget: 15,
+          eveningCompleted: 15,
+          completionTime: "5:15 PM",
+          date: "2025-03-25",
+        },
+        {
+          id: 10,
+          staffName: "Vikram Singh",
+          branch: "West End",
+          morningTarget: 25,
+          eveningCompleted: 22,
+          completionTime: null,
+          date: "2025-03-25",
+        },
+        {
+          id: 11,
+          staffName: "Tanvi Shah",
+          branch: "West End",
+          morningTarget: 30,
+          eveningCompleted: 20,
+          completionTime: null,
+          date: "2025-03-25",
+        },
+        {
+          id: 12,
+          staffName: "Alok Ranjan",
+          branch: "West End",
+          morningTarget: 22,
+          eveningCompleted: 22,
+          completionTime: "4:45 PM",
+          date: "2025-03-25",
+        },
+      ];
+
+      const previousDayReports = [
+        {
+          id: 1,
+          staffName: "Rahul Verma",
+          branch: "Downtown",
+          morningTarget: 28,
+          eveningCompleted: 24,
+          completionTime: "7:00 PM",
+          date: "2025-03-24",
+        },
+        {
+          id: 2,
+          staffName: "Arjun Nair",
+          branch: "Downtown",
+          morningTarget: 12,
+          eveningCompleted: 12,
+          completionTime: "5:30 PM",
+          date: "2025-03-24",
+        },
+        {
+          id: 3,
+          staffName: "Pooja Menon",
+          branch: "Downtown",
+          morningTarget: 5,
+          eveningCompleted: 4,
+          completionTime: null,
+          date: "2025-03-24",
+        },
+        {
+          id: 4,
+          staffName: "Meera Nair",
+          branch: "Downtown",
+          morningTarget: 20,
+          eveningCompleted: 18,
+          completionTime: "6:15 PM",
+          date: "2025-03-24",
+        },
+        {
+          id: 5,
+          staffName: "Dr. Priya Sharma",
+          branch: "Northside",
+          morningTarget: 25,
+          eveningCompleted: 25,
+          completionTime: "5:00 PM",
+          date: "2025-03-24",
+        },
+        {
+          id: 6,
+          staffName: "Swati Deshmukh",
+          branch: "Northside",
+          morningTarget: 8,
+          eveningCompleted: 7,
+          completionTime: null,
+          date: "2025-03-24",
+        },
+        {
+          id: 7,
+          staffName: "Kunal Joshi",
+          branch: "Northside",
+          morningTarget: 15,
+          eveningCompleted: 10,
+          completionTime: null,
+          date: "2025-03-24",
+        },
+        {
+          id: 8,
+          staffName: "Rohit Nair",
+          branch: "Northside",
+          morningTarget: 30,
+          eveningCompleted: 28,
+          completionTime: "6:30 PM",
+          date: "2025-03-24",
+        },
+        {
+          id: 9,
+          staffName: "Ankit Mehta",
+          branch: "West End",
+          morningTarget: 15,
+          eveningCompleted: 12,
+          completionTime: null,
+          date: "2025-03-24",
+        },
+        {
+          id: 10,
+          staffName: "Vikram Singh",
+          branch: "West End",
+          morningTarget: 25,
+          eveningCompleted: 25,
+          completionTime: "4:45 PM",
+          date: "2025-03-24",
+        },
+        {
+          id: 11,
+          staffName: "Tanvi Shah",
+          branch: "West End",
+          morningTarget: 30,
+          eveningCompleted: 25,
+          completionTime: "7:15 PM",
+          date: "2025-03-24",
+        },
+        {
+          id: 12,
+          staffName: "Alok Ranjan",
+          branch: "West End",
+          morningTarget: 22,
+          eveningCompleted: 20,
+          completionTime: null,
+          date: "2025-03-24",
+        },
+      ];
+
+      const olderDayReports = [
+        {
+          id: 1,
+          staffName: "Rahul Verma",
+          branch: "Downtown",
+          morningTarget: 28,
+          eveningCompleted: 20,
+          completionTime: null,
+          date: "2025-03-23",
+        },
+        {
+          id: 2,
+          staffName: "Arjun Nair",
+          branch: "Downtown",
+          morningTarget: 12,
+          eveningCompleted: 9,
+          completionTime: null,
+          date: "2025-03-23",
+        },
+        {
+          id: 3,
+          staffName: "Pooja Menon",
+          branch: "Downtown",
+          morningTarget: 5,
+          eveningCompleted: 5,
+          completionTime: "3:30 PM",
+          date: "2025-03-23",
+        },
+        {
+          id: 4,
+          staffName: "Meera Nair",
+          branch: "Downtown",
+          morningTarget: 20,
+          eveningCompleted: 20,
+          completionTime: "4:00 PM",
+          date: "2025-03-23",
+        },
+        {
+          id: 5,
+          staffName: "Dr. Priya Sharma",
+          branch: "Northside",
+          morningTarget: 25,
+          eveningCompleted: 18,
+          completionTime: null,
+          date: "2025-03-23",
+        },
+        {
+          id: 6,
+          staffName: "Swati Deshmukh",
+          branch: "Northside",
+          morningTarget: 8,
+          eveningCompleted: 8,
+          completionTime: "6:00 PM",
+          date: "2025-03-23",
+        },
+        {
+          id: 7,
+          staffName: "Kunal Joshi",
+          branch: "Northside",
+          morningTarget: 15,
+          eveningCompleted: 15,
+          completionTime: "5:15 PM",
+          date: "2025-03-23",
+        },
+        {
+          id: 8,
+          staffName: "Rohit Nair",
+          branch: "Northside",
+          morningTarget: 30,
+          eveningCompleted: 26,
+          completionTime: "7:00 PM",
+          date: "2025-03-23",
+        },
+        {
+          id: 9,
+          staffName: "Ankit Mehta",
+          branch: "West End",
+          morningTarget: 15,
+          eveningCompleted: 15,
+          completionTime: "4:30 PM",
+          date: "2025-03-23",
+        },
+        {
+          id: 10,
+          staffName: "Vikram Singh",
+          branch: "West End",
+          morningTarget: 25,
+          eveningCompleted: 20,
+          completionTime: null,
+          date: "2025-03-23",
+        },
+        {
+          id: 11,
+          staffName: "Tanvi Shah",
+          branch: "West End",
+          morningTarget: 30,
+          eveningCompleted: 22,
+          completionTime: null,
+          date: "2025-03-23",
+        },
+        {
+          id: 12,
+          staffName: "Alok Ranjan",
+          branch: "West End",
+          morningTarget: 22,
+          eveningCompleted: 22,
+          completionTime: "5:00 PM",
+          date: "2025-03-23",
+        },
+      ];
+
+      let currentDate = new Date(2025, 2, 25);
+      let staffReports = [];
+      let currentFilter = "all";
+      let currentSearchTerm = "";
+
+      // Check if date is future (after today March 25, 2025)
+      function isFutureDate(date) {
+        const today = new Date(2025, 2, 25); // Base today March 25, 2025
+        return date > today;
+      }
+
+      // Generate zero data for future dates
+      function generateZeroReportsForFuture(date) {
+        const branches = ["Downtown", "Northside", "West End"];
+        const staffNames = [
+          "Rahul Verma",
+          "Arjun Nair",
+          "Pooja Menon",
+          "Meera Nair",
+          "Dr. Priya Sharma",
+          "Swati Deshmukh",
+          "Kunal Joshi",
+          "Rohit Nair",
+          "Ankit Mehta",
+          "Vikram Singh",
+          "Tanvi Shah",
+          "Alok Ranjan",
+        ];
+        const branchMapping = {
+          "Rahul Verma": "Downtown",
+          "Arjun Nair": "Downtown",
+          "Pooja Menon": "Downtown",
+          "Meera Nair": "Downtown",
+          "Dr. Priya Sharma": "Northside",
+          "Swati Deshmukh": "Northside",
+          "Kunal Joshi": "Northside",
+          "Rohit Nair": "Northside",
+          "Ankit Mehta": "West End",
+          "Vikram Singh": "West End",
+          "Tanvi Shah": "West End",
+          "Alok Ranjan": "West End",
+        };
+
+        return staffNames.map((name, idx) => ({
+          id: idx + 1,
+          staffName: name,
+          branch: branchMapping[name],
+          morningTarget: 0,
+          eveningCompleted: 0,
+          completionTime: null,
+          date: date.toISOString().split("T")[0],
+          status: "pending",
+        }));
+      }
+
+      function loadReportsForDate(date) {
+        // For future dates, return all zeros
+        if (isFutureDate(date)) {
+          return generateZeroReportsForFuture(date);
+        }
+
+        const dateStr = date.toISOString().split("T")[0];
+        if (dateStr === "2025-03-25")
+          return JSON.parse(JSON.stringify(baseStaffReports));
+        if (dateStr === "2025-03-24")
+          return JSON.parse(JSON.stringify(previousDayReports));
+        if (dateStr === "2025-03-23")
+          return JSON.parse(JSON.stringify(olderDayReports));
+        // For other past dates, return base with zero (no data available)
+        return JSON.parse(JSON.stringify(baseStaffReports)).map((r) => ({
+          ...r,
+          morningTarget: 0,
+          eveningCompleted: 0,
+          completionTime: null,
+          date: dateStr,
+        }));
+      }
+
+      function updateStaffReports() {
+        staffReports = loadReportsForDate(currentDate);
+        refreshStaffStatuses();
+      }
+
+      function getStatusFromCompletion(target, completed) {
+        if (target === 0 && completed === 0) return "pending";
+        if (completed >= target && target > 0) return "completed";
+        if (completed === 0 && target > 0) return "pending";
+        if (completed > 0 && completed < target) return "partial";
+        return "pending";
+      }
+
+      function calculateConversionRate(target, completed) {
+        if (target === 0) return 0;
+        return Math.round((completed / target) * 100);
+      }
+
+      function refreshStaffStatuses() {
+        staffReports.forEach((report) => {
+          report.status = getStatusFromCompletion(
+            report.morningTarget,
+            report.eveningCompleted,
+          );
+        });
+      }
+
+      function renderStats() {
+        const totalStaff = staffReports.length;
+        const totalMorningTarget = staffReports.reduce(
+          (sum, r) => sum + r.morningTarget,
+          0,
+        );
+        const totalEveningCompleted = staffReports.reduce(
+          (sum, r) => sum + r.eveningCompleted,
+          0,
+        );
+        const overallRate =
+          totalMorningTarget > 0
+            ? Math.round((totalEveningCompleted / totalMorningTarget) * 100)
+            : 0;
+
+        document.getElementById("statsGrid").innerHTML = `
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-info"><h3>${totalStaff}</h3><p>Total Staff</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><h3>${totalMorningTarget}</h3><p>Target Students</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-info"><h3>${totalEveningCompleted}</h3><p>Students Converted</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-info"><h3>${overallRate}%</h3><p>Overall Conversion</p></div></div>
+    `;
+      }
+
+      function renderBranchTabs() {
+        const branches = ["all", ...new Set(staffReports.map((r) => r.branch))];
+        const tabsHtml = branches
+          .map(
+            (branch) => `
+      <button class="branch-tab ${currentFilter === branch ? "active" : ""}" data-branch="${branch}">
+        ${branch === "all" ? '<i class="fas fa-globe"></i> All Branches' : '<i class="fas fa-building"></i> ' + branch}
+      </button>
+    `,
+          )
+          .join("");
+        document.getElementById("branchTabs").innerHTML = tabsHtml;
+
+        document.querySelectorAll(".branch-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            currentFilter = tab.getAttribute("data-branch");
+            renderBranchTabs();
+            renderReportsTable();
+          });
+        });
+      }
+
+      function renderReportsTable() {
+        let filtered =
+          currentFilter === "all"
+            ? staffReports
+            : staffReports.filter((r) => r.branch === currentFilter);
+
+        if (currentSearchTerm.trim() !== "") {
+          filtered = filtered.filter((r) =>
+            r.staffName.toLowerCase().includes(currentSearchTerm.toLowerCase()),
+          );
+        }
+
+        const tbody = document.getElementById("reportsTableBody");
+        const isFuture = isFutureDate(currentDate);
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="empty-message"><i class="fas fa-folder-open"></i><br/>No matching staff found</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((report) => {
+            const rate = calculateConversionRate(
+              report.morningTarget,
+              report.eveningCompleted,
+            );
+            const status = report.status;
+            const statusText =
+              status === "completed"
+                ? "Completed"
+                : status === "partial"
+                  ? "Partial"
+                  : "Pending";
+            let statusClass =
+              status === "completed"
+                ? "status-completed"
+                : status === "partial"
+                  ? "status-partial"
+                  : "status-pending";
+            if (report.morningTarget === 0 && report.eveningCompleted === 0)
+              statusClass = "status-pending";
+            const statusIcon =
+              status === "completed"
+                ? "fa-check-circle"
+                : status === "partial"
+                  ? "fa-chart-line"
+                  : "fa-clock";
+
+            return `
+        <tr>
+          <td><div class="staff-name"><i class="fas fa-user-circle"></i> ${escapeHtml(report.staffName)}</div></td>
+          <td><span class="branch-badge">${escapeHtml(report.branch)}</span></td>
+          <td><span class="number-badge"><i class="fas fa-users"></i> ${report.morningTarget} students</span></td>
+          <td><span class="number-badge" style="background:linear-gradient(135deg,#e8f5e9,#c8e6d9); color:#2e7d32;"><i class="fas fa-check"></i> ${report.eveningCompleted} converted</span></td>
+          <td>
+            <div style="font-weight:700; color:#2d1c24;">${rate}%</div>
+            <div class="progress-bar"><div class="progress-fill" style="width: ${rate}%;"></div></div>
+          </td>
+          <td><span class="status-badge ${statusClass}"><i class="fas ${statusIcon}"></i> ${statusText}</span></td>
+          <td><button class="view-report-btn" data-id="${report.id}"><i class="fas fa-eye"></i> View</button></td>
+        </tr>
+      `;
+          })
+          .join("");
+
+        document.querySelectorAll(".view-report-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = parseInt(btn.getAttribute("data-id"));
+            openReportModal(id);
+          });
+        });
+      }
+
+      function openReportModal(reportId) {
+        const report = staffReports.find((r) => r.id === reportId);
+        if (!report) return;
+
+        const rate = calculateConversionRate(
+          report.morningTarget,
+          report.eveningCompleted,
+        );
+        const status = report.status;
+        const remaining = report.morningTarget - report.eveningCompleted;
+        const isFuture = isFutureDate(currentDate);
+        const modalBody = document.getElementById("modalBody");
+
+        modalBody.innerHTML = `
+      <div class="report-detail-item"><div class="detail-label"><i class="fas fa-user"></i> Staff Name</div><div class="detail-value"><strong>${escapeHtml(report.staffName)}</strong></div></div>
+      <div class="report-detail-item"><div class="detail-label"><i class="fas fa-store"></i> Branch</div><div class="detail-value">${escapeHtml(report.branch)}</div></div>
+      <div class="report-detail-item"><div class="detail-label"><i class="fas fa-calendar"></i> Report Date</div><div class="detail-value">${report.date || currentDate.toISOString().split("T")[0]} ${isFuture ? '<span class="future-badge"><i class="fas fa-calendar-week"></i> Future Date</span>' : ""}</div></div>
+      <div class="report-detail-item"><div class="detail-label"><i class="fas fa-sun"></i> Morning Commitment</div><div class="detail-value"><span class="number-badge"><i class="fas fa-bullseye"></i> ${report.morningTarget} students to convert</span></div></div>
+      <div class="report-detail-item"><div class="detail-label"><i class="fas fa-moon"></i> Evening Completion</div><div class="detail-value"><span class="number-badge" style="background:#e8f5e9; color:#2e7d32;"><i class="fas fa-check-circle"></i> ${report.eveningCompleted} students converted</span></div></div>
+      <div class="report-detail-item"><div class="detail-label"><i class="fas fa-chart-line"></i> Conversion Rate</div><div class="detail-value"><div style="font-size:1.5rem; font-weight:800; color:#c4416b;">${rate}%</div><div class="progress-bar" style="height:8px;"><div class="progress-fill" style="width: ${rate}%;"></div></div></div></div>
+      <div class="report-detail-item"><div class="detail-label"><i class="fas fa-tasks"></i> Remaining</div><div class="detail-value">${remaining > 0 ? remaining + " student(s) left to convert" : report.morningTarget === 0 ? "No targets set for this date" : "🎯 All conversion targets achieved!"}</div></div>
+      <div class="insight-box"><i class="fas fa-chart-simple"></i> <strong>${isFuture ? "Future Date Notice" : "Conversion Insight"}</strong><br/>${isFuture ? "📅 This is a future date. No data available yet. Targets and completions will be recorded when the day arrives." : status === "completed" ? "✅ Staff achieved 100% of student conversion target. Excellent performance!" : status === "partial" ? "⚠️ Staff converted ${rate}% of target. ${remaining} more student(s) required. Follow-up needed." : "❌ No students converted today. Immediate coaching recommended."}</div>
+    `;
+        document.getElementById("reportModal").classList.add("active");
+      }
+
+      function closeModal() {
+        document.getElementById("reportModal").classList.remove("active");
+      }
+      function updateDateDisplay() {
+        const options = {
+          weekday: "short",
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        };
+        document.getElementById("currentDateDisplay").innerHTML =
+          currentDate.toLocaleDateString("en-US", options);
+      }
+
+      function refreshAll() {
+        updateStaffReports();
+        renderStats();
+        renderBranchTabs();
+        renderReportsTable();
+        updateDateDisplay();
+      }
+
+      function prevDay() {
+        currentDate.setDate(currentDate.getDate() - 1);
+        refreshAll();
+      }
+      function nextDay() {
+        currentDate.setDate(currentDate.getDate() + 1);
+        refreshAll();
+      }
+      function resetToToday() {
+        currentDate = new Date(2025, 2, 25);
+        refreshAll();
+      }
+
+      function setupEventListeners() {
+        document
+          .getElementById("closeModalBtn")
+          .addEventListener("click", closeModal);
+        const modal = document.getElementById("reportModal");
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && modal.classList.contains("active"))
+            closeModal();
+        });
+        document
+          .getElementById("prevDayBtn")
+          .addEventListener("click", prevDay);
+        document
+          .getElementById("nextDayBtn")
+          .addEventListener("click", nextDay);
+        document
+          .getElementById("datePickerBadge")
+          .addEventListener("click", resetToToday);
+
+        const searchInput = document.getElementById("searchStaffInput");
+        const clearBtn = document.getElementById("clearSearchBtn");
+        searchInput.addEventListener("input", (e) => {
+          currentSearchTerm = e.target.value;
+          clearBtn.style.display = currentSearchTerm ? "inline-block" : "none";
+          renderReportsTable();
+        });
+        clearBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          currentSearchTerm = "";
+          clearBtn.style.display = "none";
+          renderReportsTable();
+        });
+      }
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, (m) =>
+          m === "&" ? "&amp;" : m === "<" ? "&lt;" : "&gt;",
+        );
+      }
+
+      updateStaffReports();
+      setupEventListeners();
+      refreshAll();
+    </script>
+  </body>
+</html>

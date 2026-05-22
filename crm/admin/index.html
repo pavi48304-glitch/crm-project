@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin CRM | Main Portal</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      body {
+        background: linear-gradient(
+          135deg,
+          #e8f5e9 0%,
+          #fce4ec 50%,
+          #f3e5f5 100%
+        );
+        min-height: 100vh;
+      }
+      .portal-container {
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        width: 280px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(2px);
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.05);
+        border-right: 1px solid rgba(156, 204, 101, 0.3);
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .sidebar-header {
+        padding: 28px 24px 16px;
+        border-bottom: 2px solid #c8e6c9;
+        text-align: center;
+      }
+      .sidebar-header h2 {
+        font-size: 1.65rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #2e7d32, #c2185b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .sidebar-header p {
+        font-size: 0.75rem;
+        color: #ad7a8c;
+        margin-top: 8px;
+        font-weight: 500;
+      }
+      .admin-user {
+        padding: 14px 20px;
+        margin: 8px 16px;
+        background: linear-gradient(95deg, #f1f8e9, #ffe4ec);
+        border-radius: 40px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #2e7d32;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .sidebar-nav {
+        flex: 1;
+        padding: 0 16px 20px;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 16px;
+        margin: 6px 0;
+        border-radius: 14px;
+        color: #2c3e2f;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.25s ease;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .nav-item i {
+        width: 26px;
+        font-size: 1.2rem;
+        color: #d47a9a;
+      }
+      .nav-item:hover {
+        background: linear-gradient(95deg, #f1f8e9, #ffe4ec);
+        color: #b84c6f;
+        transform: translateX(4px);
+      }
+      .nav-item.active {
+        background: linear-gradient(95deg, #e8f0e3, #ffe0e8);
+        color: #236b46;
+        border-left: 4px solid #e69db3;
+      }
+      .main-content {
+        flex: 1;
+        padding: 24px 32px;
+        overflow-x: auto;
+      }
+      iframe {
+        width: 100%;
+        height: calc(100vh - 48px);
+        border: none;
+        border-radius: 28px;
+        background: transparent;
+      }
+      .welcome-banner {
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 28px;
+        padding: 48px;
+        text-align: center;
+        backdrop-filter: blur(8px);
+      }
+      @media (max-width: 800px) {
+        .sidebar {
+          width: 80px;
+        }
+        .sidebar-header h2 span,
+        .sidebar-header p,
+        .nav-item span,
+        .admin-user span {
+          display: none;
+        }
+        .nav-item {
+          justify-content: center;
+        }
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="portal-container">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2><i class="fas fa-chalkboard-user"></i> <span>Admin CRM</span></h2>
+          <p>CRM Head</p>
+        </div>
+        <div class="admin-user">
+          <i class="fas fa-user-circle"></i> <span>Arjun Mehta</span>
+        </div>
+        <div class="sidebar-nav">
+          <a
+            href="dashboard.html"
+            class="nav-item"
+            data-view="dashboard"
+            target="content-frame"
+            ><i class="fas fa-chart-line"></i> <span>Dashboard</span></a
+          >
+          <a
+            href="Students Management.html"
+            class="nav-item"
+            data-view="students"
+            target="content-frame"
+            ><i class="fas fa-users"></i> <span>Students Management</span></a
+          >
+          <a
+            href="Staff Management.html"
+            class="nav-item"
+            data-view="staff"
+            target="content-frame"
+            ><i class="fas fa-chalkboard-user"></i>
+            <span>Staff Management</span></a
+          >
+          <a
+            href="Branch Management.html"
+            class="nav-item"
+            data-view="branches"
+            target="content-frame"
+            ><i class="fas fa-store"></i> <span>Branch Management</span></a
+          >
+          <a
+            href="Courses.html"
+            class="nav-item"
+            data-view="courses"
+            target="content-frame"
+            ><i class="fas fa-book-open"></i> <span>Courses</span></a
+          >
+          <a
+            href="Trainers.html"
+            class="nav-item"
+            data-view="trainers"
+            target="content-frame"
+            ><i class="fas fa-chalkboard-user"></i> <span>Trainers</span></a
+          >
+          <a
+            href="Schedule.html"
+            class="nav-item"
+            data-view="schedule"
+            target="content-frame"
+            ><i class="fas fa-calendar-alt"></i> <span>Schedule</span></a
+          >
+          <a
+            href="Reports.html"
+            class="nav-item"
+            data-view="reports"
+            target="content-frame"
+            ><i class="fas fa-chart-pie"></i> <span>Reports</span></a
+          >
+          <a
+            href="Fees.html"
+            class="nav-item"
+            data-view="fees"
+            target="content-frame"
+            ><i class="fas fa-coins"></i> <span>Fees</span></a
+          >
+          <a
+            href="Communication.html"
+            class="nav-item"
+            data-view="communication"
+            target="content-frame"
+            ><i class="fas fa-comments"></i> <span>Communication</span></a
+          >
+        </div>
+      </aside>
+      <main class="main-content">
+        <iframe
+          name="content-frame"
+          id="content-frame"
+          src="dashboard.html"
+        ></iframe>
+      </main>
+    </div>
+    <script>
+      // Set active state based on clicked link
+      document.querySelectorAll(".nav-item").forEach((link) => {
+        link.addEventListener("click", function () {
+          document
+            .querySelectorAll(".nav-item")
+            .forEach((l) => l.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+      // If initial load, set dashboard active
+      const currentPath = window.location.pathname;
+      if (currentPath.includes("dashboard.html")) {
+        document
+          .querySelector('.nav-item[data-view="dashboard"]')
+          .classList.add("active");
+      }
+    </script>
+  </body>
+</html>

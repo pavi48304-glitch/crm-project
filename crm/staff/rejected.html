@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rejected Applications - Staff CRM</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #fff9fa 0%,
+          #fff0f5 25%,
+          #f0fff0 50%,
+          #e8f5e9 75%,
+          #e0f2e0 100%
+        );
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        color: #1e293b;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        background: linear-gradient(145deg, #ffffff 0%, #fafafa 100%);
+        color: #1e293b;
+        padding: 20px 0;
+        overflow-y: auto;
+        z-index: 1000;
+        box-shadow: 2px 0 20px rgba(255, 182, 193, 0.15);
+        border-right: 1px solid #ffe6eb;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar-header {
+        padding: 0 24px 24px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .sidebar-header h3 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ff6b8b, #6b9b6b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .user-info {
+        padding: 20px 24px;
+        border-bottom: 1px solid #ffe6eb;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(145deg, #ffb6c7, #b4e0b4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e293b;
+        font-size: 24px;
+        box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+      }
+
+      .user-details {
+        flex: 1;
+      }
+
+      .user-name {
+        font-weight: 700;
+        color: #1e293b;
+        font-size: 16px;
+      }
+
+      .user-id {
+        font-size: 12px;
+        color: #ff6b8b;
+        font-weight: 600;
+      }
+
+      .nav-links-container {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .nav-link {
+        color: #334155;
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: all 0.2s;
+        cursor: pointer;
+        border-left: 4px solid transparent;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: #fff1f3;
+        color: #ff6b8b;
+        border-left-color: #ff6b8b;
+      }
+
+      .nav-link i {
+        width: 22px;
+        font-size: 18px;
+        color: #6b9b6b;
+      }
+
+      .nav-link:hover i,
+      .nav-link.active i {
+        color: #ff6b8b;
+      }
+
+      .main-content {
+        margin-left: 280px;
+        padding: 20px;
+      }
+
+      .top-bar {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        padding: 15px 25px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(255, 182, 193, 0.15);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #ffe6eb;
+      }
+
+      .staff-info h4 {
+        margin: 0;
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      .staff-info span {
+        color: #6b9b6b;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .logout-btn {
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1.5px solid #ffd9e0;
+        padding: 8px 22px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .logout-btn:hover {
+        background: #fff1f3;
+        border-color: #ff6b8b;
+      }
+
+      .section-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(5px);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(107, 155, 107, 0.1);
+        border: 1px solid #e6f3e6;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .card-header h5 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0;
+      }
+
+      .card-header h5 i {
+        margin-right: 10px;
+        color: #ff6b8b;
+      }
+
+      .table-responsive {
+        overflow-x: auto;
+        border-radius: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #fff5f7;
+        padding: 16px 20px;
+        text-align: left;
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 13px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      td {
+        padding: 16px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      tr:hover {
+        background: #fffafb;
+      }
+
+      .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 40px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn-info {
+        background: #e6f3e6;
+        color: #2d6a4f;
+      }
+
+      .btn-info:hover {
+        background: #d0e8d0;
+        transform: scale(0.98);
+      }
+
+      .btn-success {
+        background: #6b9b6b;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background: #5a835a;
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: #ff6b8b;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #ff4d6d;
+        transform: scale(0.98);
+      }
+
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .action-group {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .mobile-toggle {
+        display: none;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1001;
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1px solid #ffd9e0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 182, 193, 0.3);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 28px;
+        width: 90%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+        border: 2px solid #ffe6eb;
+        box-shadow: 0 20px 60px rgba(255, 107, 139, 0.15);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .modal-header h3 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: #94a3b8;
+      }
+
+      .close-btn:hover {
+        color: #ff6b8b;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        color: #334155;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1.5px solid #ffe6eb;
+        border-radius: 12px;
+        font-size: 14px;
+        background: #ffffff;
+        color: #1e293b;
+        transition: all 0.2s;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: #ffb6c7;
+        box-shadow: 0 0 0 3px rgba(255, 182, 199, 0.2);
+      }
+
+      .form-control[readonly] {
+        background: #f8f9fa;
+        color: #475569;
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .btn-group .btn {
+        flex: 1;
+      }
+
+      .badge {
+        padding: 4px 8px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        display: inline-block;
+      }
+
+      .badge-danger {
+        background: #fee2e5;
+        color: #e63946;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          position: fixed;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+        }
+
+        .mobile-toggle {
+          display: block;
+        }
+
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="mobile-toggle" id="sidebarToggle">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>Staff CRM</h3>
+      </div>
+
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="user-details">
+          <div class="user-name">Loading...</div>
+          <div class="user-id">Loading...</div>
+        </div>
+      </div>
+
+      <div class="nav-links-container">
+        <nav>
+          <a href="dashboard.html" class="nav-link">
+            <i class="fas fa-home"></i> Dashboard
+          </a>
+          <a href="attendance.html" class="nav-link">
+            <i class="fas fa-calendar-check"></i> Staff Attendance
+          </a>
+          <a href="commitment.html" class="nav-link">
+            <i class="fas fa-clock"></i> Commitments
+          </a>
+          <a href="lead.html" class="nav-link">
+            <i class="fas fa-chart-line"></i> Lead Generate
+          </a>
+          <a href="registered.html" class="nav-link">
+            <i class="fas fa-user-graduate"></i> Registered
+          </a>
+          <a href="pending.html" class="nav-link">
+            <i class="fas fa-hourglass-half"></i> Pending
+          </a>
+          <a href="rejected.html" class="nav-link active">
+            <i class="fas fa-times-circle"></i> Rejected
+          </a>
+          <a href="courses.html" class="nav-link">
+            <i class="fas fa-book"></i> Courses
+          </a>
+          <a href="trainers.html" class="nav-link">
+            <i class="fas fa-chalkboard-teacher"></i> Trainers
+          </a>
+          <a href="payment.html" class="nav-link">
+            <i class="fas fa-credit-card"></i> Payment Details
+          </a>
+          <a href="reports.html" class="nav-link">
+            <i class="fas fa-file-alt"></i> View Reports
+          </a>
+          <a href="support.html" class="nav-link">
+            <i class="fab fa-whatsapp"></i> Admin Support
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="staff-info">
+          <h4>Welcome, <span id="staffName">Sarah Johnson</span></h4>
+          <span
+            ><i class="far fa-calendar-alt"></i> <span id="currentDate"></span
+          ></span>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+
+      <!-- Rejected Section -->
+      <div class="section-card">
+        <div class="card-header">
+          <h5><i class="fas fa-times-circle"></i> Rejected Applications</h5>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Reason</th>
+                <th>Date</th>
+                <th style="min-width: 200px">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rejectedTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Rejected Student Modal -->
+    <div id="viewRejectedModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>
+            <i
+              class="fas fa-times-circle"
+              style="color: #e63946; margin-right: 10px"
+            ></i>
+            Rejected Application Details
+          </h3>
+          <button class="close-btn" onclick="closeModal('viewRejectedModal')">
+            &times;
+          </button>
+        </div>
+        <div id="viewRejectedDetails"></div>
+        <button
+          class="btn btn-primary"
+          onclick="closeModal('viewRejectedModal')"
+          style="width: 100%; margin-top: 20px"
+        >
+          <i class="fas fa-check"></i> Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Restore Confirmation Modal -->
+    <div id="restoreConfirmModal" class="modal">
+      <div class="modal-content" style="max-width: 400px; text-align: center">
+        <i
+          class="fas fa-history"
+          style="font-size: 48px; color: #ff6b8b; margin-bottom: 16px"
+        ></i>
+        <h3 style="margin: 0 0 10px 0; color: #1e293b">Restore Application</h3>
+        <p
+          style="color: #475569; margin-bottom: 20px"
+          id="restoreStudentName"
+        ></p>
+        <p style="color: #64748b; font-size: 14px; margin-bottom: 20px">
+          This student will be moved to the Pending page for review.
+        </p>
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="confirmRestore()">
+            <i class="fas fa-check-circle"></i> Restore
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="closeModal('restoreConfirmModal')"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sample Data - Rejected Students with more details
+      let rejectedStudents = [
+        {
+          id: 1,
+          studentId: "STU005",
+          name: "Eva Green",
+          course: "Cloud Computing",
+          phone: "123-456-7894",
+          email: "eva@email.com",
+          reason: "Incomplete documents",
+          comments: "Missing educational certificates and ID proof",
+          date: "2026-03-05",
+          source: "Website",
+          knowledge: "Intermediate",
+          qualification: "Bachelor's in IT",
+        },
+        {
+          id: 2,
+          studentId: "STU008",
+          name: "Henry Adams",
+          course: "Web Development",
+          phone: "123-456-7897",
+          email: "henry@email.com",
+          reason: "Eligibility criteria not met",
+          comments: "Does not have required programming experience",
+          date: "2026-03-06",
+          source: "Referral",
+          knowledge: "Beginner",
+          qualification: "Associate Degree",
+        },
+        {
+          id: 3,
+          studentId: "STU009",
+          name: "Iris Chen",
+          course: "Data Science",
+          phone: "123-456-7898",
+          email: "iris@email.com",
+          reason: "Background verification failed",
+          comments: "Unable to verify previous employment",
+          date: "2026-03-07",
+          source: "Website",
+          knowledge: "Advanced",
+          qualification: "Master's in Statistics",
+        },
+        {
+          id: 4,
+          studentId: "STU010",
+          name: "Jack Wilson",
+          course: "UI/UX Design",
+          phone: "123-456-7899",
+          email: "jack@email.com",
+          reason: "Low test scores",
+          comments: "Scored below minimum requirement in aptitude test",
+          date: "2026-03-08",
+          source: "Social Media",
+          knowledge: "Beginner",
+          qualification: "Bachelor's in Design",
+        },
+        {
+          id: 5,
+          studentId: "STU011",
+          name: "Karen Smith",
+          course: "Mobile Development",
+          phone: "123-456-7800",
+          email: "karen@email.com",
+          reason: "Incomplete application",
+          comments: "Did not submit portfolio and project work",
+          date: "2026-03-08",
+          source: "Walk-in",
+          knowledge: "Intermediate",
+          qualification: "Bachelor's in Computer Science",
+        },
+      ];
+
+      let currentRejectedId = null;
+
+      document.addEventListener("DOMContentLoaded", function () {
+        loadUserInfo();
+        updateDateTime();
+        updateRejectedTable();
+
+        document
+          .getElementById("sidebarToggle")
+          ?.addEventListener("click", function () {
+            document.getElementById("sidebar").classList.toggle("active");
+          });
+      });
+
+      function loadUserInfo() {
+        let staffInfo = localStorage.getItem("loggedInStaff");
+        if (staffInfo) {
+          let staff = JSON.parse(staffInfo);
+          document.querySelector(".user-name").textContent = staff.name;
+          document.querySelector(".user-id").textContent =
+            `Staff ID: ${staff.id}`;
+          document.getElementById("staffName").textContent = staff.name;
+        } else {
+          window.location.href = "index.html";
+        }
+      }
+
+      function updateDateTime() {
+        let now = new Date();
+        document.getElementById("currentDate").textContent =
+          now.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+      }
+
+      function updateRejectedTable() {
+        let tbody = document.getElementById("rejectedTable");
+        if (!tbody) return;
+
+        tbody.innerHTML = "";
+
+        rejectedStudents.forEach((student) => {
+          let row = tbody.insertRow();
+          row.innerHTML = `
+            <td><span class="badge badge-danger">${student.studentId}</span></td>
+            <td><strong>${student.name}</strong></td>
+            <td>${student.course}</td>
+            <td>${student.reason}</td>
+            <td>${student.date}</td>
+            <td>
+              <div class="action-group">
+                <button class="btn btn-info btn-sm" onclick="viewRejectedDetails(${student.id})">
+                  <i class="fas fa-eye"></i> View
+                </button>
+                <button class="btn btn-success btn-sm" onclick="restoreStudent(${student.id})" style="background: #ff6b8b;">
+                  <i class="fas fa-history"></i> Restore
+                </button>
+              </div>
+            </td>
+          `;
+        });
+      }
+
+      function viewRejectedDetails(id) {
+        let student = rejectedStudents.find((s) => s.id === id);
+        if (student) {
+          let detailsDiv = document.getElementById("viewRejectedDetails");
+          detailsDiv.innerHTML = `
+            <div class="details-grid">
+              <div class="form-group">
+                <label>Student ID:</label>
+                <input type="text" class="form-control" value="${student.studentId}" readonly>
+              </div>
+              <div class="form-group">
+                <label>Full Name:</label>
+                <input type="text" class="form-control" value="${student.name}" readonly>
+              </div>
+            </div>
+            <div class="details-grid">
+              <div class="form-group">
+                <label>Course:</label>
+                <input type="text" class="form-control" value="${student.course}" readonly>
+              </div>
+              <div class="form-group">
+                <label>Phone:</label>
+                <input type="text" class="form-control" value="${student.phone}" readonly>
+              </div>
+            </div>
+            <div class="details-grid">
+              <div class="form-group">
+                <label>Email:</label>
+                <input type="email" class="form-control" value="${student.email}" readonly>
+              </div>
+              <div class="form-group">
+                <label>Source:</label>
+                <input type="text" class="form-control" value="${student.source}" readonly>
+              </div>
+            </div>
+            <div class="details-grid">
+              <div class="form-group">
+                <label>Knowledge Level:</label>
+                <input type="text" class="form-control" value="${student.knowledge}" readonly>
+              </div>
+              <div class="form-group">
+                <label>Qualification:</label>
+                <input type="text" class="form-control" value="${student.qualification}" readonly>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Rejection Reason:</label>
+              <textarea class="form-control" rows="2" readonly>${student.reason}</textarea>
+            </div>
+            <div class="form-group">
+              <label>Additional Comments:</label>
+              <textarea class="form-control" rows="2" readonly>${student.comments || "No additional comments"}</textarea>
+            </div>
+            <div class="details-grid">
+              <div class="form-group">
+                <label>Rejection Date:</label>
+                <input type="text" class="form-control" value="${student.date}" readonly>
+              </div>
+            </div>
+          `;
+          document.getElementById("viewRejectedModal").classList.add("active");
+        }
+      }
+
+      function restoreStudent(id) {
+        let student = rejectedStudents.find((s) => s.id === id);
+        if (student) {
+          currentRejectedId = id;
+          document.getElementById("restoreStudentName").textContent =
+            `Restore "${student.name}"?`;
+          document
+            .getElementById("restoreConfirmModal")
+            .classList.add("active");
+        }
+      }
+
+      function confirmRestore() {
+        if (!currentRejectedId) return;
+
+        let student = rejectedStudents.find((s) => s.id === currentRejectedId);
+
+        if (student) {
+          // Create pending task data
+          let pendingData = {
+            id: Date.now(), // Generate unique ID
+            studentId: student.studentId,
+            name: student.name,
+            phone: student.phone,
+            email: student.email,
+            task: "Review Rejected Application - " + student.course,
+            type: "rejected_review",
+            originalReason: student.reason,
+            comments: student.comments,
+            restoredDate: new Date().toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            }),
+          };
+
+          // Store in sessionStorage for pending page
+          sessionStorage.setItem(
+            "restoredFromRejected",
+            JSON.stringify(pendingData),
+          );
+
+          // Remove from rejected list
+          rejectedStudents = rejectedStudents.filter(
+            (s) => s.id !== currentRejectedId,
+          );
+
+          // Update the table
+          updateRejectedTable();
+
+          // Close modal
+          closeModal("restoreConfirmModal");
+
+          // Show success message
+          alert(
+            `✅ Student "${student.name}" has been restored and moved to Pending page for review.`,
+          );
+
+          // Redirect to pending.html
+          setTimeout(() => {
+            window.location.href = "pending.html";
+          }, 1500);
+        }
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove("active");
+        currentRejectedId = null;
+      }
+
+      function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          localStorage.removeItem("loggedInStaff");
+          window.location.href = "index.html";
+        }
+      }
+
+      // Close modals when clicking outside
+      window.onclick = function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.classList.remove("active");
+          currentRejectedId = null;
+        }
+      };
+    </script>
+  </body>
+</html>

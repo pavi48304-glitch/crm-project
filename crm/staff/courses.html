@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses - Staff CRM</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #fff9fa 0%,
+          #fff0f5 25%,
+          #f0fff0 50%,
+          #e8f5e9 75%,
+          #e0f2e0 100%
+        );
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        color: #1e293b;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        background: linear-gradient(145deg, #ffffff 0%, #fafafa 100%);
+        color: #1e293b;
+        padding: 20px 0;
+        overflow-y: auto;
+        z-index: 1000;
+        box-shadow: 2px 0 20px rgba(255, 182, 193, 0.15);
+        border-right: 1px solid #ffe6eb;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar-header {
+        padding: 0 24px 24px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .sidebar-header h3 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ff6b8b, #6b9b6b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .user-info {
+        padding: 20px 24px;
+        border-bottom: 1px solid #ffe6eb;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(145deg, #ffb6c7, #b4e0b4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e293b;
+        font-size: 24px;
+        box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+      }
+
+      .user-details {
+        flex: 1;
+      }
+
+      .user-name {
+        font-weight: 700;
+        color: #1e293b;
+        font-size: 16px;
+      }
+
+      .user-id {
+        font-size: 12px;
+        color: #ff6b8b;
+        font-weight: 600;
+      }
+
+      .nav-links-container {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .nav-link {
+        color: #334155;
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: all 0.2s;
+        cursor: pointer;
+        border-left: 4px solid transparent;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: #fff1f3;
+        color: #ff6b8b;
+        border-left-color: #ff6b8b;
+      }
+
+      .nav-link i {
+        width: 22px;
+        font-size: 18px;
+        color: #6b9b6b;
+      }
+
+      .nav-link:hover i,
+      .nav-link.active i {
+        color: #ff6b8b;
+      }
+
+      .main-content {
+        margin-left: 280px;
+        padding: 20px;
+      }
+
+      .top-bar {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        padding: 15px 25px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(255, 182, 193, 0.15);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #ffe6eb;
+      }
+
+      .staff-info h4 {
+        margin: 0;
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      .staff-info span {
+        color: #6b9b6b;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .logout-btn {
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1.5px solid #ffd9e0;
+        padding: 8px 22px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .logout-btn:hover {
+        background: #fff1f3;
+        border-color: #ff6b8b;
+      }
+
+      .section-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(5px);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(107, 155, 107, 0.1);
+        border: 1px solid #e6f3e6;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .card-header h5 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0;
+      }
+
+      .card-header h5 i {
+        margin-right: 10px;
+        color: #ff6b8b;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 40px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 600;
+      }
+
+      .btn-primary {
+        background: #ff6b8b;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #ff4d6d;
+        transform: scale(0.98);
+      }
+
+      .btn-success {
+        background: #6b9b6b;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background: #5a835a;
+        transform: scale(0.98);
+      }
+
+      .btn-info {
+        background: #e6f3ff;
+        color: #2c7da0;
+      }
+
+      .btn-info:hover {
+        background: #d1e9ff;
+        transform: scale(0.98);
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .course-card {
+        background: #fff5f7;
+        border-radius: 20px;
+        padding: 20px;
+        border: 1px solid #ffe6eb;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .course-card:hover {
+        background: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255, 107, 139, 0.1);
+      }
+
+      .course-card h6 {
+        color: #1e293b;
+        font-weight: 600;
+        margin-bottom: 12px;
+        font-size: 18px;
+        border-bottom: 2px solid #ff6b8b;
+        padding-bottom: 8px;
+        display: inline-block;
+      }
+
+      .course-detail {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin-bottom: 8px;
+        color: #334155;
+        font-weight: 500;
+      }
+
+      .course-detail span:first-child {
+        color: #64748b;
+      }
+
+      .course-detail span:last-child {
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      .badge-container {
+        display: flex;
+        gap: 8px;
+        margin: 15px 0;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        padding: 6px 12px;
+        border-radius: 40px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .badge-primary {
+        background: #fff1f3;
+        color: #ff6b8b;
+      }
+
+      .badge-info {
+        background: #e6f3ff;
+        color: #2c7da0;
+      }
+
+      .badge-success {
+        background: #e3f2e3;
+        color: #2d6a4f;
+      }
+
+      .badge-warning {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .button-group .btn {
+        flex: 1;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .mobile-toggle {
+        display: none;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1001;
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1px solid #ffd9e0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 182, 193, 0.3);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 28px;
+        width: 90%;
+        max-width: 600px;
+        max-height: 90vh;
+        overflow-y: auto;
+        border: 2px solid #ffe6eb;
+        box-shadow: 0 20px 60px rgba(255, 107, 139, 0.15);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .modal-header h3 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: #94a3b8;
+      }
+
+      .close-btn:hover {
+        color: #ff6b8b;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        color: #334155;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1.5px solid #ffe6eb;
+        border-radius: 12px;
+        font-size: 14px;
+        background: #ffffff;
+        color: #1e293b;
+        transition: all 0.2s;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: #ffb6c7;
+        box-shadow: 0 0 0 3px rgba(255, 182, 199, 0.2);
+      }
+
+      .form-control[readonly] {
+        background: #f8f9fa;
+        color: #475569;
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #ffe6eb;
+        border-radius: 40px;
+        overflow: hidden;
+        margin: 10px 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #ff6b8b, #ff4d6d);
+        border-radius: 40px;
+      }
+
+      .stats-box {
+        background: #fff1f3;
+        border-radius: 16px;
+        padding: 15px;
+        margin: 15px 0;
+      }
+
+      .stat-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .stat-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .stat-label {
+        color: #64748b;
+        font-size: 13px;
+      }
+
+      .stat-value {
+        color: #1e293b;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          position: fixed;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+        }
+
+        .mobile-toggle {
+          display: block;
+        }
+
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="mobile-toggle" id="sidebarToggle">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>Staff CRM</h3>
+      </div>
+
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="user-details">
+          <div class="user-name">Loading...</div>
+          <div class="user-id">Loading...</div>
+        </div>
+      </div>
+
+      <div class="nav-links-container">
+        <nav>
+          <a href="dashboard.html" class="nav-link">
+            <i class="fas fa-home"></i> Dashboard
+          </a>
+          <a href="attendance.html" class="nav-link">
+            <i class="fas fa-calendar-check"></i> Staff Attendance
+          </a>
+          <a href="commitment.html" class="nav-link">
+            <i class="fas fa-clock"></i> Commitments
+          </a>
+          <a href="lead.html" class="nav-link">
+            <i class="fas fa-chart-line"></i> Lead Generate
+          </a>
+          <a href="registered.html" class="nav-link">
+            <i class="fas fa-user-graduate"></i> Registered
+          </a>
+          <a href="pending.html" class="nav-link">
+            <i class="fas fa-hourglass-half"></i> Pending
+          </a>
+          <a href="rejected.html" class="nav-link">
+            <i class="fas fa-times-circle"></i> Rejected
+          </a>
+          <a href="courses.html" class="nav-link active">
+            <i class="fas fa-book"></i> Courses
+          </a>
+          <a href="trainers.html" class="nav-link">
+            <i class="fas fa-chalkboard-teacher"></i> Trainers
+          </a>
+          <a href="payment.html" class="nav-link">
+            <i class="fas fa-credit-card"></i> Payment Details
+          </a>
+          <a href="reports.html" class="nav-link">
+            <i class="fas fa-file-alt"></i> View Reports
+          </a>
+          <a href="support.html" class="nav-link">
+            <i class="fab fa-whatsapp"></i> Admin Support
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="staff-info">
+          <h4>Welcome, <span id="staffName">Sarah Johnson</span></h4>
+          <span
+            ><i class="far fa-calendar-alt"></i> <span id="currentDate"></span
+          ></span>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+
+      <!-- Courses Section -->
+      <div class="section-card">
+        <div class="card-header">
+          <h5><i class="fas fa-book"></i> Course Management</h5>
+          <!-- Add Course button removed -->
+        </div>
+        <div class="row" id="courseList"></div>
+      </div>
+    </div>
+
+    <!-- View Course Modal -->
+    <div id="viewCourseModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>
+            <i
+              class="fas fa-info-circle"
+              style="color: #ff6b8b; margin-right: 10px"
+            ></i>
+            Course Details
+          </h3>
+          <button class="close-btn" onclick="closeModal('viewCourseModal')">
+            &times;
+          </button>
+        </div>
+        <div id="viewCourseDetails"></div>
+        <button
+          class="btn btn-primary"
+          onclick="closeModal('viewCourseModal')"
+          style="width: 100%; margin-top: 20px"
+        >
+          <i class="fas fa-check"></i> Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Know More Modal -->
+    <div id="knowMoreModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>
+            <i
+              class="fas fa-chart-line"
+              style="color: #ff6b8b; margin-right: 10px"
+            ></i>
+            Course Analytics
+          </h3>
+          <button class="close-btn" onclick="closeModal('knowMoreModal')">
+            &times;
+          </button>
+        </div>
+        <div id="knowMoreDetails"></div>
+        <button
+          class="btn btn-primary"
+          onclick="closeModal('knowMoreModal')"
+          style="width: 100%; margin-top: 20px"
+        >
+          <i class="fas fa-check"></i> Close
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Sample Data with 10 Development Courses
+      let courses = [
+        {
+          id: "CRS001",
+          name: "Full Stack Web Development",
+          duration: "8 months",
+          hours: "3-4 hours daily",
+          fees: "₹45,000",
+          trainer: "David Wilson",
+          schedule: "Mon-Wed-Fri 10AM",
+          students: 24,
+          interested: 156,
+          package: "₹8-12 LPA",
+          weight: "High Demand",
+          description:
+            "Complete web development course covering HTML, CSS, JavaScript, React, Node.js, MongoDB. Build 5 real-world projects and get placement assistance.",
+          curriculum: "Frontend, Backend, Database, Deployment",
+          prerequisites: "Basic computer knowledge",
+          rating: 4.8,
+        },
+        {
+          id: "CRS002",
+          name: "Data Science & Machine Learning",
+          duration: "10 months",
+          hours: "3-4 hours daily",
+          fees: "₹55,000",
+          trainer: "Michael Chen",
+          schedule: "Tue-Thu 2PM",
+          students: 18,
+          interested: 210,
+          package: "₹10-15 LPA",
+          weight: "Very High Demand",
+          description:
+            "Comprehensive data science program with Python, SQL, Machine Learning, Deep Learning, and AI concepts. Includes industry projects.",
+          curriculum: "Python, Statistics, ML Algorithms, Deep Learning, NLP",
+          prerequisites: "Basic programming knowledge",
+          rating: 4.9,
+        },
+        {
+          id: "CRS003",
+          name: "UI/UX Design Mastery",
+          duration: "6 months",
+          hours: "2-3 hours daily",
+          fees: "₹35,000",
+          trainer: "Emily Davis",
+          schedule: "Sat-Sun 9AM",
+          students: 15,
+          interested: 98,
+          package: "₹6-9 LPA",
+          weight: "Growing Demand",
+          description:
+            "Master user interface and experience design principles, Figma, prototyping, user research, and portfolio development.",
+          curriculum: "Design Thinking, Wireframing, Prototyping, User Testing",
+          prerequisites: "Creative mindset, no coding required",
+          rating: 4.7,
+        },
+        {
+          id: "CRS004",
+          name: "Mobile App Development",
+          duration: "7 months",
+          hours: "3-4 hours daily",
+          fees: "₹48,000",
+          trainer: "Alex Johnson",
+          schedule: "Mon-Wed 6PM",
+          students: 20,
+          interested: 134,
+          package: "₹7-11 LPA",
+          weight: "High Demand",
+          description:
+            "iOS and Android app development with React Native and Flutter. Learn to build cross-platform apps for both stores.",
+          curriculum:
+            "React Native, Flutter, API Integration, App Store Deployment",
+          prerequisites: "JavaScript knowledge",
+          rating: 4.6,
+        },
+        {
+          id: "CRS005",
+          name: "DevOps Engineering",
+          duration: "6 months",
+          hours: "3-4 hours daily",
+          fees: "₹50,000",
+          trainer: "Robert Smith",
+          schedule: "Tue-Thu 7PM",
+          students: 12,
+          interested: 87,
+          package: "₹9-14 LPA",
+          weight: "Very High Demand",
+          description:
+            "Master DevOps practices including CI/CD, Docker, Kubernetes, AWS, and infrastructure as code.",
+          curriculum: "Docker, Kubernetes, Jenkins, AWS, Terraform",
+          prerequisites: "Linux basics, programming knowledge",
+          rating: 4.8,
+        },
+        {
+          id: "CRS006",
+          name: "Cloud Computing (AWS/Azure)",
+          duration: "5 months",
+          hours: "2-3 hours daily",
+          fees: "₹42,000",
+          trainer: "Sarah Williams",
+          schedule: "Mon-Wed-Fri 4PM",
+          students: 16,
+          interested: 112,
+          package: "₹8-13 LPA",
+          weight: "Very High Demand",
+          description:
+            "Comprehensive cloud computing course with AWS and Azure. Prepare for cloud certification exams.",
+          curriculum:
+            "AWS Services, Azure Services, Cloud Architecture, Security",
+          prerequisites: "Basic IT knowledge",
+          rating: 4.7,
+        },
+        {
+          id: "CRS007",
+          name: "Cybersecurity & Ethical Hacking",
+          duration: "6 months",
+          hours: "3-4 hours daily",
+          fees: "₹52,000",
+          trainer: "James Brown",
+          schedule: "Sat-Sun 11AM",
+          students: 10,
+          interested: 145,
+          package: "₹8-12 LPA",
+          weight: "High Demand",
+          description:
+            "Learn network security, ethical hacking, penetration testing, and security best practices.",
+          curriculum:
+            "Network Security, Penetration Testing, Cryptography, Risk Management",
+          prerequisites: "Networking basics",
+          rating: 4.8,
+        },
+        {
+          id: "CRS008",
+          name: "Artificial Intelligence",
+          duration: "9 months",
+          hours: "3-4 hours daily",
+          fees: "₹58,000",
+          trainer: "Michael Chen",
+          schedule: "Tue-Thu 10AM",
+          students: 14,
+          interested: 178,
+          package: "₹12-18 LPA",
+          weight: "Very High Demand",
+          description:
+            "Advanced AI course covering neural networks, deep learning, computer vision, and NLP with practical implementations.",
+          curriculum:
+            "Neural Networks, Deep Learning, Computer Vision, NLP, Reinforcement Learning",
+          prerequisites: "Python, Mathematics",
+          rating: 4.9,
+        },
+        {
+          id: "CRS009",
+          name: "Blockchain Development",
+          duration: "5 months",
+          hours: "2-3 hours daily",
+          fees: "₹44,000",
+          trainer: "Thomas Lee",
+          schedule: "Mon-Wed 8PM",
+          students: 8,
+          interested: 76,
+          package: "₹10-16 LPA",
+          weight: "Emerging Demand",
+          description:
+            "Build blockchain applications, smart contracts, and decentralized apps (dApps) on Ethereum.",
+          curriculum:
+            "Blockchain Basics, Smart Contracts, Solidity, Web3.js, dApps",
+          prerequisites: "JavaScript, OOP concepts",
+          rating: 4.6,
+        },
+        {
+          id: "CRS010",
+          name: "Python Programming",
+          duration: "4 months",
+          hours: "2-3 hours daily",
+          fees: "₹32,000",
+          trainer: "Lisa Anderson",
+          schedule: "Wed-Fri 6PM",
+          students: 28,
+          interested: 198,
+          package: "₹5-8 LPA",
+          weight: "High Demand",
+          description:
+            "Master Python programming from basics to advanced. Learn automation, web scraping, and application development.",
+          curriculum:
+            "Python Basics, OOP, File Handling, Libraries, Web Scraping",
+          prerequisites: "Basic computer knowledge",
+          rating: 4.7,
+        },
+      ];
+
+      document.addEventListener("DOMContentLoaded", function () {
+        loadUserInfo();
+        updateDateTime();
+        updateCourseList();
+
+        document
+          .getElementById("sidebarToggle")
+          ?.addEventListener("click", function () {
+            document.getElementById("sidebar").classList.toggle("active");
+          });
+      });
+
+      function loadUserInfo() {
+        let staffInfo = localStorage.getItem("loggedInStaff");
+        if (staffInfo) {
+          let staff = JSON.parse(staffInfo);
+          document.querySelector(".user-name").textContent = staff.name;
+          document.querySelector(".user-id").textContent =
+            `Staff ID: ${staff.id}`;
+          document.getElementById("staffName").textContent = staff.name;
+        } else {
+          window.location.href = "index.html";
+        }
+      }
+
+      function updateDateTime() {
+        let now = new Date();
+        document.getElementById("currentDate").textContent =
+          now.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+      }
+
+      function updateCourseList() {
+        let container = document.getElementById("courseList");
+        if (!container) return;
+
+        container.innerHTML = "";
+
+        courses.forEach((course) => {
+          let card = document.createElement("div");
+          card.className = "col";
+          card.innerHTML = `
+        <div class="course-card">
+          <h6>${course.name}</h6>
+          
+          <div class="badge-container">
+            <span class="badge badge-primary">⭐ ${course.rating}</span>
+            <span class="badge badge-info">${course.students} Students</span>
+            <span class="badge badge-success">${course.weight}</span>
+          </div>
+          
+          <div class="course-detail">
+            <span>Duration:</span>
+            <span>${course.duration}</span>
+          </div>
+          <div class="course-detail">
+            <span>Fees:</span>
+            <span>${course.fees}</span>
+          </div>
+          <div class="course-detail">
+            <span>Trainer:</span>
+            <span>${course.trainer}</span>
+          </div>
+          <div class="course-detail">
+            <span>Schedule:</span>
+            <span>${course.schedule}</span>
+          </div>
+          <div class="course-detail">
+            <span>Expected Package:</span>
+            <span>${course.package}</span>
+          </div>
+          
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${Math.min(100, (course.interested / 250) * 100)}%"></div>
+          </div>
+          <div class="course-detail">
+            <span>Interested:</span>
+            <span>${course.interested} people</span>
+          </div>
+          
+          <div class="button-group">
+            <button class="btn btn-info" onclick="viewCourse('${course.id}')">
+              <i class="fas fa-eye"></i> View
+            </button>
+            <button class="btn btn-primary" onclick="knowMore('${course.id}')">
+              <i class="fas fa-chart-line"></i> Know More
+            </button>
+          </div>
+        </div>
+      `;
+          container.appendChild(card);
+        });
+      }
+
+      function viewCourse(courseId) {
+        let course = courses.find((c) => c.id === courseId);
+        if (course) {
+          let detailsDiv = document.getElementById("viewCourseDetails");
+          detailsDiv.innerHTML = `
+        <div class="stats-box">
+          <div class="stat-item">
+            <span class="stat-label">Course Name:</span>
+            <span class="stat-value">${course.name}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Duration:</span>
+            <span class="stat-value">${course.duration} (${course.hours})</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Fees:</span>
+            <span class="stat-value">${course.fees}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Trainer:</span>
+            <span class="stat-value">${course.trainer}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Schedule:</span>
+            <span class="stat-value">${course.schedule}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Current Students:</span>
+            <span class="stat-value">${course.students}</span>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Description:</label>
+          <textarea class="form-control" rows="3" readonly>${course.description}</textarea>
+        </div>
+        
+        <div class="details-grid">
+          <div class="form-group">
+            <label>Curriculum:</label>
+            <input type="text" class="form-control" value="${course.curriculum}" readonly>
+          </div>
+          <div class="form-group">
+            <label>Prerequisites:</label>
+            <input type="text" class="form-control" value="${course.prerequisites}" readonly>
+          </div>
+        </div>
+      `;
+          document.getElementById("viewCourseModal").classList.add("active");
+        }
+      }
+
+      function knowMore(courseId) {
+        let course = courses.find((c) => c.id === courseId);
+        if (course) {
+          let detailsDiv = document.getElementById("knowMoreDetails");
+          detailsDiv.innerHTML = `
+        <div class="stats-box">
+          <h6 style="margin-bottom: 15px; color: #ff6b8b;">${course.name} - Analytics</h6>
+          
+          <div class="stat-item">
+            <span class="stat-label">Market Demand:</span>
+            <span class="stat-value">${course.weight}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Expected Package:</span>
+            <span class="stat-value">${course.package}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Job Openings:</span>
+            <span class="stat-value">${Math.floor(course.interested * 2.5)}+ positions</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Average Rating:</span>
+            <span class="stat-value">⭐ ${course.rating}/5.0</span>
+          </div>
+        </div>
+        
+        <div class="stats-box">
+          <div class="stat-item">
+            <span class="stat-label">Total Interested:</span>
+            <span class="stat-value">${course.interested} people</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Enrolled Students:</span>
+            <span class="stat-value">${course.students}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Placement Rate:</span>
+            <span class="stat-value">${Math.floor(Math.random() * 20 + 80)}%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Industry Partners:</span>
+            <span class="stat-value">${Math.floor(Math.random() * 30 + 50)}+ companies</span>
+          </div>
+        </div>
+        
+        <div class="progress-bar" style="margin: 15px 0;">
+          <div class="progress-fill" style="width: ${Math.min(100, (course.interested / 250) * 100)}%"></div>
+        </div>
+        <div style="text-align: center; color: #64748b; font-size: 12px;">
+          Interest Level: ${Math.min(100, Math.floor((course.interested / 250) * 100))}% of target
+        </div>
+      `;
+          document.getElementById("knowMoreModal").classList.add("active");
+        }
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove("active");
+      }
+
+      function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          localStorage.removeItem("loggedInStaff");
+          window.location.href = "index.html";
+        }
+      }
+
+      // Close modals when clicking outside
+      window.onclick = function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.classList.remove("active");
+        }
+      };
+    </script>
+  </body>
+</html>

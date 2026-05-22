@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Staff Meeting Hub | Trainers & Staff Collaboration</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #fef9fc 0%, #fff2f7 100%);
+        padding: 28px 24px;
+        min-height: 100vh;
+      }
+      .app-container {
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 32px;
+        background: white;
+        padding: 18px 32px;
+        border-radius: 56px;
+        box-shadow: 0 6px 20px rgba(196, 65, 107, 0.08);
+        border: 1px solid rgba(232, 106, 146, 0.25);
+      }
+      .title-section h1 {
+        font-size: 1.85rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #c4416b, #2c7a4d);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .add-session-btn {
+        background: linear-gradient(105deg, #ffe4ed, #ffd6e2);
+        border: 1px solid #fbc4d4;
+        padding: 10px 28px;
+        border-radius: 48px;
+        font-weight: 600;
+        color: #b35f7c;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s;
+      }
+      .add-session-btn:hover {
+        background: #ffd9e6;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(232, 106, 146, 0.2);
+      }
+
+      /* Stats Bar */
+      .stats-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .stat-card {
+        background: white;
+        padding: 12px 24px;
+        border-radius: 48px;
+        border: 1px solid #ffe2ec;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 600;
+      }
+      .stat-card i {
+        font-size: 1.2rem;
+        color: #c4416b;
+      }
+      .stat-card span {
+        color: #4a3b41;
+      }
+
+      /* Two Column Layout - Staff Meetings & Webinars */
+      .meeting-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-bottom: 32px;
+      }
+      @media (max-width: 800px) {
+        .meeting-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Meeting Cards */
+      .meeting-panel {
+        background: white;
+        border-radius: 32px;
+        border: 1px solid #ffe2ec;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+      }
+      .panel-header {
+        background: linear-gradient(95deg, #fff8fb, #fff2f6);
+        padding: 20px 24px;
+        border-bottom: 2px solid #fadce8;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .panel-header i {
+        font-size: 1.8rem;
+      }
+      .panel-header h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #c4416b;
+      }
+      .panel-desc {
+        font-size: 0.7rem;
+        color: #b87f95;
+        margin-top: 4px;
+      }
+
+      .session-list {
+        padding: 20px;
+        max-height: 550px;
+        overflow-y: auto;
+      }
+      .session-card {
+        background: #fefafc;
+        border-radius: 24px;
+        padding: 18px;
+        margin-bottom: 16px;
+        border: 1px solid #f5e2ea;
+        transition: all 0.25s;
+      }
+      .session-card:hover {
+        background: #fff7fa;
+        transform: translateX(5px);
+        border-color: #f0b6ca;
+      }
+      .session-title {
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: #2d1c24;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .branch-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #e8f0fe;
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #1a66c9;
+        margin-bottom: 10px;
+        width: fit-content;
+      }
+      .trainer-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffeef3;
+        padding: 5px 12px;
+        border-radius: 40px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #c85c7e;
+        margin-bottom: 10px;
+        width: fit-content;
+      }
+      .schedule-detail {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .day-time {
+        background: #fff0f5;
+        padding: 4px 14px;
+        border-radius: 40px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #b13b60;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .link-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed #f0dce5;
+      }
+      .join-link {
+        background: linear-gradient(95deg, #e8f0fe, #e3edfc);
+        padding: 8px 16px;
+        border-radius: 40px;
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #1a66c9;
+        transition: 0.2s;
+      }
+      .join-link:hover {
+        background: #d4e3fc;
+        transform: translateY(-1px);
+      }
+      .send-link-btn {
+        background: #c4416b;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 40px;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.2s;
+      }
+      .send-link-btn:hover {
+        background: #9f2e52;
+        transform: scale(1.02);
+        box-shadow: 0 4px 12px rgba(196, 65, 107, 0.3);
+      }
+      .action-icons {
+        display: flex;
+        gap: 8px;
+      }
+      .edit-session,
+      .delete-session {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px 8px;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        transition: 0.2s;
+      }
+      .edit-session {
+        color: #2c7da0;
+      }
+      .delete-session {
+        color: #c85c7e;
+      }
+      .edit-session:hover,
+      .delete-session:hover {
+        background: #f0e2e8;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: #bc8b9b;
+        font-size: 0.85rem;
+      }
+
+      /* Admin Monitoring Panel */
+      .monitor-panel {
+        background: white;
+        border-radius: 32px;
+        padding: 24px;
+        border: 1px solid #ffe2ec;
+        margin-top: 20px;
+      }
+      .monitor-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #fadce8;
+      }
+      .monitor-header i {
+        font-size: 1.3rem;
+        color: #c4416b;
+      }
+      .monitor-header h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #c4416b;
+      }
+      .notification-area {
+        max-height: 280px;
+        overflow-y: auto;
+      }
+      .notif-entry {
+        padding: 12px;
+        border-bottom: 1px solid #f0e2e8;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .watch-meeting {
+        background: linear-gradient(95deg, #c4416b, #db527b);
+        border: none;
+        padding: 6px 16px;
+        border-radius: 30px;
+        color: white;
+        font-size: 0.7rem;
+        cursor: pointer;
+      }
+
+      /* Modal */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        visibility: hidden;
+        opacity: 0;
+        transition: 0.25s;
+      }
+      .modal-overlay.active {
+        visibility: visible;
+        opacity: 1;
+      }
+      .modal-content {
+        background: white;
+        max-width: 560px;
+        width: 90%;
+        border-radius: 48px;
+        padding: 32px;
+        border: 1px solid #ffd9e4;
+      }
+      .modal-content h2 {
+        font-size: 1.6rem;
+        color: #c4416b;
+        margin-bottom: 20px;
+      }
+      .form-group {
+        margin-bottom: 18px;
+      }
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #2d1f26;
+        font-size: 0.8rem;
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 32px;
+        border: 1.5px solid #f0cfda;
+        font-size: 0.9rem;
+      }
+      .modal-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .btn-save {
+        background: linear-gradient(95deg, #c4416b, #db527b);
+        border: none;
+        padding: 10px 28px;
+        border-radius: 40px;
+        color: white;
+        cursor: pointer;
+      }
+      .btn-cancel {
+        background: #f2e4e8;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 40px;
+        cursor: pointer;
+      }
+      .whatsapp-success {
+        animation: pulse 0.5s ease;
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="header">
+        <div class="title-section">
+          <h1><i class="fas fa-handshake"></i> Staff Collaboration Hub</h1>
+        </div>
+        <button class="add-session-btn" id="openModalBtn">
+          <i class="fas fa-plus-circle"></i> Schedule Session
+        </button>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-card">
+          <i class="fas fa-users"></i>
+          <span id="staffMeetingCount">0</span> Staff Meetings
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-chalkboard"></i>
+          <span id="webinarCount">0</span> Webinars / Vibinor
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-bell"></i> <span id="sentCount">0</span> Links Sent
+        </div>
+      </div>
+
+      <div class="meeting-grid">
+        <!-- Staff Meetings Column -->
+        <div class="meeting-panel">
+          <div class="panel-header">
+            <i class="fas fa-users" style="color: #2e7d32"></i>
+            <div>
+              <h2>👥 Staff Meetings</h2>
+              <div class="panel-desc">
+                Trainers & Staff coordination sessions
+              </div>
+            </div>
+          </div>
+          <div class="session-list" id="meetingList"></div>
+        </div>
+
+        <!-- Webinars / Vibinor Column -->
+        <div class="meeting-panel">
+          <div class="panel-header">
+            <i class="fas fa-chalkboard-teacher" style="color: #e67e22"></i>
+            <div>
+              <h2>🎤 Webinars & Vibinor</h2>
+              <div class="panel-desc">
+                Expert sessions, guest lectures, trainer-led webinars
+              </div>
+            </div>
+          </div>
+          <div class="session-list" id="webinarList"></div>
+        </div>
+      </div>
+
+      <!-- Admin Monitoring Panel -->
+      <div class="monitor-panel">
+        <div class="monitor-header">
+          <i class="fas fa-eye"></i>
+          <h3>📋 Admin Monitoring | Sent Meeting Links</h3>
+        </div>
+        <div id="notificationArea" class="notification-area"></div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="sessionModal" class="modal-overlay">
+      <div class="modal-content">
+        <h2 id="modalTitle"><i class="fas fa-plus"></i> Schedule Session</h2>
+        <form id="sessionForm">
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <label>Session Title *</label>
+            <input
+              type="text"
+              id="sessionTitle"
+              placeholder="e.g., Weekly Staff Sync"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Select Branch *</label>
+            <select id="branchSelect" required>
+              <option value="">-- Select Branch --</option>
+              <option value="Downtown Campus">🏢 Downtown Campus</option>
+              <option value="North Branch">🌳 North Branch</option>
+              <option value="West End Hub">🌊 West End Hub</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Trainer / Staff Name *</label>
+            <input
+              type="text"
+              id="trainerName"
+              placeholder="e.g., Rahul Verma"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Day(s) *</label>
+            <input
+              type="text"
+              id="sessionDays"
+              placeholder="e.g., Monday / Wed & Fri"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Time Slot *</label>
+            <input
+              type="text"
+              id="sessionTime"
+              placeholder="e.g., 10:00 AM - 11:30 AM"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Meeting Link (Google Meet / Zoom)</label>
+            <input
+              type="url"
+              id="sessionLink"
+              placeholder="https://meet.google.com/xxx"
+            />
+          </div>
+          <div class="form-group">
+            <label>Session Type *</label>
+            <select id="sessionType">
+              <option value="meeting">
+                👥 Staff Meeting (Trainer + Staff)
+              </option>
+              <option value="webinar">
+                🎤 Webinar / Vibinor (Expert Session)
+              </option>
+            </select>
+          </div>
+          <div class="modal-buttons">
+            <button type="button" class="btn-cancel" id="closeModalBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn-save">Save Session</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Store session data to pass to communication page
+      let pendingSessionData = null;
+
+      // Data: Only Staff Meetings & Webinars (no student classes)
+      let sessions = [
+        {
+          id: 1,
+          type: "meeting",
+          title: "Weekly Staff Sync",
+          branch: "Downtown Campus",
+          trainer: "Rahul Verma",
+          days: "Monday",
+          time: "9:00 AM - 10:00 AM",
+          link: "https://meet.google.com/staff-weekly",
+        },
+        {
+          id: 2,
+          type: "meeting",
+          title: "Curriculum Planning",
+          branch: "North Branch",
+          trainer: "Ankit Mehta",
+          days: "Friday",
+          time: "3:00 PM - 4:30 PM",
+          link: "https://zoom.us/j/curriculum-plan",
+        },
+        {
+          id: 3,
+          type: "meeting",
+          title: "Faculty Development",
+          branch: "West End Hub",
+          trainer: "Dr. Priya Sharma",
+          days: "Wednesday",
+          time: "11:00 AM - 12:30 PM",
+          link: "https://meet.google.com/faculty-dev",
+        },
+        {
+          id: 4,
+          type: "webinar",
+          title: "AI in Education",
+          branch: "Downtown Campus",
+          trainer: "Dr. Meera Iyer",
+          days: "Saturday",
+          time: "11:00 AM - 1:00 PM",
+          link: "https://meet.google.com/ai-webinar",
+        },
+        {
+          id: 5,
+          type: "webinar",
+          title: "Placement Vibinor",
+          branch: "North Branch",
+          trainer: "Rohan Khanna",
+          days: "Sunday",
+          time: "5:00 PM - 7:00 PM",
+          link: "https://teams.microsoft.com/placement-vibinor",
+        },
+        {
+          id: 6,
+          type: "webinar",
+          title: "Industry Trends",
+          branch: "West End Hub",
+          trainer: "Swati Deshmukh",
+          days: "Thursday",
+          time: "2:00 PM - 4:00 PM",
+          link: "https://zoom.us/j/industry-trends",
+        },
+      ];
+      let nextId = 7;
+      let editMode = false;
+      let currentEditId = null;
+      let notifications = [];
+
+      function renderAll() {
+        renderSection("meeting", "meetingList");
+        renderSection("webinar", "webinarList");
+        document.getElementById("staffMeetingCount").innerText =
+          sessions.filter((s) => s.type === "meeting").length;
+        document.getElementById("webinarCount").innerText = sessions.filter(
+          (s) => s.type === "webinar",
+        ).length;
+        document.getElementById("sentCount").innerText = notifications.length;
+      }
+
+      function renderSection(type, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const filtered = sessions.filter((s) => s.type === type);
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="empty-state"><i class="far fa-calendar-times"></i> No ${type === "meeting" ? "staff meetings" : "webinars"} scheduled</div>`;
+          return;
+        }
+        let html = "";
+        filtered.forEach((item) => {
+          const typeIcon = type === "meeting" ? "👥" : "🎤";
+          html += `
+        <div class="session-card" data-id="${item.id}">
+          <div class="session-title">
+            <span>${typeIcon} ${escapeHtml(item.title)}</span>
+            <div class="action-icons">
+              <button class="edit-session" data-id="${item.id}"><i class="fas fa-edit"></i></button>
+              <button class="delete-session" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button>
+            </div>
+          </div>
+          <div class="branch-badge"><i class="fas fa-building"></i> ${escapeHtml(item.branch)}</div>
+          <div class="trainer-badge"><i class="fas fa-user-tie"></i> ${escapeHtml(item.trainer)}</div>
+          <div class="schedule-detail">
+            <span class="day-time"><i class="far fa-calendar-alt"></i> ${escapeHtml(item.days)}</span>
+            <span class="day-time"><i class="far fa-clock"></i> ${escapeHtml(item.time)}</span>
+          </div>
+          <div class="link-section">
+            ${item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" class="join-link"><i class="fas fa-video"></i> Join ${type === "meeting" ? "Meeting" : "Webinar"}</a>` : '<span style="color:#bc8b9b; font-size:0.7rem;"><i class="fas fa-link-slash"></i> No link added</span>'}
+            <button class="send-link-btn" data-id="${item.id}" data-type="${type}" data-link="${item.link || ""}" data-title="${item.title}" data-trainer="${item.trainer}" data-branch="${item.branch}" data-days="${item.days}" data-time="${item.time}"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+          </div>
+        </div>
+      `;
+        });
+        container.innerHTML = html;
+
+        container.querySelectorAll(".edit-session").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            openEditModal(parseInt(btn.getAttribute("data-id"))),
+          );
+        });
+        container.querySelectorAll(".delete-session").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (confirm("Delete this session?"))
+              deleteItem(parseInt(btn.getAttribute("data-id")));
+          });
+        });
+        container.querySelectorAll(".send-link-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = parseInt(btn.getAttribute("data-id"));
+            const type = btn.getAttribute("data-type");
+            const link = btn.getAttribute("data-link");
+            const title = btn.getAttribute("data-title");
+            const trainer = btn.getAttribute("data-trainer");
+            const branch = btn.getAttribute("data-branch");
+            const days = btn.getAttribute("data-days");
+            const time = btn.getAttribute("data-time");
+
+            if (!link) {
+              alert("❌ No meeting link available. Please add a link first.");
+              return;
+            }
+
+            // Store session data in localStorage to pass to communication page
+            const sessionData = {
+              id: id,
+              type: type,
+              title: title,
+              trainer: trainer,
+              branch: branch,
+              days: days,
+              time: time,
+              link: link,
+            };
+
+            localStorage.setItem(
+              "pendingMeetingLink",
+              JSON.stringify(sessionData),
+            );
+
+            // Redirect to communication page
+            window.location.href = "Communication.html";
+          });
+        });
+      }
+
+      function renderNotifications() {
+        const container = document.getElementById("notificationArea");
+        if (!container) return;
+        if (notifications.length === 0) {
+          container.innerHTML = `<div class="empty-state"><i class="fas fa-bell-slash"></i> No links sent yet. Use "Send via WhatsApp" buttons to share meeting links.</div>`;
+          return;
+        }
+        let html = "";
+        notifications.forEach((notif) => {
+          html += `
+        <div class="notif-entry">
+          <div><strong>${notif.type === "meeting" ? "👥" : "🎤"} ${escapeHtml(notif.title)}</strong><br><small>Branch: ${escapeHtml(notif.branch)} | Sent to: ${escapeHtml(notif.recipient)} | Trainer: ${escapeHtml(notif.trainer)}</small><br><small><i class="fas fa-link"></i> ${escapeHtml(notif.link.substring(0, 45))}${notif.link.length > 45 ? "..." : ""}</small><br><small>${notif.sentAt}</small></div>
+          <button class="watch-meeting" data-link="${notif.link}" data-title="${notif.title}"><i class="fas fa-eye"></i> Admin Watch</button>
+        </div>
+      `;
+        });
+        container.innerHTML = html;
+        container.querySelectorAll(".watch-meeting").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const link = btn.getAttribute("data-link");
+            const title = btn.getAttribute("data-title");
+            if (link && link !== "#") {
+              window.open(link, "_blank");
+              showToast(`📺 Admin monitoring: ${title}`);
+            } else alert("Invalid link");
+          });
+        });
+      }
+
+      function showToast(msg) {
+        const toast = document.createElement("div");
+        toast.textContent = msg;
+        toast.style.cssText =
+          "position:fixed; bottom:20px; right:20px; background:#c4416b; color:white; padding:12px 24px; border-radius:40px; z-index:9999; font-size:0.85rem; font-weight:500; box-shadow:0 4px 12px rgba(0,0,0,0.2);";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+
+      function deleteItem(id) {
+        sessions = sessions.filter((s) => s.id !== id);
+        renderAll();
+      }
+
+      function openEditModal(id) {
+        const item = sessions.find((s) => s.id === id);
+        if (!item) return;
+        editMode = true;
+        currentEditId = id;
+        document.getElementById("modalTitle").innerHTML =
+          '<i class="fas fa-pen"></i> Edit Session';
+        document.getElementById("editId").value = id;
+        document.getElementById("sessionTitle").value = item.title;
+        document.getElementById("branchSelect").value = item.branch;
+        document.getElementById("trainerName").value = item.trainer;
+        document.getElementById("sessionDays").value = item.days;
+        document.getElementById("sessionTime").value = item.time;
+        document.getElementById("sessionLink").value = item.link || "";
+        document.getElementById("sessionType").value = item.type;
+        openModal();
+      }
+
+      function addOrUpdateSession(
+        title,
+        branch,
+        trainer,
+        days,
+        time,
+        link,
+        type,
+      ) {
+        if (
+          !title.trim() ||
+          !branch ||
+          !trainer.trim() ||
+          !days.trim() ||
+          !time.trim()
+        ) {
+          alert(
+            "Please fill all required fields (Title, Branch, Trainer, Days, Time)",
+          );
+          return false;
+        }
+        if (editMode && currentEditId) {
+          const index = sessions.findIndex((s) => s.id === currentEditId);
+          if (index !== -1) {
+            sessions[index] = {
+              ...sessions[index],
+              title: title.trim(),
+              branch: branch,
+              trainer: trainer.trim(),
+              days: days.trim(),
+              time: time.trim(),
+              link: link.trim(),
+              type: type,
+            };
+            renderAll();
+          }
+          editMode = false;
+          currentEditId = null;
+        } else {
+          sessions.push({
+            id: nextId++,
+            type: type,
+            title: title.trim(),
+            branch: branch,
+            trainer: trainer.trim(),
+            days: days.trim(),
+            time: time.trim(),
+            link: link.trim(),
+          });
+          renderAll();
+        }
+        return true;
+      }
+
+      function resetModalForm() {
+        document.getElementById("editId").value = "";
+        document.getElementById("sessionTitle").value = "";
+        document.getElementById("branchSelect").value = "";
+        document.getElementById("trainerName").value = "";
+        document.getElementById("sessionDays").value = "";
+        document.getElementById("sessionTime").value = "";
+        document.getElementById("sessionLink").value = "";
+        document.getElementById("sessionType").value = "meeting";
+        editMode = false;
+        currentEditId = null;
+        document.getElementById("modalTitle").innerHTML =
+          '<i class="fas fa-plus"></i> Schedule Session';
+      }
+
+      // Modal handlers
+      const modal = document.getElementById("sessionModal");
+      const openBtn = document.getElementById("openModalBtn");
+      const closeBtn = document.getElementById("closeModalBtn");
+      const form = document.getElementById("sessionForm");
+
+      function openModal() {
+        modal.classList.add("active");
+      }
+      function closeModal() {
+        modal.classList.remove("active");
+        resetModalForm();
+      }
+
+      openBtn.addEventListener("click", () => {
+        resetModalForm();
+        openModal();
+      });
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("sessionTitle").value;
+        const branch = document.getElementById("branchSelect").value;
+        const trainer = document.getElementById("trainerName").value;
+        const days = document.getElementById("sessionDays").value;
+        const time = document.getElementById("sessionTime").value;
+        const link = document.getElementById("sessionLink").value;
+        const type = document.getElementById("sessionType").value;
+        const success = addOrUpdateSession(
+          title,
+          branch,
+          trainer,
+          days,
+          time,
+          link,
+          type,
+        );
+        if (success) closeModal();
+      });
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, (m) =>
+          m === "&" ? "&amp;" : m === "<" ? "&lt;" : "&gt;",
+        );
+      }
+
+      renderAll();
+      renderNotifications();
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("active"))
+          closeModal();
+      });
+    </script>
+  </body>
+</html>

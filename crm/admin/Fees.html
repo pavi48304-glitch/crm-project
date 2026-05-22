@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FeeLoom | Fees Details | Pink & Green Theme</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(125deg, #fff5f8 0%, #ffeef4 100%);
+        padding: 32px 36px;
+        min-height: 100vh;
+      }
+
+      .dashboard-container {
+        max-width: 1600px;
+        margin: 0 auto;
+      }
+
+      /* header */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 36px;
+        background: rgba(255, 248, 250, 0.95);
+        backdrop-filter: blur(2px);
+        padding: 20px 36px;
+        border-radius: 48px;
+        box-shadow:
+          0 12px 28px -10px rgba(72, 187, 120, 0.25),
+          0 4px 12px rgba(0, 0, 0, 0.02);
+        border: 1px solid rgba(160, 220, 160, 0.4);
+      }
+
+      /* Darker heading with rich green-pink mix */
+      .header h1 {
+        font-size: 1.9rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #3d7a2a, #c25a7c, #5fa043);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        letter-spacing: -0.3px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .header h1 i {
+        background: none;
+        color: #c25a7c;
+        margin-right: 12px;
+      }
+
+      .badge-date {
+        background: #f0fae6;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-weight: 500;
+        color: #6b8c6b;
+        font-size: 0.9rem;
+        box-shadow:
+          inset 0 0 0 1px #d4ecd4,
+          0 2px 6px rgba(100, 150, 100, 0.1);
+      }
+
+      /* stats cards */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 28px;
+        margin-bottom: 44px;
+      }
+
+      .stat-card {
+        background: #ffffff;
+        border-radius: 32px;
+        padding: 28px 20px;
+        box-shadow:
+          0 18px 30px -12px rgba(80, 140, 80, 0.25),
+          0 0 0 1px #e9f5e9;
+        transition: all 0.25s ease;
+        text-align: center;
+        border: 1px solid rgba(180, 210, 160, 0.3);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 24px 36px -14px rgba(70, 130, 70, 0.35),
+          0 0 0 1px #b8e0b8;
+      }
+
+      .stat-card h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        color: #b2778f;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #4d6b4d;
+        margin-top: 6px;
+      }
+
+      .trend-icon {
+        font-size: 0.8rem;
+        background: #f6fff0;
+        padding: 5px 12px;
+        border-radius: 50px;
+        display: inline-block;
+        margin-top: 14px;
+        color: #799e79;
+        font-weight: 500;
+      }
+
+      /* section titles */
+      .section-title {
+        font-size: 1.55rem;
+        font-weight: 700;
+        margin: 42px 0 24px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-left: 5px solid #9bc89b;
+        padding-left: 22px;
+        color: #aa6f89;
+      }
+
+      /* Search Bar Section */
+      .search-section {
+        background: #ffffff;
+        border-radius: 36px;
+        padding: 20px 28px;
+        margin-bottom: 24px;
+        box-shadow:
+          0 12px 24px -10px rgba(80, 130, 80, 0.2),
+          0 0 0 1px #e2f0e2;
+      }
+
+      .search-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .search-icon {
+        color: #b2778f;
+        font-size: 1.3rem;
+      }
+
+      .search-input {
+        flex: 1;
+        min-width: 260px;
+        padding: 14px 20px;
+        border: 1px solid #e0d6dc;
+        border-radius: 60px;
+        font-size: 0.95rem;
+        background: #fefcfd;
+        transition: all 0.2s;
+        outline: none;
+        font-weight: 500;
+        color: #4a5a48;
+      }
+
+      .search-input:focus {
+        border-color: #9bc89b;
+        box-shadow: 0 0 0 3px rgba(100, 180, 100, 0.15);
+      }
+
+      .search-clear {
+        background: #f0fae6;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        color: #6b8c6b;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.9rem;
+      }
+
+      .search-clear:hover {
+        background: #e2f0da;
+        color: #4d6b4d;
+        box-shadow: 0 2px 8px rgba(90, 130, 80, 0.2);
+      }
+
+      .search-result-count {
+        background: #eff8ec;
+        padding: 6px 18px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #7b9c6e;
+      }
+
+      /* pending table section */
+      .pending-section {
+        background: #ffffff;
+        border-radius: 36px;
+        padding: 24px 0 12px 0;
+        margin-top: 8px;
+        box-shadow:
+          0 14px 28px -10px rgba(80, 130, 80, 0.2),
+          0 0 0 1px #e2f0e2;
+        overflow-x: auto;
+      }
+
+      .pending-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.94rem;
+      }
+
+      .pending-table th {
+        text-align: left;
+        padding: 18px 24px;
+        background: #fefafb;
+        font-weight: 600;
+        color: #b2778f;
+        border-bottom: 2px solid #e6d9e0;
+      }
+
+      .pending-table td {
+        padding: 16px 24px;
+        border-bottom: 1px solid #f4e8ed;
+        vertical-align: middle;
+        color: #3f4a3a;
+      }
+
+      .branch-badge {
+        background: #ecf9e8;
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        display: inline-block;
+        color: #6f946f;
+      }
+
+      .pending-amount {
+        font-weight: 700;
+        color: #c2849e;
+      }
+
+      .paid-status {
+        color: #5b8c5b;
+        background: #e4f7e4;
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.75rem;
+        display: inline-block;
+      }
+
+      .partial-status {
+        background: #fff0e0;
+        color: #bd8a6f;
+      }
+
+      .footer-note {
+        margin-top: 32px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #98aa8a;
+        padding: 20px;
+        background: #fefcf5;
+        border-radius: 48px;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(110, 150, 100, 0.1);
+      }
+
+      .branch-summary-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 28px;
+        justify-content: flex-start;
+        background: #fffbfd;
+        padding: 18px 28px;
+        border-radius: 48px;
+        box-shadow:
+          0 8px 18px -6px rgba(100, 140, 90, 0.18),
+          0 0 0 1px #e3f0e3;
+        align-items: center;
+      }
+
+      .branch-chip {
+        background: #f7fef2;
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #7d9a6e;
+        box-shadow:
+          inset 0 0 0 1px #d8e8d4,
+          0 1px 3px rgba(0, 0, 0, 0.02);
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 48px 20px;
+        color: #b2778f;
+        font-weight: 500;
+        background: #fefafb;
+        border-radius: 32px;
+      }
+
+      @media (max-width: 680px) {
+        body {
+          padding: 20px;
+        }
+        .stat-number {
+          font-size: 2rem;
+        }
+        .search-wrapper {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- Header: "Fees Details" with darker green-pink gradient -->
+      <div class="header">
+        <h1><i class="fas fa-hand-holding-usd"></i> Fees Details</h1>
+        <div class="badge-date">
+          <i class="far fa-calendar-alt"></i>
+          <span id="currentDate"></span>
+        </div>
+      </div>
+
+      <!-- Stats cards dynamic -->
+      <div class="stats" id="statsContainer"></div>
+
+      <!-- Pending Fees Section with Search Bar -->
+      <div class="section-title">
+        <i class="fas fa-chart-simple" style="color: #b77f99"></i>
+        Pending Fees Overview · All Branch Students
+      </div>
+
+      <!-- Search Bar Component -->
+      <div class="search-section">
+        <div class="search-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            id="studentSearchInput"
+            class="search-input"
+            placeholder="Search by student name, branch, or course... (e.g., 'Aarav', 'Downtown', 'Data Science')"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="search-clear">
+            <i class="fas fa-times"></i> Clear
+          </button>
+          <div id="searchResultCount" class="search-result-count">
+            Showing all students
+          </div>
+        </div>
+      </div>
+
+      <div class="pending-section">
+        <table class="pending-table" id="pendingTable">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Branch / Campus</th>
+              <th>Course Enrolled</th>
+              <th>Total Fees (₹)</th>
+              <th>Paid (₹)</th>
+              <th>Pending (₹)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="pendingTableBody"></tbody>
+        </table>
+      </div>
+      <div class="footer-note">
+        <i class="fas fa-chalkboard-user"></i> Real-time pending fees across all
+        branches | Search any student instantly | soft pink & green shadow theme
+      </div>
+    </div>
+
+    <script>
+      // ---------- Course Data ----------
+      const coursesData = [
+        {
+          id: 1,
+          name: "Full Stack Development",
+          icon: "fab fa-js",
+          duration: "6 Months",
+          totalFee: 85000,
+          installmentPlan: "₹25,000 + 3 installments",
+        },
+        {
+          id: 2,
+          name: "Data Science & AI",
+          icon: "fas fa-chart-line",
+          duration: "8 Months",
+          totalFee: 125000,
+          installmentPlan: "₹40,000 + 4 installments",
+        },
+        {
+          id: 3,
+          name: "Cybersecurity",
+          icon: "fas fa-shield-alt",
+          duration: "5 Months",
+          totalFee: 78000,
+          installmentPlan: "₹20,000 + 3 installments",
+        },
+        {
+          id: 4,
+          name: "Cloud & DevOps",
+          icon: "fab fa-aws",
+          duration: "4.5 Months",
+          totalFee: 92000,
+          installmentPlan: "₹30,000 + 2 installments",
+        },
+        {
+          id: 5,
+          name: "UI/UX Design",
+          icon: "fas fa-paintbrush-fine",
+          duration: "4 Months",
+          totalFee: 54000,
+          installmentPlan: "₹18,000 + 2 installments",
+        },
+        {
+          id: 6,
+          name: "Digital Marketing",
+          icon: "fas fa-megaphone",
+          duration: "3 Months",
+          totalFee: 42000,
+          installmentPlan: "₹15,000 + 2 installments",
+        },
+      ];
+
+      // Updated to 3 branches with "West End Hub" instead of "South Extension"
+      const branches = ["Downtown Campus", "North Branch", "West End Hub"];
+
+      const studentNames = [
+        "Aarav Sharma",
+        "Vihaan Mehta",
+        "Vivaan Khanna",
+        "Ananya Nair",
+        "Diya Patil",
+        "Advik Singh",
+        "Kabir Verma",
+        "Pari Reddy",
+        "Sai Krishnan",
+        "Ishita Gupta",
+        "Reyansh Chopra",
+        "Myra Joshi",
+        "Shaurya Malhotra",
+        "Yashika Bhat",
+        "Arjun Shetty",
+        "Tara Kaur",
+        "Rudra Iyer",
+        "Aadhya Saxena",
+        "Dhruv Nair",
+        "Sahil Khan",
+        "Nitya Srinivas",
+        "Krishna Raj",
+        "Anvi Desai",
+        "Rohan Pillai",
+      ];
+
+      const studentList = [];
+
+      function getRandomPayment(totalFee) {
+        const rand = Math.random();
+        if (rand < 0.3) return { paid: totalFee, pending: 0 };
+        if (rand < 0.7) {
+          const paidPercent = 0.45 + Math.random() * 0.45;
+          const paid = Math.floor(totalFee * paidPercent);
+          return { paid, pending: totalFee - paid };
+        }
+        const paid = Math.floor(totalFee * (0.1 + Math.random() * 0.35));
+        return { paid, pending: totalFee - paid };
+      }
+
+      let studentId = 1;
+      for (let i = 0; i < studentNames.length; i++) {
+        const branchIdx = i % branches.length;
+        const courseIdx = i % coursesData.length;
+        const course = coursesData[courseIdx];
+        const { paid, pending } = getRandomPayment(course.totalFee);
+        studentList.push({
+          id: studentId++,
+          name: studentNames[i],
+          branch: branches[branchIdx],
+          courseName: course.name,
+          courseId: course.id,
+          totalFee: course.totalFee,
+          paidAmount: paid,
+          pendingAmount: pending,
+        });
+      }
+
+      const extraStudents = [
+        {
+          name: "Neha Gupta",
+          branchOffset: 1,
+          courseOffset: 2,
+          paymentType: "partial_mid",
+        },
+        {
+          name: "Rithwik Menon",
+          branchOffset: 2,
+          courseOffset: 4,
+          paymentType: "low",
+        },
+        {
+          name: "Zara Khan",
+          branchOffset: 0,
+          courseOffset: 0,
+          paymentType: "fully_paid",
+        },
+        {
+          name: "Arnav Deshmukh",
+          branchOffset: 1,
+          courseOffset: 5,
+          paymentType: "high_paid",
+        },
+        {
+          name: "Tanvi Malhotra",
+          branchOffset: 2,
+          courseOffset: 1,
+          paymentType: "zero_paid",
+        },
+        {
+          name: "Kavya Nambiar",
+          branchOffset: 0,
+          courseOffset: 3,
+          paymentType: "partial",
+        },
+        {
+          name: "Yash Raj",
+          branchOffset: 1,
+          courseOffset: 2,
+          paymentType: "low",
+        },
+        {
+          name: "Meera Iyer",
+          branchOffset: 2,
+          courseOffset: 4,
+          paymentType: "partial",
+        },
+      ];
+
+      extraStudents.forEach((extra) => {
+        const branch = branches[extra.branchOffset % branches.length];
+        const course = coursesData[extra.courseOffset % coursesData.length];
+        let paidAmt = 0,
+          pendingAmt = course.totalFee;
+        if (extra.paymentType === "fully_paid") {
+          paidAmt = course.totalFee;
+          pendingAmt = 0;
+        } else if (extra.paymentType === "high_paid") {
+          paidAmt = Math.floor(course.totalFee * 0.85);
+          pendingAmt = course.totalFee - paidAmt;
+        } else if (extra.paymentType === "zero_paid") {
+          paidAmt = 0;
+          pendingAmt = course.totalFee;
+        } else if (extra.paymentType === "low") {
+          paidAmt = Math.floor(course.totalFee * 0.15);
+          pendingAmt = course.totalFee - paidAmt;
+        } else {
+          paidAmt = Math.floor(course.totalFee * 0.55);
+          pendingAmt = course.totalFee - paidAmt;
+        }
+        studentList.push({
+          id: studentId++,
+          name: extra.name,
+          branch,
+          courseName: course.name,
+          courseId: course.id,
+          totalFee: course.totalFee,
+          paidAmount: paidAmt,
+          pendingAmount: pendingAmt,
+        });
+      });
+
+      // Global stats
+      function computeStats() {
+        let totalCollected = 0,
+          totalPending = 0;
+        studentList.forEach((s) => {
+          totalCollected += s.paidAmount;
+          totalPending += s.pendingAmount;
+        });
+        let thisMonthCollection = Math.floor(totalCollected * 0.21);
+        if (thisMonthCollection < 50000) thisMonthCollection = 86000;
+        return { totalCollected, totalPending, thisMonthCollection };
+      }
+
+      function renderStats() {
+        const stats = computeStats();
+        const statsHtml = `
+          <div class="stat-card"><h3><i class="fas fa-coins"></i> Total Collected</h3><div class="stat-number">₹${stats.totalCollected.toLocaleString("en-IN")}</div><div class="trend-icon"><i class="fas fa-arrow-trend-up"></i> +11% vs last quarter</div></div>
+          <div class="stat-card"><h3><i class="fas fa-hourglass"></i> Pending Dues (All Branches)</h3><div class="stat-number" style="color:#b56f8f;">₹${stats.totalPending.toLocaleString("en-IN")}</div><div class="trend-icon"><i class="fas fa-location-dot"></i> ${branches.length} campuses</div></div>
+          <div class="stat-card"><h3><i class="fas fa-calendar-alt"></i> This Month Collection</h3><div class="stat-number">₹${stats.thisMonthCollection.toLocaleString("en-IN")}</div><div class="trend-icon"><i class="fas fa-receipt"></i> Recent installments</div></div>
+      `;
+        document.getElementById("statsContainer").innerHTML = statsHtml;
+      }
+
+      // Filtered rendering based on search term
+      let currentSearchTerm = "";
+
+      function filterStudents(searchTerm) {
+        if (!searchTerm.trim()) return studentList;
+        const term = searchTerm.trim().toLowerCase();
+        return studentList.filter(
+          (student) =>
+            student.name.toLowerCase().includes(term) ||
+            student.branch.toLowerCase().includes(term) ||
+            student.courseName.toLowerCase().includes(term),
+        );
+      }
+
+      function renderPendingTableWithSearch() {
+        const tbody = document.getElementById("pendingTableBody");
+        const filtered = filterStudents(currentSearchTerm);
+        const resultCountSpan = document.getElementById("searchResultCount");
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="no-results"><i class="fas fa-user-slash"></i> No students match "${currentSearchTerm}"</td></tr>`;
+          if (resultCountSpan) resultCountSpan.innerHTML = `0 results found`;
+          const existingFoot = document.querySelector("#pendingTable tfoot");
+          if (existingFoot) existingFoot.remove();
+          return;
+        }
+
+        const sortedByPending = [...filtered].sort(
+          (a, b) => b.pendingAmount - a.pendingAmount,
+        );
+        tbody.innerHTML = sortedByPending
+          .map((student) => {
+            let statusSpan = "";
+            if (student.pendingAmount === 0) {
+              statusSpan =
+                '<span class="paid-status"><i class="fas fa-check-circle"></i> Fully Paid</span>';
+            } else if (student.paidAmount === 0) {
+              statusSpan =
+                '<span class="paid-status" style="background:#ffe5e5; color:#bc6f5a;"><i class="fas fa-exclamation-circle"></i> No Payment</span>';
+            } else {
+              statusSpan =
+                '<span class="paid-status partial-status"><i class="fas fa-chart-line"></i> Partial / Dues</span>';
+            }
+            return `
+              <tr>
+                  <td><i class="fas fa-user" style="margin-right: 8px; color:#b77f99;"></i> ${student.name}</td>
+                  <td><span class="branch-badge"><i class="fas fa-building"></i> ${student.branch}</span></td>
+                  <td>${student.courseName}</td>
+                  <td>₹${student.totalFee.toLocaleString("en-IN")}</td>
+                  <td>₹${student.paidAmount.toLocaleString("en-IN")}</td>
+                  <td class="pending-amount">₹${student.pendingAmount.toLocaleString("en-IN")}</td>
+                  <td>${statusSpan}</td>
+              </tr>
+          `;
+          })
+          .join("");
+
+        // Update footer with filtered totals
+        const totalPendingSum = filtered.reduce(
+          (sum, s) => sum + s.pendingAmount,
+          0,
+        );
+        const studentsWithDues = filtered.filter(
+          (s) => s.pendingAmount > 0,
+        ).length;
+        let existingFoot = document.querySelector("#pendingTable tfoot");
+        if (existingFoot) existingFoot.remove();
+        const tfoot = document.createElement("tfoot");
+        tfoot.style.background = "#fefafb";
+        tfoot.style.fontWeight = "600";
+        tfoot.innerHTML = `<tr style="border-top: 2px solid #e6d9e0;">
+          <td colspan="5" style="text-align: right; font-weight: 700;">Filtered Total Pending: </td>
+          <td style="font-weight: 800; color: #b56f8f;">₹${totalPendingSum.toLocaleString("en-IN")}</td>
+          <td>${studentsWithDues} students with dues</td>
+       </tr>`;
+        document.querySelector("#pendingTable").appendChild(tfoot);
+
+        if (resultCountSpan) {
+          if (currentSearchTerm.trim() === "") {
+            resultCountSpan.innerHTML = `Showing all ${studentList.length} students`;
+          } else {
+            resultCountSpan.innerHTML = `${filtered.length} result${filtered.length !== 1 ? "s" : ""} found for "${currentSearchTerm}"`;
+          }
+        }
+      }
+
+      // Branch summary with updated branch names
+      function renderBranchSummary() {
+        const branchPending = new Map();
+        branches.forEach((b) => branchPending.set(b, 0));
+        studentList.forEach((s) => {
+          branchPending.set(
+            s.branch,
+            (branchPending.get(s.branch) || 0) + s.pendingAmount,
+          );
+        });
+
+        let summaryDiv = document.querySelector(".branch-summary-wrap");
+        if (!summaryDiv) {
+          const container = document.createElement("div");
+          container.className = "branch-summary-wrap";
+          const sectionTitle = document.querySelector(".section-title");
+          sectionTitle.insertAdjacentElement("afterend", container);
+          summaryDiv = container;
+        }
+
+        let htmlContent = `<div style="font-weight: 600; color:#b2778f; margin-right: 12px;"><i class="fas fa-chart-pie"></i> Branch-wise pending dues</div>`;
+        for (let [branch, amount] of branchPending.entries()) {
+          htmlContent += `<div class="branch-chip"><i class="fas fa-location-dot"></i> ${branch} : ₹${amount.toLocaleString("en-IN")}</div>`;
+        }
+        summaryDiv.innerHTML = htmlContent;
+        summaryDiv.style.background = "#fffbfd";
+        summaryDiv.style.boxShadow = "0 8px 18px -6px rgba(90, 130, 80, 0.15)";
+      }
+
+      function setLiveDate() {
+        const dateSpan = document.getElementById("currentDate");
+        if (dateSpan) {
+          const today = new Date();
+          dateSpan.innerText = today.toLocaleDateString("en-IN", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+        }
+      }
+
+      // Search event handlers
+      function setupSearch() {
+        const searchInput = document.getElementById("studentSearchInput");
+        const clearBtn = document.getElementById("clearSearchBtn");
+
+        const performSearch = () => {
+          currentSearchTerm = searchInput.value;
+          renderPendingTableWithSearch();
+        };
+
+        searchInput.addEventListener("input", performSearch);
+        clearBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          performSearch();
+          searchInput.focus();
+        });
+      }
+
+      function init() {
+        renderStats();
+        renderBranchSummary();
+        setLiveDate();
+        renderPendingTableWithSearch(); // initial render with all students
+        setupSearch();
+      }
+
+      init();
+    </script>
+  </body>
+</html>

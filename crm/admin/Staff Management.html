@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StaffSphere | Green & Pink Theme</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #fef9f5 0%, #f5f8f0 100%);
+        padding: 24px;
+        min-height: 100vh;
+      }
+      .dashboard-header,
+      .stat-card,
+      .chart-card,
+      .search-box-enhanced,
+      .staff-table-container,
+      .modal-content {
+        box-shadow:
+          0 12px 28px rgba(46, 125, 50, 0.15),
+          0 4px 16px rgba(255, 105, 180, 0.2);
+        transition: all 0.3s ease;
+      }
+      .stat-card:hover,
+      .add-staff-btn:hover {
+        box-shadow:
+          0 20px 35px rgba(46, 125, 50, 0.25),
+          0 8px 24px rgba(255, 105, 180, 0.3);
+        transform: translateY(-5px);
+      }
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        background: rgba(255, 255, 255, 0.98);
+        padding: 18px 32px;
+        border-radius: 32px;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(46, 125, 50, 0.2);
+      }
+      .dashboard-header h1 {
+        font-size: 1.65rem;
+        background: linear-gradient(135deg, #2e7d32, #c2185b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .add-staff-btn {
+        background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+        color: #a13e5c;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 48px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 18px rgba(244, 143, 177, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+      }
+      .add-staff-btn:hover {
+        background: linear-gradient(135deg, #f9a8c0, #f06292);
+        color: white;
+        transform: translateY(-2px);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+      .stat-card {
+        background: white;
+        padding: 24px 20px;
+        border-radius: 32px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(46, 125, 50, 0.2);
+      }
+      .stat-card.active {
+        border: 2px solid #c2185b;
+        background: linear-gradient(135deg, #fff5f8, #ffffff);
+        transform: scale(1.02);
+      }
+      .stat-number {
+        font-size: 2.3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #2e7d32, #c2185b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin: 12px 0 4px;
+      }
+      .filter-bar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        background: linear-gradient(135deg, #ffe4ec, #ffd5e4);
+        border: 1px solid #f8bbd0;
+        padding: 10px 28px;
+        border-radius: 48px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: #a13e5c;
+      }
+      .filter-btn.active {
+        background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+        color: white;
+        border-color: #f48fb1;
+        box-shadow: 0 4px 14px rgba(244, 143, 177, 0.4);
+      }
+      .filter-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(244, 143, 177, 0.3);
+      }
+      .chart-card {
+        background: white;
+        border-radius: 36px;
+        padding: 28px;
+        border: 1px solid rgba(194, 24, 91, 0.15);
+        margin-bottom: 28px;
+      }
+      .search-bar-container {
+        margin-bottom: 28px;
+      }
+      .search-box-enhanced {
+        background: white;
+        border-radius: 80px;
+        padding: 6px 28px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border: 2px solid #ffe0ec;
+        transition: all 0.3s;
+      }
+      .search-box-enhanced:focus-within {
+        border-color: #c2185b;
+        box-shadow:
+          0 10px 28px rgba(46, 125, 50, 0.2),
+          0 2px 12px rgba(194, 24, 91, 0.3);
+        transform: translateY(-1px);
+      }
+      .search-box-enhanced i {
+        color: #c2185b;
+        font-size: 1.2rem;
+      }
+      .search-box-enhanced input {
+        flex: 1;
+        border: none;
+        padding: 16px 0;
+        outline: none;
+        font-size: 1rem;
+        background: transparent;
+      }
+      .staff-count-badge {
+        background: linear-gradient(135deg, #e8f5e9, #ffe4f0);
+        padding: 6px 20px;
+        border-radius: 60px;
+        font-weight: 700;
+        color: #b34180;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+      .staff-table-container {
+        background: white;
+        border-radius: 36px;
+        padding: 24px;
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        padding: 16px 12px;
+        background: #fff7f9;
+        color: #2e7d32;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+      }
+      td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #ffecf2;
+        transition: background 0.2s;
+      }
+      tr:hover td {
+        background: #fff5f8;
+      }
+      .status-badge {
+        padding: 5px 14px;
+        border-radius: 40px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: inline-block;
+      }
+      .status-success {
+        background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+        color: #2e7d32;
+      }
+      .status-warning {
+        background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+        color: #ed6c02;
+      }
+      .view-btn {
+        background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+        border: none;
+        border-radius: 40px;
+        padding: 8px 22px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: transform 0.2s ease;
+        color: #a13e5c;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .view-btn:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+        color: #a13e5c;
+      }
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+      .modal-content {
+        background: white;
+        border-radius: 48px;
+        max-width: 580px;
+        width: 92%;
+        padding: 34px;
+        border: 1px solid rgba(194, 24, 91, 0.3);
+      }
+      .detail-form-row {
+        display: flex;
+        padding: 14px 0;
+        border-bottom: 1px solid #ffe0ec;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .detail-label-form {
+        font-weight: 800;
+        width: 140px;
+        background: linear-gradient(135deg, #2e7d32, #c2185b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .detail-value-form {
+        font-weight: 500;
+        color: #2c3e2f;
+      }
+      .form-group {
+        margin-bottom: 22px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+        color: #2e7d32;
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 12px 20px;
+        border: 2px solid #ffe0ec;
+        border-radius: 48px;
+        outline: none;
+        transition: all 0.2s;
+        font-size: 0.95rem;
+      }
+      .form-group input:focus,
+      .form-group select:focus {
+        border-color: #c2185b;
+        box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.1);
+      }
+      .submit-staff-btn {
+        background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+        color: #a13e5c;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 48px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1rem;
+        margin-top: 12px;
+        transition: 0.2s;
+      }
+      .submit-staff-btn:hover {
+        background: linear-gradient(135deg, #f9a8c0, #f06292);
+        color: white;
+        transform: scale(1.02);
+      }
+      .close-modal-btn {
+        background: #f0eef2;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 48px;
+        cursor: pointer;
+        margin-top: 18px;
+        width: 100%;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+      .close-modal-btn:hover {
+        background: #e4dce4;
+      }
+      h3 i {
+        margin-right: 8px;
+        color: #c2185b;
+      }
+      .no-results {
+        text-align: center;
+        padding: 50px;
+        color: #c68aa7;
+      }
+      .badge-pink-green {
+        background: linear-gradient(135deg, #e8f5e9, #ffe4f0);
+        padding: 4px 14px;
+        border-radius: 30px;
+      }
+      canvas {
+        max-height: 320px;
+        width: 100% !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="staffApp"></div>
+
+    <script>
+      // ALL STAFF DATA - All roles set to "Academic Counselor"
+      let staffMaster = [
+        {
+          id: "STF101",
+          name: "Emma Johnson",
+          branch: "Downtown Branch",
+          phone: "+91 98765 10001",
+          role: "Academic Counselor",
+          monthConversions: 28,
+          weekConversions: 7,
+          todayConversions: 1,
+          pendingLeads: 12,
+          attendanceRate: 96,
+        },
+        {
+          id: "STF102",
+          name: "Liam Chen",
+          branch: "Downtown Branch",
+          phone: "+91 98765 10002",
+          role: "Academic Counselor",
+          monthConversions: 24,
+          weekConversions: 5,
+          todayConversions: 0,
+          pendingLeads: 8,
+          attendanceRate: 88,
+        },
+        {
+          id: "STF103",
+          name: "Sophia Lee",
+          branch: "Downtown Branch",
+          phone: "+91 98765 10003",
+          role: "Academic Counselor",
+          monthConversions: 19,
+          weekConversions: 4,
+          todayConversions: 2,
+          pendingLeads: 15,
+          attendanceRate: 94,
+        },
+        {
+          id: "STF104",
+          name: "Noah Smith",
+          branch: "Downtown Branch",
+          phone: "+91 98765 10004",
+          role: "Academic Counselor",
+          monthConversions: 15,
+          weekConversions: 3,
+          todayConversions: 0,
+          pendingLeads: 6,
+          attendanceRate: 91,
+        },
+        {
+          id: "STF105",
+          name: "Mason Garcia",
+          branch: "Northside Campus",
+          phone: "+91 98765 10005",
+          role: "Academic Counselor",
+          monthConversions: 32,
+          weekConversions: 9,
+          todayConversions: 2,
+          pendingLeads: 10,
+          attendanceRate: 98,
+        },
+        {
+          id: "STF106",
+          name: "Olivia Martinez",
+          branch: "Northside Campus",
+          phone: "+91 98765 10006",
+          role: "Academic Counselor",
+          monthConversions: 27,
+          weekConversions: 6,
+          todayConversions: 1,
+          pendingLeads: 9,
+          attendanceRate: 92,
+        },
+        {
+          id: "STF107",
+          name: "Ethan Davis",
+          branch: "Northside Campus",
+          phone: "+91 98765 10007",
+          role: "Academic Counselor",
+          monthConversions: 12,
+          weekConversions: 2,
+          todayConversions: 0,
+          pendingLeads: 14,
+          attendanceRate: 84,
+        },
+        {
+          id: "STF108",
+          name: "Ava Wilson",
+          branch: "Northside Campus",
+          phone: "+91 98765 10008",
+          role: "Academic Counselor",
+          monthConversions: 18,
+          weekConversions: 4,
+          todayConversions: 1,
+          pendingLeads: 7,
+          attendanceRate: 97,
+        },
+        {
+          id: "STF109",
+          name: "Mia Taylor",
+          branch: "West End Hub",
+          phone: "+91 98765 10009",
+          role: "Academic Counselor",
+          monthConversions: 26,
+          weekConversions: 8,
+          todayConversions: 1,
+          pendingLeads: 11,
+          attendanceRate: 95,
+        },
+        {
+          id: "STF110",
+          name: "Elijah Anderson",
+          branch: "West End Hub",
+          phone: "+91 98765 10010",
+          role: "Academic Counselor",
+          monthConversions: 22,
+          weekConversions: 5,
+          todayConversions: 0,
+          pendingLeads: 9,
+          attendanceRate: 89,
+        },
+        {
+          id: "STF111",
+          name: "Charlotte Thomas",
+          branch: "West End Hub",
+          phone: "+91 98765 10011",
+          role: "Academic Counselor",
+          monthConversions: 14,
+          weekConversions: 3,
+          todayConversions: 0,
+          pendingLeads: 13,
+          attendanceRate: 93,
+        },
+        {
+          id: "STF112",
+          name: "Benjamin Jackson",
+          branch: "West End Hub",
+          phone: "+91 98765 10012",
+          role: "Academic Counselor",
+          monthConversions: 20,
+          weekConversions: 4,
+          todayConversions: 2,
+          pendingLeads: 16,
+          attendanceRate: 86,
+        },
+      ];
+
+      let branchFilter = "all";
+      let timeFilter = "month";
+      let searchQuery = "";
+      let activityChart = null;
+
+      function getFilteredStaff() {
+        let filtered = [...staffMaster];
+
+        // Apply branch filter
+        if (branchFilter !== "all") {
+          filtered = filtered.filter((s) => s.branch === branchFilter);
+        }
+
+        // Apply search filter
+        if (searchQuery && searchQuery.trim() !== "") {
+          const queryLower = searchQuery.trim().toLowerCase();
+          filtered = filtered.filter(
+            (s) =>
+              s.id.toLowerCase().includes(queryLower) ||
+              s.name.toLowerCase().includes(queryLower) ||
+              s.phone.toLowerCase().includes(queryLower) ||
+              s.role.toLowerCase().includes(queryLower) ||
+              s.branch.toLowerCase().includes(queryLower),
+          );
+        }
+
+        // Apply time filter for dynamic conversion values
+        return filtered.map((s) => {
+          let conv = s.monthConversions,
+            pend = s.pendingLeads;
+          if (timeFilter === "week") {
+            conv = s.weekConversions;
+            pend = Math.floor(s.pendingLeads * 0.6);
+          }
+          if (timeFilter === "today") {
+            conv = s.todayConversions;
+            pend = Math.floor(s.pendingLeads * 0.2);
+          }
+          return { ...s, dynamicConverted: conv, dynamicPending: pend };
+        });
+      }
+
+      function getBranchCounts() {
+        return {
+          all: staffMaster.length,
+          "Downtown Branch": staffMaster.filter(
+            (s) => s.branch === "Downtown Branch",
+          ).length,
+          "Northside Campus": staffMaster.filter(
+            (s) => s.branch === "Northside Campus",
+          ).length,
+          "West End Hub": staffMaster.filter((s) => s.branch === "West End Hub")
+            .length,
+        };
+      }
+
+      function renderCharts(filteredStaff) {
+        const labels = filteredStaff.map((s) => s.name.split(" ")[0]);
+        const conversionsData = filteredStaff.map((s) => s.dynamicConverted);
+        const pendingData = filteredStaff.map((s) => s.dynamicPending);
+
+        const ctxActivity = document
+          .getElementById("staffGraftCanvas")
+          ?.getContext("2d");
+        if (ctxActivity) {
+          if (activityChart) activityChart.destroy();
+          activityChart = new Chart(ctxActivity, {
+            type: "bar",
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: "Converted Leads",
+                  data: conversionsData,
+                  backgroundColor: "#81c784",
+                  borderRadius: 12,
+                  barPercentage: 0.7,
+                },
+                {
+                  label: "Pending Leads",
+                  data: pendingData,
+                  backgroundColor: "#f8bbd0",
+                  borderRadius: 12,
+                  barPercentage: 0.7,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: {
+                  position: "top",
+                  labels: { font: { size: 12, weight: "bold" } },
+                },
+                tooltip: {
+                  callbacks: {
+                    label: (ctx) => `${ctx.dataset.label}: ${ctx.raw} leads`,
+                  },
+                },
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  title: { display: true, text: "Number of Leads" },
+                  grid: { color: "#ffe0ec" },
+                },
+                x: {
+                  title: { display: true, text: "Staff Members" },
+                  ticks: {
+                    maxRotation: 45,
+                    minRotation: 45,
+                    autoSkip: true,
+                    maxTicksLimit: 8,
+                  },
+                },
+              },
+            },
+          });
+        }
+      }
+
+      function showStaffDetails(staffId) {
+        const staff = staffMaster.find((s) => s.id === staffId);
+        if (!staff) return;
+
+        const modalDiv = document.createElement("div");
+        modalDiv.className = "modal";
+        modalDiv.style.display = "flex";
+        modalDiv.innerHTML = `
+                <div class="modal-content">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+                        <h2 style="background:linear-gradient(135deg,#2e7d32,#c2185b); -webkit-background-clip:text; background-clip:text; color:transparent;"><i class="fas fa-id-card"></i> Staff Information</h2>
+                        <i class="fas fa-times-circle" id="closeModalIcon" style="font-size:28px; color:#c28ba0; cursor:pointer;"></i>
+                    </div>
+                    <div>
+                        <div class="detail-form-row"><div class="detail-label-form">Staff ID</div><div class="detail-value-form"><strong>${staff.id}</strong></div></div>
+                        <div class="detail-form-row"><div class="detail-label-form">Full Name</div><div class="detail-value-form">${staff.name}</div></div>
+                        <div class="detail-form-row"><div class="detail-label-form">Phone</div><div class="detail-value-form">${staff.phone}</div></div>
+                        <div class="detail-form-row"><div class="detail-label-form">Branch</div><div class="detail-value-form"><span class="badge-pink-green">${staff.branch}</span></div></div>
+                        <div class="detail-form-row"><div class="detail-label-form">Role</div><div class="detail-value-form">${staff.role}</div></div>
+                        <div class="detail-form-row"><div class="detail-label-form">Monthly Conversions</div><div class="detail-value-form">${staff.monthConversions}</div></div>
+                        <div class="detail-form-row"><div class="detail-label-form">Weekly Conversions</div><div class="detail-value-form">${staff.weekConversions}</div></div>
+                        <div class="detail-form-row"><div class="detail-label-form">Today Conversions</div><div class="detail-value-form">${staff.todayConversions}</div></div>
+                        <div class="detail-form-row"><div class="detail-label-form">Attendance Rate</div><div class="detail-value-form"><span style="background:linear-gradient(135deg,#e8f5e9,#ffe4f0); padding:6px 18px; border-radius:40px;">${staff.attendanceRate}%</span></div></div>
+                        <div class="detail-form-row"><div class="detail-label-form">Pending Leads</div><div class="detail-value-form">${staff.pendingLeads}</div></div>
+                    </div>
+                    <button class="close-modal-btn" id="closeFormModalBtn">Close Profile</button>
+                </div>
+            `;
+        document.body.appendChild(modalDiv);
+        const removeModal = () => modalDiv.remove();
+        modalDiv
+          .querySelector("#closeModalIcon")
+          ?.addEventListener("click", removeModal);
+        modalDiv
+          .querySelector("#closeFormModalBtn")
+          ?.addEventListener("click", removeModal);
+        modalDiv.addEventListener("click", (e) => {
+          if (e.target === modalDiv) removeModal();
+        });
+      }
+
+      function addNewStaff() {
+        const modalDiv = document.createElement("div");
+        modalDiv.className = "modal";
+        modalDiv.style.display = "flex";
+        modalDiv.innerHTML = `
+                <div class="modal-content">
+                    <h2 style="margin-bottom:20px;"><i class="fas fa-user-plus" style="color:#c2185b;"></i> <span style="background:linear-gradient(135deg,#2e7d32,#c2185b); -webkit-background-clip:text; background-clip:text; color:transparent;">Register New Staff</span></h2>
+                    <form id="addStaffForm">
+                        <div class="form-group"><label>Full Name *</label><input type="text" id="staffName" required placeholder="Enter full name"></div>
+                        <div class="form-group"><label>Phone *</label><input type="text" id="staffPhone" required placeholder="+91 XXXXX XXXXX"></div>
+                        <div class="form-group"><label>Branch *</label><select id="staffBranch"><option>Downtown Branch</option><option>Northside Campus</option><option>West End Hub</option></select></div>
+                        <div class="form-group"><label>Role</label><input type="text" id="staffRole" value="Academic Counselor"></div>
+                        <div class="form-group"><label>Initial Attendance Rate (%)</label><input type="number" id="staffAttendance" value="90" min="0" max="100"></div>
+                        <button type="submit" class="submit-staff-btn">Add Staff Member</button>
+                        <button type="button" class="close-modal-btn" id="closeAddModal">Cancel</button>
+                    </form>
+                </div>
+            `;
+        document.body.appendChild(modalDiv);
+
+        const form = modalDiv.querySelector("#addStaffForm");
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const lastId =
+            staffMaster.length > 0
+              ? Math.max(...staffMaster.map((s) => parseInt(s.id.slice(3))))
+              : 100;
+          const newStaff = {
+            id: `STF${lastId + 1}`,
+            name: document.getElementById("staffName").value.trim(),
+            phone: document.getElementById("staffPhone").value.trim(),
+            branch: document.getElementById("staffBranch").value,
+            role:
+              document.getElementById("staffRole").value.trim() ||
+              "Academic Counselor",
+            monthConversions: 0,
+            weekConversions: 0,
+            todayConversions: 0,
+            pendingLeads: 0,
+            attendanceRate:
+              parseInt(document.getElementById("staffAttendance").value) || 90,
+          };
+          if (!newStaff.name || !newStaff.phone) {
+            alert("Please fill all required fields");
+            return;
+          }
+          staffMaster.push(newStaff);
+          modalDiv.remove();
+          updateAll();
+          alert(`${newStaff.name} added successfully! ID: ${newStaff.id}`);
+        };
+        modalDiv.querySelector("#closeAddModal").onclick = () =>
+          modalDiv.remove();
+        modalDiv.onclick = (e) => {
+          if (e.target === modalDiv) modalDiv.remove();
+        };
+      }
+
+      function updateAll() {
+        const filtered = getFilteredStaff();
+        const branchCounts = getBranchCounts();
+
+        // Update stat cards
+        document.querySelectorAll(".stat-card").forEach((card) => {
+          const branch = card.getAttribute("data-branch");
+          if (branch === branchFilter) card.classList.add("active");
+          else card.classList.remove("active");
+          const numberSpan = card.querySelector(".stat-number");
+          if (numberSpan && branch)
+            numberSpan.innerHTML = branchCounts[branch] || 0;
+        });
+
+        // Update badge
+        const badge = document.querySelector(".staff-count-badge");
+        if (badge)
+          badge.innerHTML = `<i class="fas fa-users"></i> ${filtered.length} staff found`;
+
+        // Update table
+        const tbody = document.querySelector("#staffTable tbody");
+        if (tbody) {
+          if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:50px;"><div class="no-results"><i class="fas fa-heart-broken"></i><p>No staff members match your search.</p></div></td></tr>`;
+          } else {
+            tbody.innerHTML = filtered
+              .map(
+                (s) => `
+                        <tr>
+                            <td>${s.id}</td>
+                            <td><strong>${s.name}</strong></td>
+                            <td>${s.phone}</td>
+                            <td>${s.branch}</td>
+                            <td>${s.role}</td>
+                            <td><span class="status-badge status-success">${s.dynamicConverted}</span></td>
+                            <td><span class="status-badge status-warning">${s.dynamicPending}</span></td>
+                            <td><span style="background:#ffe4f0;padding:4px 14px;border-radius:30px;">${s.attendanceRate}%</span></td>
+                            <td><button class="view-btn" data-id="${s.id}"><i class="fas fa-eye"></i> Profile</button></td>
+                        </tr>
+                    `,
+              )
+              .join("");
+          }
+
+          // Attach profile button events
+          document.querySelectorAll(".view-btn").forEach((btn) => {
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              showStaffDetails(btn.getAttribute("data-id"));
+            };
+          });
+        }
+
+        // Update chart
+        renderCharts(filtered);
+      }
+
+      function renderFullPage() {
+        const filtered = getFilteredStaff();
+        const branchCounts = getBranchCounts();
+
+        setTimeout(() => renderCharts(filtered), 50);
+
+        return `
+                <div class="dashboard-header">
+                    <div><h1><i class="fas fa-chalkboard-user"></i> Staff Performance Hub</h1></div>
+                    <button class="add-staff-btn" id="addStaffBtn"><i class="fas fa-plus-circle"></i> Add New Staff</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card" data-branch="all"><i class="fas fa-users" style="font-size:2rem; color:#2e7d32;"></i><div class="stat-number">${branchCounts.all}</div><div>Total Staff</div></div>
+                    <div class="stat-card" data-branch="Downtown Branch"><i class="fas fa-building" style="font-size:1.8rem; color:#c2185b;"></i><div class="stat-number">${branchCounts["Downtown Branch"]}</div><div>Downtown</div></div>
+                    <div class="stat-card" data-branch="Northside Campus"><i class="fas fa-tree" style="font-size:1.8rem; color:#2e7d32;"></i><div class="stat-number">${branchCounts["Northside Campus"]}</div><div>Northside</div></div>
+                    <div class="stat-card" data-branch="West End Hub"><i class="fas fa-city" style="font-size:1.8rem; color:#c2185b;"></i><div class="stat-number">${branchCounts["West End Hub"]}</div><div>West End</div></div>
+                </div>
+                <div class="filter-bar" id="timeFilterBar">
+                    <button class="filter-btn" data-time="today">Today</button>
+                    <button class="filter-btn" data-time="week">This Week</button>
+                    <button class="filter-btn active" data-time="month">This Month</button>
+                </div>
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-simple"></i> Conversions vs Pending Leads</h3>
+                    <canvas id="staffGraftCanvas" height="280"></canvas>
+                    <p style="font-size:0.75rem; text-align:center; margin-top:12px; color:#b34180;">📊 ${timeFilter === "today" ? "Daily" : timeFilter === "week" ? "Weekly" : "Monthly"} performance | ${filtered.length} staff shown</p>
+                </div>
+                <div class="search-bar-container">
+                    <div class="search-box-enhanced">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="staffSearchInput" placeholder="Search by Name, ID, Phone, Role, or Branch..." autocomplete="off">
+                        <span class="staff-count-badge"><i class="fas fa-users"></i> ${filtered.length} staff found</span>
+                    </div>
+                </div>
+                <div class="staff-table-container">
+                    <h3><i class="fas fa-id-card"></i> Staff Directory</h3>
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Name</th><th>Phone</th><th>Branch</th><th>Role</th><th>Converted</th><th>Pending</th><th>Attendance</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="staffTable">
+                            ${filtered
+                              .map(
+                                (s) => `
+                                <tr>
+                                    <td>${s.id}</td>
+                                    <td><strong>${s.name}</strong></td>
+                                    <td>${s.phone}</td>
+                                    <td>${s.branch}</td>
+                                    <td>${s.role}</td>
+                                    <td><span class="status-badge status-success">${s.dynamicConverted}</span></td>
+                                    <td><span class="status-badge status-warning">${s.dynamicPending}</span></td>
+                                    <td><span style="background:#ffe4f0;padding:4px 14px;border-radius:30px;">${s.attendanceRate}%</span></td>
+                                    <td><button class="view-btn" data-id="${s.id}"><i class="fas fa-eye"></i> Profile</button></td>
+                                </tr>
+                            `,
+                              )
+                              .join("")}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+      }
+
+      // Initialize app
+      const app = document.getElementById("staffApp");
+      app.innerHTML = renderFullPage();
+
+      // Set active class on time filter
+      document.querySelectorAll("#timeFilterBar .filter-btn").forEach((btn) => {
+        if (btn.getAttribute("data-time") === timeFilter)
+          btn.classList.add("active");
+        btn.onclick = () => {
+          timeFilter = btn.getAttribute("data-time");
+          document
+            .querySelectorAll("#timeFilterBar .filter-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          updateAll();
+        };
+      });
+
+      // Branch card filters
+      document.querySelectorAll(".stat-card").forEach((card) => {
+        card.onclick = () => {
+          branchFilter = card.getAttribute("data-branch");
+          updateAll();
+        };
+      });
+
+      // Search input
+      const searchInput = document.getElementById("staffSearchInput");
+      if (searchInput) {
+        searchInput.oninput = (e) => {
+          searchQuery = e.target.value;
+          updateAll();
+        };
+      }
+
+      // Add staff button
+      const addBtn = document.getElementById("addStaffBtn");
+      if (addBtn) addBtn.onclick = () => addNewStaff();
+
+      // Profile buttons
+      document.querySelectorAll(".view-btn").forEach((btn) => {
+        btn.onclick = () => showStaffDetails(btn.getAttribute("data-id"));
+      });
+    </script>
+  </body>
+</html>

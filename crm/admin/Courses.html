@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Institute Course Manager | Course Details</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Very Light Pink Background - ultra soft and airy */
+      body {
+        background: linear-gradient(135deg, #fff8fa 0%, #fff4f7 100%);
+        padding: 32px 28px;
+        min-height: 100vh;
+      }
+
+      /* Subtle ultra light pink overlay */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 20% 30%,
+          rgba(255, 210, 220, 0.12) 0%,
+          rgba(255, 230, 240, 0.2) 100%
+        );
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .dashboard-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      /* Header styling - light pink & light green elegance */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 32px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(4px);
+        padding: 18px 32px;
+        border-radius: 56px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02);
+        border: 1px solid rgba(230, 190, 200, 0.4);
+      }
+
+      /* Heading: "Course Details" with DARKER green + pink mix - richer, bolder, deeper colors */
+      .title-section h1 {
+        font-size: 1.9rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #2b6a17, #b3476a, #3d771f);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        letter-spacing: -0.3px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .title-section h1 i {
+        background: none;
+        color: #b3476a;
+        font-size: 1.8rem;
+      }
+
+      /* Add Course Button - LIGHT PINK COLOR */
+      .add-course-btn {
+        background: linear-gradient(105deg, #ffeef4 0%, #ffe6ed 100%);
+        border: 1px solid #f8d5e2;
+        padding: 10px 28px;
+        border-radius: 48px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #c45a7a;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(200, 100, 120, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .add-course-btn i {
+        color: #e07a9c;
+        font-size: 1rem;
+        transition: 0.2s;
+      }
+
+      .add-course-btn:hover {
+        background: linear-gradient(105deg, #ffe6ed 0%, #ffdee8 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(100, 150, 70, 0.1);
+        border-color: #cfe2bf;
+        color: #6baa4a;
+      }
+
+      .add-course-btn:hover i {
+        color: #7bc55a;
+        transform: scale(1.05);
+      }
+
+      .stats-row {
+        margin-bottom: 28px;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .course-count-badge {
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 60px;
+        padding: 8px 22px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #7a9a64;
+        border: 1px solid #f0e0e8;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      }
+
+      .course-count-badge i {
+        color: #e07a9c;
+        margin-right: 8px;
+      }
+
+      .course-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 26px;
+        margin-bottom: 48px;
+      }
+
+      .course-card {
+        background: #ffffff;
+        border-radius: 28px;
+        padding: 22px 22px;
+        transition: all 0.25s ease;
+        border: 1px solid #f0e5ea;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      }
+
+      .course-card:hover {
+        transform: translateY(-4px);
+        border-color: #dfe8d4;
+        box-shadow: 0 14px 24px -10px rgba(100, 130, 70, 0.08);
+      }
+
+      .course-card h3 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #5a7a48;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-left: 3px solid #e07a9c;
+        padding-left: 12px;
+      }
+
+      .course-card h3 i {
+        font-size: 1.2rem;
+        color: #9bc87a;
+      }
+
+      .course-detail {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .detail-item {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 0.88rem;
+        color: #6a8260;
+        border-bottom: 1px dashed #f0e6ea;
+        padding-bottom: 7px;
+      }
+
+      .detail-item i {
+        width: 24px;
+        color: #e07a9c;
+        font-size: 0.85rem;
+      }
+
+      .fee {
+        font-weight: 800;
+        color: #c96b89;
+        font-size: 0.95rem;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+        padding-top: 8px;
+        border-top: 1px solid #f0e6ea;
+      }
+
+      .view-btn,
+      .edit-btn {
+        flex: 1;
+        padding: 7px 10px;
+        border-radius: 36px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: none;
+      }
+
+      .view-btn {
+        background: #fafef5;
+        color: #8bb56a;
+        border: 1px solid #e0efd4;
+      }
+
+      .view-btn:hover {
+        background: #f5fcee;
+        color: #6baa4a;
+      }
+
+      .edit-btn {
+        background: #fff9fb;
+        color: #e07a9c;
+        border: 1px solid #f8dae6;
+      }
+
+      .edit-btn:hover {
+        background: #fff0f5;
+        color: #c55a7c;
+      }
+
+      /* Compact Modal - light pink & light green theme */
+      .form-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(200, 170, 180, 0.35);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        visibility: hidden;
+        opacity: 0;
+        transition:
+          visibility 0.2s,
+          opacity 0.2s ease;
+      }
+
+      .form-overlay.active {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .course-form-card {
+        background: white;
+        max-width: 520px;
+        width: 90%;
+        border-radius: 36px;
+        padding: 24px 28px;
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.08);
+        border: 1px solid #f0e0e8;
+        transform: scale(0.97);
+        transition: transform 0.2s;
+      }
+
+      .form-overlay.active .course-form-card {
+        transform: scale(1);
+      }
+
+      .course-form-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+        background: linear-gradient(135deg, #4a8c2e, #b3476a);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .form-sub {
+        color: #b89aac;
+        margin-bottom: 18px;
+        border-left: 3px solid #e07a9c;
+        padding-left: 12px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .input-group {
+        margin-bottom: 16px;
+      }
+
+      .input-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #9bb87a;
+        font-size: 0.75rem;
+        letter-spacing: 0.3px;
+      }
+
+      .input-group input,
+      .input-group select,
+      .input-group textarea {
+        width: 100%;
+        padding: 10px 16px;
+        border-radius: 28px;
+        border: 1.5px solid #f0e2ea;
+        font-size: 0.85rem;
+        background: #fffefc;
+        transition: 0.2s;
+        color: #5a6e4a;
+      }
+
+      .input-group input:focus,
+      .input-group select:focus,
+      .input-group textarea:focus {
+        outline: none;
+        border-color: #e07a9c;
+        background: white;
+        box-shadow: 0 0 0 2px rgba(224, 122, 156, 0.1);
+      }
+
+      .readonly-field {
+        background: #fefafc;
+        color: #a0b894;
+        cursor: default;
+      }
+
+      .form-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(95deg, #7bb85a, #c25a7c);
+        border: none;
+        padding: 8px 24px;
+        border-radius: 40px;
+        color: white;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .btn-secondary {
+        background: #fff5f8;
+        border: 1px solid #f0dfe8;
+        padding: 8px 24px;
+        border-radius: 40px;
+        color: #b28aa0;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(95deg, #6baa4a, #b34e70);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary:hover {
+        background: #ffeef4;
+        border-color: #e0cfda;
+      }
+
+      .empty-message {
+        background: white;
+        border-radius: 40px;
+        padding: 40px;
+        text-align: center;
+        color: #c8b0bc;
+        font-weight: 500;
+        grid-column: 1 / -1;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 36px;
+        font-size: 0.75rem;
+        color: #d8bac8;
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 20px 16px;
+        }
+        .header {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 16px 22px;
+        }
+        .course-card h3 {
+          font-size: 1.2rem;
+        }
+        .course-form-card {
+          padding: 20px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <div class="header">
+        <div class="title-section">
+          <h1><i class="fas fa-book-open"></i> Course Details</h1>
+          <!-- Removed subtitle paragraph -->
+        </div>
+        <button class="add-course-btn" id="openFormBtn">
+          <i class="fas fa-plus-circle"></i> Add New Course
+        </button>
+      </div>
+
+      <div class="stats-row">
+        <div class="course-count-badge" id="courseCountDisplay">
+          <i class="fas fa-layer-group"></i>
+          <span id="courseCount">0</span> courses available
+        </div>
+      </div>
+
+      <div id="courseGridContainer" class="course-grid"></div>
+      <footer>
+        <i class="fas fa-chalkboard-teacher"></i> Manage curriculum — view
+        detailed info or edit course specifics
+      </footer>
+    </div>
+
+    <!-- Compact Modal for View/Edit/Add -->
+    <div id="courseFormOverlay" class="form-overlay">
+      <div class="course-form-card">
+        <h2 id="modalTitle"><i class="fas fa-eye"></i> Course Details</h2>
+        <div class="form-sub" id="modalSubtext">
+          View or edit course information
+        </div>
+        <form id="dynamicCourseForm">
+          <input type="hidden" id="currentCourseId" value="" />
+          <div class="input-group">
+            <label><i class="fas fa-book"></i> Course Title *</label>
+            <input
+              type="text"
+              id="modalCourseTitle"
+              placeholder="e.g., Full Stack Development"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label><i class="far fa-clock"></i> Duration *</label>
+            <input
+              type="text"
+              id="modalDuration"
+              placeholder="e.g., 6 months"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label><i class="fas fa-users"></i> Students Enrolled *</label>
+            <input type="number" id="modalStudents" min="0" required />
+          </div>
+          <div class="input-group">
+            <label
+              ><i class="fas fa-chalkboard-user"></i> Number of Trainers
+              *</label
+            >
+            <input type="number" id="modalTrainers" min="1" required />
+          </div>
+          <div class="input-group">
+            <label><i class="fas fa-rupee-sign"></i> Course Fee (₹) *</label>
+            <input
+              type="text"
+              id="modalFee"
+              placeholder="e.g., 55000"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label><i class="fas fa-tasks"></i> Course Modules / Topics</label>
+            <textarea
+              id="modalModules"
+              rows="2"
+              placeholder="Key modules: e.g., JavaScript, React, Node.js"
+            ></textarea>
+          </div>
+          <div class="input-group">
+            <label
+              ><i class="fas fa-calendar-week"></i> Start Date (Approx)</label
+            >
+            <input
+              type="text"
+              id="modalStartDate"
+              placeholder="e.g., April 2025"
+            />
+          </div>
+          <div class="input-group">
+            <label
+              ><i class="fas fa-certificate"></i> Certification Details</label
+            >
+            <textarea
+              id="modalCertification"
+              rows="2"
+              placeholder="Industry recognized certification"
+            ></textarea>
+          </div>
+          <div class="form-buttons">
+            <button type="button" class="btn-secondary" id="closeModalBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary" id="modalActionBtn">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Updated courses with fees under 70,000
+      let courses = [
+        {
+          id: 1,
+          title: "Full Stack Development",
+          duration: "6 months",
+          students: 42,
+          trainers: 3,
+          fee: "₹58,000",
+          modules: "MERN Stack, REST APIs, Database Design, Deployment",
+          startDate: "May 2025",
+          certification: "Full Stack Developer Certificate (Industry Approved)",
+        },
+        {
+          id: 2,
+          title: "Data Science & AI",
+          duration: "8 months",
+          students: 28,
+          trainers: 2,
+          fee: "₹68,000",
+          modules: "Python, ML Algorithms, TensorFlow, NLP, Tableau",
+          startDate: "June 2025",
+          certification: "AI Specialist & Data Science Certification",
+        },
+        {
+          id: 3,
+          title: "UI/UX Design",
+          duration: "4 months",
+          students: 19,
+          trainers: 2,
+          fee: "₹45,000",
+          modules: "Figma, Adobe XD, User Research, Prototyping",
+          startDate: "April 2025",
+          certification: "UI/UX Professional Diploma",
+        },
+        {
+          id: 4,
+          title: "Digital Marketing",
+          duration: "3 months",
+          students: 23,
+          trainers: 1,
+          fee: "₹35,000",
+          modules: "SEO, Google Ads, Social Media, Analytics",
+          startDate: "May 2025",
+          certification: "Google Certified Digital Marketing",
+        },
+        {
+          id: 5,
+          title: "Cybersecurity Essentials",
+          duration: "5 months",
+          students: 31,
+          trainers: 2,
+          fee: "₹52,000",
+          modules: "Network Security, Ethical Hacking, Cryptography",
+          startDate: "July 2025",
+          certification: "CEH Prep & Security Analyst",
+        },
+        {
+          id: 6,
+          title: "Cloud Computing & DevOps",
+          duration: "6 months",
+          students: 26,
+          trainers: 3,
+          fee: "₹62,000",
+          modules: "AWS, Docker, Kubernetes, CI/CD Pipelines",
+          startDate: "August 2025",
+          certification: "AWS Practitioner & DevOps Expert",
+        },
+        {
+          id: 7,
+          title: "Mobile App Development (Flutter)",
+          duration: "5 months",
+          students: 34,
+          trainers: 2,
+          fee: "₹48,000",
+          modules: "Flutter, Dart, Firebase, iOS/Android Deployment",
+          startDate: "June 2025",
+          certification: "Cross-Platform Mobile Dev Badge",
+        },
+        {
+          id: 8,
+          title: "Artificial Intelligence & ML",
+          duration: "9 months",
+          students: 22,
+          trainers: 3,
+          fee: "₹69,000",
+          modules: "Deep Learning, Neural Networks, Computer Vision, NLP",
+          startDate: "September 2025",
+          certification: "Advanced AI & ML Engineer Certification",
+        },
+        {
+          id: 9,
+          title: "Product Management",
+          duration: "4 months",
+          students: 17,
+          trainers: 1,
+          fee: "₹44,000",
+          modules: "Agile, Roadmap, Market Analysis, MVP Strategy",
+          startDate: "May 2025",
+          certification: "Product Manager Professional",
+        },
+        {
+          id: 10,
+          title: "Business Analytics & Excel",
+          duration: "3 months",
+          students: 38,
+          trainers: 2,
+          fee: "₹39,000",
+          modules: "Advanced Excel, Power BI, SQL, Dashboarding",
+          startDate: "April 2025",
+          certification: "Business Analyst Certificate",
+        },
+      ];
+
+      let nextId = 11;
+
+      function renderCourses() {
+        const container = document.getElementById("courseGridContainer");
+        const countSpan = document.getElementById("courseCount");
+        if (!container) return;
+
+        if (!courses.length) {
+          container.innerHTML = `<div class="empty-message"><i class="fas fa-info-circle"></i> No courses found. Click "Add New Course" to build your catalog.</div>`;
+          if (countSpan) countSpan.innerText = "0";
+          return;
+        }
+
+        let cardsHTML = "";
+        courses.forEach((course) => {
+          cardsHTML += `
+        <div class="course-card" data-id="${course.id}">
+          <h3><i class="fas fa-laptop-code"></i> ${escapeHtml(course.title)}</h3>
+          <div class="course-detail">
+            <div class="detail-item"><i class="far fa-calendar-alt"></i> <strong>Duration:</strong> ${escapeHtml(course.duration)}</div>
+            <div class="detail-item"><i class="fas fa-user-graduate"></i> <strong>Students:</strong> ${course.students}</div>
+            <div class="detail-item"><i class="fas fa-chalkboard-user"></i> <strong>Trainers:</strong> ${course.trainers}</div>
+            <div class="detail-item"><i class="fas fa-rupee-sign"></i> <strong>Fee:</strong> <span class="fee">${escapeHtml(course.fee)}</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="view-btn" data-id="${course.id}"><i class="fas fa-eye"></i> View</button>
+            <button class="edit-btn" data-id="${course.id}"><i class="fas fa-pen-alt"></i> Edit</button>
+          </div>
+        </div>
+      `;
+        });
+        container.innerHTML = cardsHTML;
+        if (countSpan) countSpan.innerText = courses.length;
+
+        document.querySelectorAll(".view-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const courseId = parseInt(btn.getAttribute("data-id"));
+            openViewModal(courseId);
+          });
+        });
+        document.querySelectorAll(".edit-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const courseId = parseInt(btn.getAttribute("data-id"));
+            openEditModal(courseId);
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function (m) {
+          if (m === "&") return "&amp;";
+          if (m === "<") return "&lt;";
+          if (m === ">") return "&gt;";
+          return m;
+        });
+      }
+
+      function openViewModal(courseId) {
+        const course = courses.find((c) => c.id === courseId);
+        if (!course) return;
+
+        const modal = document.getElementById("courseFormOverlay");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalSubtext = document.getElementById("modalSubtext");
+        const actionBtn = document.getElementById("modalActionBtn");
+        const formFields = document.querySelectorAll(
+          "#dynamicCourseForm input, #dynamicCourseForm textarea",
+        );
+
+        modalTitle.innerHTML = '<i class="fas fa-eye"></i> View Course';
+        modalSubtext.innerText = "Complete course details (read-only)";
+        actionBtn.innerText = "Close";
+        actionBtn.style.background = "#fff5f8";
+        actionBtn.style.color = "#b28aa0";
+        actionBtn.style.backgroundImage = "none";
+
+        document.getElementById("currentCourseId").value = course.id;
+        document.getElementById("modalCourseTitle").value = course.title;
+        document.getElementById("modalDuration").value = course.duration;
+        document.getElementById("modalStudents").value = course.students;
+        document.getElementById("modalTrainers").value = course.trainers;
+        let numericFee = course.fee.replace(/[₹,]/g, "").trim();
+        document.getElementById("modalFee").value = numericFee;
+        document.getElementById("modalModules").value =
+          course.modules || "Not specified";
+        document.getElementById("modalStartDate").value =
+          course.startDate || "TBA";
+        document.getElementById("modalCertification").value =
+          course.certification || "Standard certification";
+
+        formFields.forEach((field) => {
+          field.readOnly = true;
+          field.classList.add("readonly-field");
+        });
+
+        actionBtn.onclick = () => closeModal();
+        modal.classList.add("active");
+      }
+
+      function openEditModal(courseId) {
+        const course = courses.find((c) => c.id === courseId);
+        if (!course) return;
+
+        const modal = document.getElementById("courseFormOverlay");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalSubtext = document.getElementById("modalSubtext");
+        const actionBtn = document.getElementById("modalActionBtn");
+        const formFields = document.querySelectorAll(
+          "#dynamicCourseForm input, #dynamicCourseForm textarea",
+        );
+
+        modalTitle.innerHTML = '<i class="fas fa-pen-alt"></i> Edit Course';
+        modalSubtext.innerText = "Modify course details & extra info";
+        actionBtn.innerText = "Save Changes";
+        actionBtn.style.background = "linear-gradient(95deg, #7bb85a, #c25a7c)";
+        actionBtn.style.color = "white";
+
+        document.getElementById("currentCourseId").value = course.id;
+        document.getElementById("modalCourseTitle").value = course.title;
+        document.getElementById("modalDuration").value = course.duration;
+        document.getElementById("modalStudents").value = course.students;
+        document.getElementById("modalTrainers").value = course.trainers;
+        let numericFee = course.fee.replace(/[₹,]/g, "").trim();
+        document.getElementById("modalFee").value = numericFee;
+        document.getElementById("modalModules").value = course.modules || "";
+        document.getElementById("modalStartDate").value =
+          course.startDate || "";
+        document.getElementById("modalCertification").value =
+          course.certification || "";
+
+        formFields.forEach((field) => {
+          field.readOnly = false;
+          field.classList.remove("readonly-field");
+        });
+
+        const form = document.getElementById("dynamicCourseForm");
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          saveEditedCourse(courseId);
+        };
+        actionBtn.onclick = () => {
+          form.dispatchEvent(new Event("submit"));
+        };
+        modal.classList.add("active");
+      }
+
+      function saveEditedCourse(courseId) {
+        const title = document.getElementById("modalCourseTitle").value.trim();
+        const duration = document.getElementById("modalDuration").value.trim();
+        const students = parseInt(
+          document.getElementById("modalStudents").value,
+        );
+        const trainers = parseInt(
+          document.getElementById("modalTrainers").value,
+        );
+        let feeRaw = document.getElementById("modalFee").value.trim();
+        const modules = document.getElementById("modalModules").value.trim();
+        const startDate = document
+          .getElementById("modalStartDate")
+          .value.trim();
+        const certification = document
+          .getElementById("modalCertification")
+          .value.trim();
+
+        if (!title) {
+          alert("Course title required");
+          return;
+        }
+        if (!duration) {
+          alert("Duration required");
+          return;
+        }
+        if (isNaN(students) || students < 0) {
+          alert("Valid student count required");
+          return;
+        }
+        if (isNaN(trainers) || trainers < 1) {
+          alert("Trainers must be at least 1");
+          return;
+        }
+        let feeNumber = parseFloat(feeRaw.replace(/[^0-9.-]/g, ""));
+        if (isNaN(feeNumber) || feeNumber <= 0) {
+          alert("Please enter a valid positive fee");
+          return;
+        }
+        const formattedFee = `₹${feeNumber.toLocaleString("en-IN")}`;
+
+        const index = courses.findIndex((c) => c.id === courseId);
+        if (index !== -1) {
+          courses[index] = {
+            ...courses[index],
+            title: title,
+            duration: duration,
+            students: students,
+            trainers: trainers,
+            fee: formattedFee,
+            modules: modules || "—",
+            startDate: startDate || "—",
+            certification: certification || "—",
+          };
+          renderCourses();
+          closeModal();
+        }
+      }
+
+      function addNewCourse(formData) {
+        const title = formData.title.trim();
+        const duration = formData.duration.trim();
+        const students = parseInt(formData.students);
+        const trainers = parseInt(formData.trainers);
+        let feeRaw = formData.feeRaw.trim();
+        const modules = formData.modules || "";
+        const startDate = formData.startDate || "";
+        const certification = formData.certification || "";
+
+        if (!title) {
+          alert("Course title required");
+          return false;
+        }
+        if (!duration) {
+          alert("Duration required");
+          return false;
+        }
+        if (isNaN(students) || students < 0) {
+          alert("Valid student count");
+          return false;
+        }
+        if (isNaN(trainers) || trainers < 1) {
+          alert("Trainers at least 1");
+          return false;
+        }
+        let feeNumber = parseFloat(feeRaw.replace(/[^0-9.-]/g, ""));
+        if (isNaN(feeNumber) || feeNumber <= 0) {
+          alert("Enter valid fee amount");
+          return false;
+        }
+
+        const duplicate = courses.some(
+          (c) => c.title.toLowerCase() === title.toLowerCase(),
+        );
+        if (duplicate) {
+          alert(`Course "${title}" already exists.`);
+          return false;
+        }
+
+        const newCourse = {
+          id: nextId++,
+          title: title,
+          duration: duration,
+          students: students,
+          trainers: trainers,
+          fee: `₹${feeNumber.toLocaleString("en-IN")}`,
+          modules: modules || "Core modules will be updated",
+          startDate: startDate || "To be announced",
+          certification: certification || "Industry recognized certification",
+        };
+        courses.push(newCourse);
+        renderCourses();
+        return true;
+      }
+
+      function openAddModal() {
+        const modal = document.getElementById("courseFormOverlay");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalSubtext = document.getElementById("modalSubtext");
+        const actionBtn = document.getElementById("modalActionBtn");
+        const formFields = document.querySelectorAll(
+          "#dynamicCourseForm input, #dynamicCourseForm textarea",
+        );
+
+        modalTitle.innerHTML =
+          '<i class="fas fa-plus-circle"></i> Add New Course';
+        modalSubtext.innerText =
+          "Fill all details to create a comprehensive course";
+        actionBtn.innerText = "Create Course";
+        actionBtn.style.background = "linear-gradient(95deg, #7bb85a, #c25a7c)";
+        actionBtn.style.color = "white";
+
+        document.getElementById("currentCourseId").value = "";
+        document.getElementById("modalCourseTitle").value = "";
+        document.getElementById("modalDuration").value = "";
+        document.getElementById("modalStudents").value = "0";
+        document.getElementById("modalTrainers").value = "2";
+        document.getElementById("modalFee").value = "";
+        document.getElementById("modalModules").value = "";
+        document.getElementById("modalStartDate").value = "";
+        document.getElementById("modalCertification").value = "";
+
+        formFields.forEach((field) => {
+          field.readOnly = false;
+          field.classList.remove("readonly-field");
+        });
+
+        const form = document.getElementById("dynamicCourseForm");
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const newCourseData = {
+            title: document.getElementById("modalCourseTitle").value,
+            duration: document.getElementById("modalDuration").value,
+            students: document.getElementById("modalStudents").value,
+            trainers: document.getElementById("modalTrainers").value,
+            feeRaw: document.getElementById("modalFee").value,
+            modules: document.getElementById("modalModules").value,
+            startDate: document.getElementById("modalStartDate").value,
+            certification: document.getElementById("modalCertification").value,
+          };
+          const success = addNewCourse(newCourseData);
+          if (success) closeModal();
+        };
+        actionBtn.onclick = () => {
+          form.dispatchEvent(new Event("submit"));
+        };
+        modal.classList.add("active");
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("courseFormOverlay");
+        modal.classList.remove("active");
+        const form = document.getElementById("dynamicCourseForm");
+        form.onsubmit = null;
+      }
+
+      document
+        .getElementById("openFormBtn")
+        .addEventListener("click", openAddModal);
+      document
+        .getElementById("closeModalBtn")
+        .addEventListener("click", closeModal);
+      const modalOverlay = document.getElementById("courseFormOverlay");
+      modalOverlay.addEventListener("click", (e) => {
+        if (e.target === modalOverlay) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalOverlay.classList.contains("active"))
+          closeModal();
+      });
+
+      renderCourses();
+    </script>
+  </body>
+</html>

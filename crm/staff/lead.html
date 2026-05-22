@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lead Management - Staff CRM</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #fff9fa 0%,
+          #fff0f5 25%,
+          #f0fff0 50%,
+          #e8f5e9 75%,
+          #e0f2e0 100%
+        );
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        color: #1e293b;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        background: linear-gradient(145deg, #ffffff 0%, #fafafa 100%);
+        color: #1e293b;
+        padding: 20px 0;
+        overflow-y: auto;
+        z-index: 1000;
+        box-shadow: 2px 0 20px rgba(255, 182, 193, 0.15);
+        border-right: 1px solid #ffe6eb;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar-header {
+        padding: 0 24px 24px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .sidebar-header h3 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ff6b8b, #6b9b6b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .user-info {
+        padding: 20px 24px;
+        border-bottom: 1px solid #ffe6eb;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(145deg, #ffb6c7, #b4e0b4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e293b;
+        font-size: 24px;
+        box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+      }
+
+      .user-details {
+        flex: 1;
+      }
+
+      .user-name {
+        font-weight: 700;
+        color: #1e293b;
+        font-size: 16px;
+      }
+
+      .user-id {
+        font-size: 12px;
+        color: #ff6b8b;
+        font-weight: 600;
+      }
+
+      .nav-links-container {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .nav-link {
+        color: #334155;
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: all 0.2s;
+        cursor: pointer;
+        border-left: 4px solid transparent;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: #fff1f3;
+        color: #ff6b8b;
+        border-left-color: #ff6b8b;
+      }
+
+      .nav-link i {
+        width: 22px;
+        font-size: 18px;
+        color: #6b9b6b;
+      }
+
+      .nav-link:hover i,
+      .nav-link.active i {
+        color: #ff6b8b;
+      }
+
+      .main-content {
+        margin-left: 280px;
+        padding: 20px;
+      }
+
+      .top-bar {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        padding: 15px 25px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(255, 182, 193, 0.15);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #ffe6eb;
+      }
+
+      .staff-info h4 {
+        margin: 0;
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      .staff-info span {
+        color: #6b9b6b;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .logout-btn {
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1.5px solid #ffd9e0;
+        padding: 8px 22px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .logout-btn:hover {
+        background: #fff1f3;
+        border-color: #ff6b8b;
+      }
+
+      .section-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(5px);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(107, 155, 107, 0.1);
+        border: 1px solid #e6f3e6;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .card-header h5 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0;
+      }
+
+      .card-header h5 i {
+        margin-right: 10px;
+        color: #ff6b8b;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 40px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 600;
+      }
+
+      .btn-primary {
+        background: #ff6b8b;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #ff4d6d;
+        transform: scale(0.98);
+      }
+
+      .btn-success {
+        background: #6b9b6b;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background: #5a835a;
+        transform: scale(0.98);
+      }
+
+      .btn-info {
+        background: #17a2b8;
+        color: white;
+      }
+
+      .btn-info:hover {
+        background: #138496;
+        transform: scale(0.98);
+      }
+
+      .btn-danger {
+        background: #dc3545;
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background: #bb2d3b;
+        transform: scale(0.98);
+      }
+
+      .btn-sm {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .search-box {
+        margin-bottom: 15px;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 14px 20px;
+        border: 1.5px solid #ffe6eb;
+        border-radius: 40px;
+        font-size: 14px;
+        background: #ffffff;
+        color: #1e293b;
+      }
+
+      .search-box input:focus {
+        outline: none;
+        border-color: #ffb6c7;
+      }
+
+      .table-responsive {
+        overflow-x: auto;
+        border-radius: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #fff5f7;
+        padding: 16px 20px;
+        text-align: left;
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 13px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      td {
+        padding: 16px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      tr:hover {
+        background: #fffafb;
+      }
+
+      .badge {
+        padding: 6px 12px;
+        border-radius: 40px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .badge-primary {
+        background: #fff1f3;
+        color: #ff6b8b;
+      }
+
+      .badge-warning {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      .badge-success {
+        background: #e3f2e3;
+        color: #2d6a4f;
+      }
+
+      .badge-info {
+        background: #e6f3ff;
+        color: #2c7da0;
+      }
+
+      .status-btn {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 40px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: #6b9b6b;
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .status-btn:hover {
+        background: #5a835a;
+        transform: scale(1.05);
+      }
+
+      .action-btn {
+        padding: 8px 14px;
+        margin: 0 4px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .action-btn.view {
+        background: #e6f3ff;
+        color: #2c7da0;
+      }
+
+      .action-btn.edit {
+        background: #fff1f3;
+        color: #ff6b8b;
+      }
+
+      .action-btn.delete {
+        background: #fee2e5;
+        color: #e63946;
+      }
+
+      .action-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(0.95);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .mobile-toggle {
+        display: none;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1001;
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1px solid #ffd9e0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 182, 193, 0.3);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 28px;
+        width: 90%;
+        max-width: 800px;
+        max-height: 90vh;
+        overflow-y: auto;
+        border: 2px solid #ffe6eb;
+        box-shadow: 0 20px 60px rgba(255, 107, 139, 0.15);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .modal-header h3 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: #94a3b8;
+      }
+
+      .close-btn:hover {
+        color: #ff6b8b;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        color: #334155;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1.5px solid #ffe6eb;
+        border-radius: 12px;
+        font-size: 14px;
+        background: #ffffff;
+        color: #1e293b;
+        transition: all 0.2s;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: #ffb6c7;
+        box-shadow: 0 0 0 3px rgba(255, 182, 199, 0.2);
+      }
+
+      .form-control[readonly] {
+        background: #f8f9fa;
+        color: #475569;
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .btn-group .btn {
+        flex: 1;
+      }
+
+      .required-field::after {
+        content: " *";
+        color: #dc3545;
+        font-weight: bold;
+      }
+
+      .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #ff6b8b;
+        margin: 20px 0 15px 0;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          position: fixed;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+        }
+
+        .mobile-toggle {
+          display: block;
+        }
+
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="mobile-toggle" id="sidebarToggle">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>Staff CRM</h3>
+      </div>
+
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="user-details">
+          <div class="user-name">Loading...</div>
+          <div class="user-id">Loading...</div>
+        </div>
+      </div>
+
+      <div class="nav-links-container">
+        <nav>
+          <a href="dashboard.html" class="nav-link">
+            <i class="fas fa-home"></i> Dashboard
+          </a>
+          <a href="attendance.html" class="nav-link">
+            <i class="fas fa-calendar-check"></i> Staff Attendance
+          </a>
+          <a href="commitment.html" class="nav-link">
+            <i class="fas fa-clock"></i> Commitments
+          </a>
+          <a href="lead.html" class="nav-link active">
+            <i class="fas fa-chart-line"></i> Lead Generate
+          </a>
+          <a href="registered.html" class="nav-link">
+            <i class="fas fa-user-graduate"></i> Registered
+          </a>
+          <a href="pending.html" class="nav-link">
+            <i class="fas fa-hourglass-half"></i> Pending
+          </a>
+          <a href="rejected.html" class="nav-link">
+            <i class="fas fa-times-circle"></i> Rejected
+          </a>
+          <a href="courses.html" class="nav-link">
+            <i class="fas fa-book"></i> Courses
+          </a>
+          <a href="trainers.html" class="nav-link">
+            <i class="fas fa-chalkboard-teacher"></i> Trainers
+          </a>
+          <a href="payment.html" class="nav-link">
+            <i class="fas fa-credit-card"></i> Payment Details
+          </a>
+          <a href="reports.html" class="nav-link">
+            <i class="fas fa-file-alt"></i> View Reports
+          </a>
+          <a href="support.html" class="nav-link">
+            <i class="fab fa-whatsapp"></i> Admin Support
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="staff-info">
+          <h4>Welcome, <span id="staffName">Sarah Johnson</span></h4>
+          <span
+            ><i class="far fa-calendar-alt"></i> <span id="currentDate"></span
+          ></span>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+
+      <!-- Lead Section -->
+      <div class="section-card">
+        <div class="card-header">
+          <h5><i class="fas fa-chart-line"></i> Lead Management</h5>
+          <button class="btn btn-primary" onclick="showAddLeadModal()">
+            <i class="fas fa-plus"></i> Add Lead
+          </button>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="text"
+            id="leadSearch"
+            placeholder="Search leads by name or course..."
+          />
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th style="min-width: 120px">Status</th>
+                <th style="min-width: 200px">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leadTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Lead Modal -->
+    <div id="leadModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>
+            <i
+              class="fas fa-user-plus"
+              style="color: #ff6b8b; margin-right: 10px"
+            ></i>
+            Add New Lead
+          </h3>
+          <button class="close-btn" onclick="closeModal('leadModal')">
+            &times;
+          </button>
+        </div>
+        <div class="form-group">
+          <label class="required-field">Full Name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="leadName"
+            placeholder="Enter student name"
+          />
+        </div>
+        <div class="form-group">
+          <label class="required-field">Course</label>
+          <select class="form-control" id="leadCourse">
+            <option value="">Select Course</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Data Science">Data Science</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Mobile Development">Mobile Development</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+          </select>
+        </div>
+        <div class="details-grid">
+          <div class="form-group">
+            <label class="required-field">Phone</label>
+            <input
+              type="tel"
+              class="form-control"
+              id="leadPhone"
+              placeholder="Enter phone number"
+            />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="leadEmail"
+              placeholder="Enter email address"
+            />
+          </div>
+        </div>
+        <div class="details-grid">
+          <div class="form-group">
+            <label>Knowledge Level</label>
+            <select class="form-control" id="leadKnowledge">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Source</label>
+            <input
+              type="text"
+              class="form-control"
+              id="leadSource"
+              placeholder="e.g., Website, Referral"
+              value="Manual"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <textarea
+            class="form-control"
+            id="leadAddress"
+            rows="2"
+            placeholder="Enter address"
+          ></textarea>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="addNewLead()">
+            <i class="fas fa-save"></i> Save Lead
+          </button>
+          <button class="btn btn-primary" onclick="closeModal('leadModal')">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Registration Application Modal -->
+    <div id="registrationModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>
+            <i
+              class="fas fa-file-signature"
+              style="color: #ff6b8b; margin-right: 10px"
+            ></i>
+            Student Registration Application
+          </h3>
+          <button class="close-btn" onclick="closeModal('registrationModal')">
+            &times;
+          </button>
+        </div>
+
+        <div id="registrationFormContainer">
+          <!-- Personal Information Section -->
+          <div class="section-title">
+            <i class="fas fa-user"></i> Personal Information
+          </div>
+
+          <div class="details-grid">
+            <div class="form-group">
+              <label class="required-field">Student Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="regName"
+                placeholder="Enter full name"
+                readonly
+              />
+            </div>
+            <div class="form-group">
+              <label class="required-field">Phone Number</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="regPhone"
+                placeholder="Enter phone number"
+                readonly
+              />
+            </div>
+          </div>
+
+          <div class="details-grid">
+            <div class="form-group">
+              <label>Email ID</label>
+              <input
+                type="email"
+                class="form-control"
+                id="regEmail"
+                placeholder="Enter email address"
+              />
+            </div>
+            <div class="form-group">
+              <label class="required-field">Qualification</label>
+              <input
+                type="text"
+                class="form-control"
+                id="regQualification"
+                placeholder="e.g., Bachelor's in CS"
+              />
+            </div>
+          </div>
+
+          <!-- Family Information Section -->
+          <div class="section-title">
+            <i class="fas fa-family"></i> Family Information
+          </div>
+
+          <div class="details-grid">
+            <div class="form-group">
+              <label class="required-field">Father's Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="regFatherName"
+                placeholder="Enter father's name"
+              />
+            </div>
+            <div class="form-group">
+              <label class="required-field">Mother's Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="regMotherName"
+                placeholder="Enter mother's name"
+              />
+            </div>
+          </div>
+
+          <div class="details-grid">
+            <div class="form-group">
+              <label>Alternative Phone</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="regAltPhone"
+                placeholder="Enter alternative number"
+              />
+            </div>
+            <div class="form-group">
+              <label>Date of Birth</label>
+              <input type="date" class="form-control" id="regDob" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Address</label>
+            <textarea
+              class="form-control"
+              id="regAddress"
+              rows="2"
+              placeholder="Enter full address"
+            ></textarea>
+          </div>
+
+          <!-- Course Selection Section -->
+          <div class="section-title">
+            <i class="fas fa-book"></i> Course Details
+          </div>
+
+          <div class="details-grid">
+            <div class="form-group">
+              <label class="required-field">Select Course</label>
+              <select class="form-control" id="regCourse">
+                <option value="">Select Course</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Data Science">Data Science</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Mobile Development">Mobile Development</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+                <option value="Python Programming">Python Programming</option>
+                <option value="DevOps">DevOps</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="required-field">Batch Timing</label>
+              <select class="form-control" id="regBatch">
+                <option value="">Select Batch</option>
+                <option value="Morning 8AM - 10AM">Morning 8AM - 10AM</option>
+                <option value="Morning 10AM - 12PM">Morning 10AM - 12PM</option>
+                <option value="Afternoon 2PM - 4PM">Afternoon 2PM - 4PM</option>
+                <option value="Evening 4PM - 6PM">Evening 4PM - 6PM</option>
+                <option value="Evening 6PM - 8PM">Evening 6PM - 8PM</option>
+                <option value="Weekend Batch">Weekend Batch</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="details-grid">
+            <div class="form-group">
+              <label class="required-field">Trainer</label>
+              <select class="form-control" id="regTrainer">
+                <option value="">Select Trainer</option>
+                <option value="David Wilson">
+                  David Wilson - Web Development
+                </option>
+                <option value="Michael Chen">
+                  Michael Chen - Data Science
+                </option>
+                <option value="Emily Davis">Emily Davis - UI/UX Design</option>
+                <option value="Alex Johnson">
+                  Alex Johnson - Mobile Development
+                </option>
+                <option value="Sarah Williams">
+                  Sarah Williams - Cloud Computing
+                </option>
+                <option value="Lisa Anderson">Lisa Anderson - Python</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Source</label>
+              <input
+                type="text"
+                class="form-control"
+                id="regSource"
+                placeholder="e.g., Website, Referral"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Special Requirements</label>
+            <textarea
+              class="form-control"
+              id="regRequirements"
+              rows="2"
+              placeholder="Any special requirements or notes"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="submitRegistration()">
+            <i class="fas fa-check-circle"></i> Submit Registration
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="closeModal('registrationModal')"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Student Modal -->
+    <div id="viewStudentModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>
+            <i
+              class="fas fa-user-circle"
+              style="color: #ff6b8b; margin-right: 10px"
+            ></i>
+            Lead Details
+          </h3>
+          <button class="close-btn" onclick="closeModal('viewStudentModal')">
+            &times;
+          </button>
+        </div>
+        <div id="viewStudentDetails"></div>
+        <button
+          class="btn btn-primary"
+          onclick="closeModal('viewStudentModal')"
+          style="width: 100%; margin-top: 20px"
+        >
+          <i class="fas fa-check"></i> Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="editStudentModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>
+            <i
+              class="fas fa-edit"
+              style="color: #ff6b8b; margin-right: 10px"
+            ></i>
+            Edit Lead
+          </h3>
+          <button class="close-btn" onclick="closeModal('editStudentModal')">
+            &times;
+          </button>
+        </div>
+        <div id="editStudentFormContainer"></div>
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="saveStudentChanges()">
+            <i class="fas fa-save"></i> Save Changes
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="closeModal('editStudentModal')"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteConfirmModal" class="modal">
+      <div class="modal-content" style="max-width: 400px; text-align: center">
+        <i
+          class="fas fa-exclamation-triangle"
+          style="font-size: 48px; color: #dc3545; margin-bottom: 16px"
+        ></i>
+        <h3 style="margin: 0 0 10px 0; color: #1e293b">Confirm Delete</h3>
+        <p
+          style="color: #475569; margin-bottom: 20px"
+          id="deleteStudentName"
+        ></p>
+        <div class="btn-group">
+          <button class="btn btn-danger" onclick="confirmDelete()">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="closeModal('deleteConfirmModal')"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sample Data
+      let students = [
+        {
+          id: "STU001",
+          name: "Alice Johnson",
+          course: "Web Development",
+          phone: "123-456-7890",
+          email: "alice@email.com",
+          knowledge: "Beginner",
+          status: "lead",
+          source: "Website",
+          address: "123 Main St, New York, NY 10001",
+          dob: "1995-05-15",
+          qualification: "Bachelor's in Computer Science",
+        },
+        {
+          id: "STU002",
+          name: "Bob Smith",
+          course: "Data Science",
+          phone: "123-456-7891",
+          email: "bob@email.com",
+          knowledge: "Intermediate",
+          status: "pending",
+          source: "Referral",
+          address: "456 Oak Ave, Los Angeles, CA 90001",
+          dob: "1994-08-22",
+          qualification: "Master's in Statistics",
+        },
+        {
+          id: "STU003",
+          name: "Carol White",
+          course: "UI/UX Design",
+          phone: "123-456-7892",
+          email: "carol@email.com",
+          knowledge: "Advanced",
+          status: "registered",
+          source: "Walk-in",
+          address: "789 Pine Rd, Chicago, IL 60601",
+          dob: "1993-11-10",
+          qualification: "Bachelor's in Design",
+        },
+        {
+          id: "STU004",
+          name: "David Brown",
+          course: "Mobile Development",
+          phone: "123-456-7893",
+          email: "david@email.com",
+          knowledge: "Beginner",
+          status: "lead",
+          source: "Social Media",
+          address: "321 Elm St, Houston, TX 77001",
+          dob: "1996-02-28",
+          qualification: "Associate in Programming",
+        },
+        {
+          id: "STU005",
+          name: "Eva Green",
+          course: "Cloud Computing",
+          phone: "123-456-7894",
+          email: "eva@email.com",
+          knowledge: "Intermediate",
+          status: "rejected",
+          source: "Website",
+          address: "654 Cedar Ln, Phoenix, AZ 85001",
+          dob: "1992-09-03",
+          qualification: "Bachelor's in IT",
+        },
+        {
+          id: "STU006",
+          name: "Frank Miller",
+          course: "Web Development",
+          phone: "123-456-7895",
+          email: "frank@email.com",
+          knowledge: "Advanced",
+          status: "lead",
+          source: "Referral",
+          address: "987 Birch Dr, Philadelphia, PA 19019",
+          dob: "1991-12-17",
+          qualification: "Master's in Computer Science",
+        },
+        {
+          id: "STU007",
+          name: "Grace Lee",
+          course: "Data Science",
+          phone: "123-456-7896",
+          email: "grace@email.com",
+          knowledge: "Intermediate",
+          status: "lead",
+          source: "Walk-in",
+          address: "147 Spruce Way, San Antonio, TX 78201",
+          dob: "1995-07-08",
+          qualification: "Bachelor's in Mathematics",
+        },
+      ];
+
+      let registeredStudents = [];
+      let currentEditStudentId = null;
+      let studentToDelete = null;
+      let currentRegistrationStudent = null;
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        loadUserInfo();
+        updateDateTime();
+        updateLeadTable();
+
+        document
+          .getElementById("leadSearch")
+          ?.addEventListener("keyup", function (e) {
+            let searchTerm = e.target.value.toLowerCase();
+            filterLeads(searchTerm);
+          });
+
+        document
+          .getElementById("sidebarToggle")
+          ?.addEventListener("click", function () {
+            document.getElementById("sidebar").classList.toggle("active");
+          });
+      });
+
+      function loadUserInfo() {
+        let staffInfo = localStorage.getItem("loggedInStaff");
+        if (staffInfo) {
+          let staff = JSON.parse(staffInfo);
+          document.querySelector(".user-name").textContent = staff.name;
+          document.querySelector(".user-id").textContent =
+            `Staff ID: ${staff.id}`;
+          document.getElementById("staffName").textContent = staff.name;
+        } else {
+          window.location.href = "index.html";
+        }
+      }
+
+      function updateDateTime() {
+        let now = new Date();
+        document.getElementById("currentDate").textContent =
+          now.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+      }
+
+      function filterLeads(searchTerm) {
+        let tbody = document.getElementById("leadTable");
+        if (!tbody) return;
+
+        tbody.innerHTML = "";
+
+        students
+          .filter(
+            (s) =>
+              s.status === "lead" &&
+              (s.name.toLowerCase().includes(searchTerm) ||
+                s.course.toLowerCase().includes(searchTerm) ||
+                s.id.toLowerCase().includes(searchTerm)),
+          )
+          .forEach((lead) => {
+            addLeadRow(lead);
+          });
+      }
+
+      function updateLeadTable() {
+        let tbody = document.getElementById("leadTable");
+        if (!tbody) return;
+
+        tbody.innerHTML = "";
+
+        students
+          .filter((s) => s.status === "lead")
+          .forEach((lead) => {
+            addLeadRow(lead);
+          });
+      }
+
+      function addLeadRow(lead) {
+        let tbody = document.getElementById("leadTable");
+        let row = tbody.insertRow();
+        row.innerHTML = `
+          <td><span class="badge badge-primary">${lead.id}</span></td>
+          <td>${lead.name}</td>
+          <td>${lead.course}</td>
+          <td>${lead.phone}</td>
+          <td>${lead.email || "N/A"}</td>
+          <td>
+            <button class="status-btn" onclick="openRegistrationForm('${lead.id}')" title="Register Now">
+              <i class="fas fa-file-signature"></i> Register Now
+            </button>
+          </td>
+          <td>
+            <button class="action-btn view" onclick="viewStudent('${lead.id}')" title="View Details">
+              <i class="fas fa-eye"></i> View
+            </button>
+            <button class="action-btn edit" onclick="editStudent('${lead.id}')" title="Edit Lead">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="action-btn delete" onclick="deleteStudent('${lead.id}')" title="Delete Lead">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </td>
+        `;
+      }
+
+      function viewStudent(studentId) {
+        let student = students.find((s) => s.id === studentId);
+        if (student) {
+          let detailsDiv = document.getElementById("viewStudentDetails");
+          detailsDiv.innerHTML = `
+            <div class="details-grid">
+              <div class="form-group">
+                <label>Student ID:</label>
+                <input type="text" class="form-control" value="${student.id}" readonly>
+              </div>
+              <div class="form-group">
+                <label>Full Name:</label>
+                <input type="text" class="form-control" value="${student.name}" readonly>
+              </div>
+            </div>
+            <div class="details-grid">
+              <div class="form-group">
+                <label>Course:</label>
+                <input type="text" class="form-control" value="${student.course}" readonly>
+              </div>
+              <div class="form-group">
+                <label>Phone:</label>
+                <input type="text" class="form-control" value="${student.phone}" readonly>
+              </div>
+            </div>
+            <div class="details-grid">
+              <div class="form-group">
+                <label>Email:</label>
+                <input type="email" class="form-control" value="${student.email || "N/A"}" readonly>
+              </div>
+              <div class="form-group">
+                <label>Knowledge Level:</label>
+                <input type="text" class="form-control" value="${student.knowledge || "N/A"}" readonly>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Address:</label>
+              <textarea class="form-control" rows="2" readonly>${student.address || "N/A"}</textarea>
+            </div>
+            <div class="details-grid">
+              <div class="form-group">
+                <label>Date of Birth:</label>
+                <input type="text" class="form-control" value="${student.dob || "N/A"}" readonly>
+              </div>
+              <div class="form-group">
+                <label>Qualification:</label>
+                <input type="text" class="form-control" value="${student.qualification || "N/A"}" readonly>
+              </div>
+            </div>
+          `;
+          document.getElementById("viewStudentModal").classList.add("active");
+        }
+      }
+
+      function editStudent(studentId) {
+        let student = students.find((s) => s.id === studentId);
+        if (!student) return;
+
+        currentEditStudentId = studentId;
+        let container = document.getElementById("editStudentFormContainer");
+
+        container.innerHTML = `
+          <div class="details-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" class="form-control" id="editName" value="${student.name}" required>
+            </div>
+            <div class="form-group">
+              <label>Course *</label>
+              <select class="form-control" id="editCourse" required>
+                <option value="Web Development" ${student.course === "Web Development" ? "selected" : ""}>Web Development</option>
+                <option value="Data Science" ${student.course === "Data Science" ? "selected" : ""}>Data Science</option>
+                <option value="UI/UX Design" ${student.course === "UI/UX Design" ? "selected" : ""}>UI/UX Design</option>
+                <option value="Mobile Development" ${student.course === "Mobile Development" ? "selected" : ""}>Mobile Development</option>
+                <option value="Cloud Computing" ${student.course === "Cloud Computing" ? "selected" : ""}>Cloud Computing</option>
+              </select>
+            </div>
+          </div>
+          <div class="details-grid">
+            <div class="form-group">
+              <label>Phone *</label>
+              <input type="tel" class="form-control" id="editPhone" value="${student.phone}" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" class="form-control" id="editEmail" value="${student.email || ""}">
+            </div>
+          </div>
+          <div class="details-grid">
+            <div class="form-group">
+              <label>Knowledge Level</label>
+              <select class="form-control" id="editKnowledge">
+                <option value="Beginner" ${student.knowledge === "Beginner" ? "selected" : ""}>Beginner</option>
+                <option value="Intermediate" ${student.knowledge === "Intermediate" ? "selected" : ""}>Intermediate</option>
+                <option value="Advanced" ${student.knowledge === "Advanced" ? "selected" : ""}>Advanced</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Source</label>
+              <input type="text" class="form-control" id="editSource" value="${student.source || ""}">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <textarea class="form-control" id="editAddress" rows="2">${student.address || ""}</textarea>
+          </div>
+          <div class="details-grid">
+            <div class="form-group">
+              <label>Date of Birth</label>
+              <input type="date" class="form-control" id="editDob" value="${student.dob || ""}">
+            </div>
+            <div class="form-group">
+              <label>Qualification</label>
+              <input type="text" class="form-control" id="editQualification" value="${student.qualification || ""}">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select class="form-control" id="editStatus">
+              <option value="lead" ${student.status === "lead" ? "selected" : ""}>Lead</option>
+              <option value="pending" ${student.status === "pending" ? "selected" : ""}>Pending</option>
+              <option value="registered" ${student.status === "registered" ? "selected" : ""}>Registered</option>
+              <option value="rejected" ${student.status === "rejected" ? "selected" : ""}>Rejected</option>
+            </select>
+          </div>
+        `;
+
+        document.getElementById("editStudentModal").classList.add("active");
+      }
+
+      function saveStudentChanges() {
+        if (!currentEditStudentId) return;
+
+        let student = students.find((s) => s.id === currentEditStudentId);
+        if (!student) return;
+
+        // Validate required fields
+        let name = document.getElementById("editName").value;
+        let course = document.getElementById("editCourse").value;
+        let phone = document.getElementById("editPhone").value;
+
+        if (!name || !course || !phone) {
+          alert("Please fill required fields (Name, Course, Phone)");
+          return;
+        }
+
+        student.name = name;
+        student.course = course;
+        student.phone = phone;
+        student.email = document.getElementById("editEmail").value;
+        student.knowledge = document.getElementById("editKnowledge").value;
+        student.source = document.getElementById("editSource").value;
+        student.address = document.getElementById("editAddress").value;
+        student.dob = document.getElementById("editDob").value;
+        student.qualification =
+          document.getElementById("editQualification").value;
+        student.status = document.getElementById("editStatus").value;
+
+        updateLeadTable();
+        closeModal("editStudentModal");
+        alert("Lead details updated successfully!");
+      }
+
+      function openRegistrationForm(studentId) {
+        let student = students.find((s) => s.id === studentId);
+        if (student) {
+          currentRegistrationStudent = student;
+
+          // Pre-fill the registration form with lead data
+          document.getElementById("regName").value = student.name;
+          document.getElementById("regPhone").value = student.phone;
+          document.getElementById("regEmail").value = student.email || "";
+          document.getElementById("regQualification").value =
+            student.qualification || "";
+          document.getElementById("regAddress").value = student.address || "";
+          document.getElementById("regDob").value = student.dob || "";
+          document.getElementById("regSource").value = student.source || "";
+
+          // Set course selection based on student's course
+          let courseSelect = document.getElementById("regCourse");
+          for (let i = 0; i < courseSelect.options.length; i++) {
+            if (courseSelect.options[i].value === student.course) {
+              courseSelect.selectedIndex = i;
+              break;
+            }
+          }
+
+          // Clear other fields
+          document.getElementById("regFatherName").value = "";
+          document.getElementById("regMotherName").value = "";
+          document.getElementById("regAltPhone").value = "";
+          document.getElementById("regBatch").selectedIndex = 0;
+          document.getElementById("regTrainer").selectedIndex = 0;
+          document.getElementById("regRequirements").value = "";
+
+          // Open the registration modal
+          document.getElementById("registrationModal").classList.add("active");
+        }
+      }
+
+      function submitRegistration() {
+        // Validate required fields
+        let fatherName = document.getElementById("regFatherName").value;
+        let motherName = document.getElementById("regMotherName").value;
+        let qualification = document.getElementById("regQualification").value;
+        let course = document.getElementById("regCourse").value;
+        let batch = document.getElementById("regBatch").value;
+        let trainer = document.getElementById("regTrainer").value;
+
+        if (
+          !fatherName ||
+          !motherName ||
+          !qualification ||
+          !course ||
+          !batch ||
+          !trainer
+        ) {
+          alert("Please fill all required fields marked with *");
+          return;
+        }
+
+        if (currentRegistrationStudent) {
+          // Create registered student object with all details
+          let registeredStudent = {
+            id: currentRegistrationStudent.id,
+            name: currentRegistrationStudent.name,
+            phone: currentRegistrationStudent.phone,
+            email: document.getElementById("regEmail").value,
+            qualification: qualification,
+            fatherName: fatherName,
+            motherName: motherName,
+            altPhone: document.getElementById("regAltPhone").value,
+            dob: document.getElementById("regDob").value,
+            address: document.getElementById("regAddress").value,
+            course: course,
+            batch: batch,
+            trainer: trainer,
+            source:
+              document.getElementById("regSource").value || "Registration",
+            requirements: document.getElementById("regRequirements").value,
+            status: "registered",
+            registrationDate: new Date().toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            }),
+            joinDate: new Date().toLocaleDateString(),
+          };
+
+          // Add to registered students array
+          registeredStudents.push(registeredStudent);
+
+          // Also update the main students array status
+          let studentIndex = students.findIndex(
+            (s) => s.id === currentRegistrationStudent.id,
+          );
+          if (studentIndex !== -1) {
+            students[studentIndex].status = "registered";
+          }
+
+          // Remove from leads list
+          students = students.filter(
+            (s) => s.id !== currentRegistrationStudent.id,
+          );
+
+          // Update lead table
+          updateLeadTable();
+
+          // Close registration modal
+          closeModal("registrationModal");
+
+          // Show success message
+          alert(
+            `✅ Student "${currentRegistrationStudent.name}" has been successfully registered!`,
+          );
+
+          // Redirect to registered page
+          setTimeout(() => {
+            window.location.href = "registered.html";
+          }, 1500);
+        }
+      }
+
+      function deleteStudent(studentId) {
+        let student = students.find((s) => s.id === studentId);
+        if (student) {
+          studentToDelete = studentId;
+          document.getElementById("deleteStudentName").textContent =
+            `Are you sure you want to delete "${student.name}"?`;
+          document.getElementById("deleteConfirmModal").classList.add("active");
+        }
+      }
+
+      function confirmDelete() {
+        if (studentToDelete) {
+          students = students.filter((s) => s.id !== studentToDelete);
+          updateLeadTable();
+          closeModal("deleteConfirmModal");
+          alert("Lead deleted successfully!");
+          studentToDelete = null;
+        }
+      }
+
+      function showAddLeadModal() {
+        document.getElementById("leadModal").classList.add("active");
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove("active");
+        if (modalId === "registrationModal") {
+          currentRegistrationStudent = null;
+        }
+      }
+
+      function addNewLead() {
+        let name = document.getElementById("leadName").value;
+        let course = document.getElementById("leadCourse").value;
+        let phone = document.getElementById("leadPhone").value;
+        let email = document.getElementById("leadEmail").value;
+        let knowledge = document.getElementById("leadKnowledge").value;
+        let source = document.getElementById("leadSource").value;
+        let address = document.getElementById("leadAddress").value;
+
+        if (!name || !course || !phone) {
+          alert("Please fill required fields (Name, Course, Phone)");
+          return;
+        }
+
+        let newLead = {
+          id: "STU" + Math.floor(Math.random() * 900 + 100).toString(),
+          name: name,
+          course: course,
+          phone: phone,
+          email: email,
+          knowledge: knowledge,
+          source: source || "Manual",
+          status: "lead",
+          address: address,
+          dob: "",
+          qualification: "",
+        };
+
+        students.push(newLead);
+        updateLeadTable();
+        closeModal("leadModal");
+
+        // Clear form
+        document.getElementById("leadName").value = "";
+        document.getElementById("leadCourse").value = "";
+        document.getElementById("leadPhone").value = "";
+        document.getElementById("leadEmail").value = "";
+        document.getElementById("leadKnowledge").value = "Beginner";
+        document.getElementById("leadSource").value = "Manual";
+        document.getElementById("leadAddress").value = "";
+
+        alert("Lead added successfully!");
+      }
+
+      function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          localStorage.removeItem("loggedInStaff");
+          window.location.href = "index.html";
+        }
+      }
+
+      // Close modals when clicking outside
+      window.onclick = function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.classList.remove("active");
+          if (event.target.id === "registrationModal") {
+            currentRegistrationStudent = null;
+          }
+        }
+      };
+    </script>
+  </body>
+</html>

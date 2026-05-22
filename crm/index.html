@@ -1,0 +1,304 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>CRM Authentication</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #b8f2e6, #ffb7ce);
+      }
+
+      .container {
+        width: 950px;
+        height: 580px;
+        background: #fff;
+        border-radius: 25px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        display: flex;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* WELCOME SECTION */
+
+      .welcome-section {
+        width: 50%;
+        background: linear-gradient(135deg, #b8f2e6, #ffb7ce);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        text-align: center;
+      }
+
+      .welcome-section h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #1b4332;
+        margin-bottom: 20px;
+      }
+
+      .welcome-section p {
+        font-size: 18px;
+        color: #344e41;
+        line-height: 1.8;
+        max-width: 350px;
+      }
+
+      /* FORM SECTION */
+
+      .form-section {
+        width: 50%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .form {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.6s ease-in-out;
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        color: #2d6a4f;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 10px;
+        background: #f3f3f3;
+        transition: 0.3s;
+      }
+
+      input:focus {
+        outline: none;
+        background: #e0f7f1;
+        transform: scale(1.02);
+      }
+
+      /* BUTTONS */
+
+      button {
+        margin-top: 12px;
+        padding: 12px;
+        border: none;
+        border-radius: 30px;
+        background: #ff4da6;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 100%;
+      }
+
+      button:hover {
+        background: #e60073;
+        transform: scale(1.05);
+      }
+
+      .switch-btn {
+        background: none;
+        color: #2d6a4f;
+        margin-top: 15px;
+      }
+
+      /* OTP */
+
+      .otp-section {
+        display: none;
+        width: 100%;
+      }
+
+      /* SLIDE ANIMATION */
+
+      .login-page {
+        left: 100%;
+      }
+
+      .container.active .login-page {
+        left: 0;
+      }
+
+      .container.active .signin-page {
+        left: -100%;
+      }
+
+      /* MESSAGE */
+
+      .message {
+        margin-top: 10px;
+        font-weight: 600;
+      }
+
+      .success {
+        color: green;
+      }
+
+      .error {
+        color: red;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container" id="container">
+      <!-- WELCOME SECTION -->
+
+      <div class="welcome-section">
+        <h1>Welcome to CRM Website</h1>
+
+        <p>
+          You will sign in now to access the CRM system. If you already have an
+          account, you can login directly.
+        </p>
+      </div>
+
+      <div class="form-section">
+        <!-- SIGN IN PAGE (Registration with OTP) -->
+
+        <div class="form signin-page">
+          <h2>User Sign In</h2>
+
+          <input type="email" id="email" placeholder="Email" />
+
+          <input type="password" id="password" placeholder="Password" />
+
+          <button onclick="generateOTP()">Get OTP</button>
+
+          <div class="otp-section" id="otpSection">
+            <input type="text" id="otpInput" placeholder="Enter OTP" />
+
+            <button onclick="verifyOTP()">Verify OTP</button>
+          </div>
+
+          <p id="message" class="message"></p>
+
+          <button class="switch-btn" onclick="switchPage()">
+            Already Registered? User Login →
+          </button>
+        </div>
+
+        <!-- LOGIN PAGE (Removed Login Type selector) -->
+
+        <div class="form login-page">
+          <h2>User Login</h2>
+
+          <!-- Removed the select dropdown for login type -->
+
+          <input type="text" id="username" placeholder="Username" />
+
+          <input type="password" id="loginPassword" placeholder="Password" />
+
+          <button onclick="loginUser()">Login</button>
+
+          <button class="switch-btn" onclick="switchPage()">
+            ← Back to Sign In
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let generatedOTP = "";
+
+      function switchPage() {
+        document.getElementById("container").classList.toggle("active");
+        // Clear any leftover messages when switching pages for better UX
+        const messageEl = document.getElementById("message");
+        if (messageEl) {
+          messageEl.innerHTML = "";
+          messageEl.className = "message";
+        }
+        // Optionally clear OTP section visibility and fields if switching from signin
+        const otpSection = document.getElementById("otpSection");
+        if (otpSection) {
+          otpSection.style.display = "none";
+          const otpInput = document.getElementById("otpInput");
+          if (otpInput) otpInput.value = "";
+        }
+        // Clear password/username fields to avoid confusion? Not mandatory but cleaner
+        // but we keep it simple, no auto clear to preserve demo behavior.
+      }
+
+      function generateOTP() {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const message = document.getElementById("message");
+
+        if (email === "" || password === "") {
+          message.innerHTML = "Email and Password are required!";
+          message.className = "message error";
+          return;
+        }
+
+        generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+        alert("Demo OTP: " + generatedOTP);
+
+        document.getElementById("otpSection").style.display = "block";
+
+        message.innerHTML = "OTP sent successfully!";
+        message.className = "message success";
+      }
+
+      function verifyOTP() {
+        const entered = document.getElementById("otpInput").value;
+        const message = document.getElementById("message");
+
+        if (entered == generatedOTP) {
+          message.innerHTML = "OTP Verified Successfully!";
+          message.className = "message success";
+
+          setTimeout(() => {
+            switchPage();
+          }, 1000);
+        } else {
+          message.innerHTML = "Invalid OTP!";
+          message.className = "message error";
+        }
+      }
+
+      function loginUser() {
+        // Removed login type selection, now simple username + password check
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("loginPassword").value;
+
+        if (username === "" || password === "") {
+          alert("Username and Password required!");
+          return;
+        }
+
+        // For demo, we just show success message without any role selection
+        alert("Login Successful! Welcome, " + username + ".");
+      }
+    </script>
+  </body>
+</html>

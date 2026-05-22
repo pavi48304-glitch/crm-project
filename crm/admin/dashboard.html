@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Analytics</title>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <!-- Bootstrap 5 CSS (for animations and subtle styling) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: #faf9f7;
+        padding: 32px 28px;
+      }
+
+      .dashboard-container {
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+
+      /* header area */
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+        flex-wrap: wrap;
+        gap: 16px;
+        background: rgba(255, 255, 245, 0.9);
+        padding: 20px 28px;
+        border-radius: 32px;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(188, 90, 124, 0.25);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+        transition: all 0.3s ease;
+      }
+
+      .dashboard-header:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+      }
+
+      .welcome-section h1 {
+        font-size: 1.7rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #1e5631, #bc5a7c);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        letter-spacing: -0.3px;
+      }
+
+      #liveDateTime {
+        font-size: 0.85rem;
+        color: #6b4e5a;
+        margin-top: 6px;
+      }
+
+      .logout-btn {
+        background: linear-gradient(95deg, #ffe4ec, #f8d5e0);
+        border: 1px solid #e69db3;
+        padding: 10px 28px;
+        border-radius: 48px;
+        font-weight: 600;
+        color: #b84c6f;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+      }
+
+      .logout-btn:hover {
+        background: #fad1df;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(184, 76, 111, 0.2);
+      }
+
+      /* filter bar */
+      .filter-bar {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 36px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+
+      .filter-btn {
+        background: white;
+        border: 1px solid #e2cfd6;
+        padding: 10px 32px;
+        border-radius: 48px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #5a6e5a;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+      }
+
+      .filter-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        border-color: #bc5a7c;
+      }
+
+      .filter-btn.active {
+        background: #2e7d32;
+        color: white;
+        border-color: #2e7d32;
+        box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+      }
+
+      /* stats cards */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 28px;
+        margin-bottom: 48px;
+      }
+
+      .stat-card {
+        background: rgba(255, 255, 250, 0.98);
+        padding: 28px 20px;
+        border-radius: 32px;
+        text-align: center;
+        cursor: pointer;
+        border: 1px solid rgba(150, 190, 130, 0.4);
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.02);
+        animation: fadeInUp 0.5s ease-out;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 28px rgba(0, 0, 0, 0.08);
+        border-color: #bc5a7c;
+      }
+
+      .stat-card h3 {
+        font-size: 1rem;
+        color: #b26a84;
+        margin-bottom: 16px;
+        font-weight: 600;
+        letter-spacing: -0.2px;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #2b6e47;
+      }
+
+      /* section heading style - unified */
+      .section-heading {
+        font-size: 1.55rem;
+        font-weight: 700;
+        margin: 40px 0 20px 0;
+        padding-left: 14px;
+        border-left: 7px solid #bc5a7c;
+        color: #2b4f2f;
+        letter-spacing: -0.4px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      .section-heading:first-of-type {
+        margin-top: 8px;
+      }
+
+      /* enrollment heading spacing */
+      .enrollment-heading {
+        margin-top: 48px;
+        margin-bottom: 24px;
+      }
+
+      /* charts grid */
+      .charts-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 32px;
+        margin-bottom: 28px;
+      }
+
+      /* special grid for enrollment section */
+      .enrollment-single-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        max-width: 580px;
+        margin-bottom: 32px;
+      }
+
+      .chart-card {
+        background: rgba(255, 253, 245, 0.95);
+        border-radius: 32px;
+        padding: 24px 22px;
+        box-shadow: 0 12px 22px rgba(0, 0, 0, 0.04);
+        border: 1px solid #ffe6ef;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+        animation: fadeInUp 0.5s ease-out;
+      }
+
+      .chart-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.08);
+        border-color: #e3b1c1;
+      }
+
+      .chart-card h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #3e5a3a;
+        border-left: 3px solid #e3b1c1;
+        padding-left: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .chart-card:hover h3 {
+        border-left-color: #bc5a7c;
+        padding-left: 16px;
+      }
+
+      canvas {
+        max-height: 260px;
+        width: 100% !important;
+        transition: all 0.3s ease;
+      }
+
+      .footer-note {
+        margin-top: 48px;
+        text-align: center;
+        font-size: 0.8rem;
+        color: #b28998;
+        background: rgba(255, 245, 240, 0.9);
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 12px 32px;
+        border-radius: 60px;
+        backdrop-filter: blur(2px);
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      /* Bootstrap + custom animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(188, 90, 124, 0.2);
+        }
+        70% {
+          box-shadow: 0 0 0 8px rgba(188, 90, 124, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(188, 90, 124, 0);
+        }
+      }
+
+      .stat-card:active {
+        transform: scale(0.98);
+      }
+
+      @media (max-width: 720px) {
+        body {
+          padding: 20px 16px;
+        }
+        .section-heading {
+          font-size: 1.35rem;
+        }
+        .chart-card {
+          padding: 18px;
+        }
+        .stats-grid {
+          gap: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container" id="dashboardApp">
+      <!-- header -->
+      <div class="dashboard-header">
+        <div class="welcome-section">
+          <h1>Welcome, Arjun Mehta</h1>
+          <p id="liveDateTime"></p>
+        </div>
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+
+      <!-- filter row -->
+      <div class="filter-bar" id="filterBar"></div>
+
+      <!-- KPI cards -->
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <!-- ========== REVENUE DETAILS SECTION ========== -->
+      <div class="section-heading">
+        <i class="fas fa-chart-line" style="font-size: 1.3rem"></i> Revenue
+        Details
+      </div>
+      <div class="charts-grid-3" id="revenueCharts"></div>
+
+      <!-- ========== STUDENT PERFORMANCE SECTION ========== -->
+      <div class="section-heading">
+        <i class="fas fa-user-graduate" style="font-size: 1.3rem"></i> Student
+        Performance
+      </div>
+      <div class="charts-grid-3" id="studentCharts"></div>
+
+      <!-- ========== ENROLLMENT SECTION ========== -->
+      <div class="section-heading enrollment-heading">
+        <i class="fas fa-door-open" style="font-size: 1.3rem"></i> Overall
+        Branch Enrollment
+      </div>
+      <div class="enrollment-single-grid" id="enrollmentContainer">
+        <div class="chart-card" id="enrollmentCard">
+          <h3><i class="fas fa-chart-bar"></i> Active Students by Branch</h3>
+          <canvas id="enrollmentBarChart"></canvas>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <i class="fas fa-chart-simple"></i> Filters update all charts
+        dynamically · Real-time insights
+      </div>
+    </div>
+
+    <script>
+      // ---------- CORE DATA ----------
+      const branches = ["Downtown Branch", "Northside Campus", "West End Hub"];
+      const branchRevenueINR = [185000, 168000, 125000];
+
+      const staffMaster = [
+        { name: "Emma Johnson", revenueContribution: 42000 },
+        { name: "Liam Chen", revenueContribution: 38000 },
+        { name: "Sophia Lee", revenueContribution: 35000 },
+        { name: "Noah Smith", revenueContribution: 28000 },
+        { name: "Mason Garcia", revenueContribution: 41000 },
+        { name: "Olivia Martinez", revenueContribution: 37000 },
+        { name: "Ethan Davis", revenueContribution: 26000 },
+        { name: "Ava Wilson", revenueContribution: 24000 },
+        { name: "Mia Taylor", revenueContribution: 38000 },
+        { name: "Elijah Anderson", revenueContribution: 31000 },
+        { name: "Charlotte Thomas", revenueContribution: 27000 },
+        { name: "Benjamin Jackson", revenueContribution: 25000 },
+      ];
+
+      const studentsAcademic = [
+        {
+          name: "Aarav Sharma",
+          branch: "Downtown Branch",
+          performance: 85,
+          convertedDate: "2026-03-20",
+          projects: 4,
+          assignments: 92,
+          attendance: 88,
+        },
+        {
+          name: "Vivaan Gupta",
+          branch: "Northside Campus",
+          performance: 74,
+          convertedDate: "2026-03-18",
+          projects: 3,
+          assignments: 78,
+          attendance: 82,
+        },
+        {
+          name: "Ananya Reddy",
+          branch: "West End Hub",
+          performance: 92,
+          convertedDate: "2026-03-22",
+          projects: 5,
+          assignments: 96,
+          attendance: 94,
+        },
+        {
+          name: "Diya Patil",
+          branch: "Downtown Branch",
+          performance: 68,
+          convertedDate: "2026-03-15",
+          projects: 2,
+          assignments: 70,
+          attendance: 75,
+        },
+        {
+          name: "Reyansh Nair",
+          branch: "Northside Campus",
+          performance: 88,
+          convertedDate: "2026-03-10",
+          projects: 4,
+          assignments: 89,
+          attendance: 86,
+        },
+        {
+          name: "Sanya Verma",
+          branch: "West End Hub",
+          performance: 79,
+          convertedDate: "2026-03-05",
+          projects: 3,
+          assignments: 81,
+          attendance: 79,
+        },
+        {
+          name: "Krishna Iyer",
+          branch: "Downtown Branch",
+          performance: 94,
+          convertedDate: "2026-03-23",
+          projects: 5,
+          assignments: 98,
+          attendance: 96,
+        },
+        {
+          name: "Myra Singh",
+          branch: "Northside Campus",
+          performance: 81,
+          convertedDate: "2026-03-21",
+          projects: 3,
+          assignments: 84,
+          attendance: 83,
+        },
+        {
+          name: "Rohan Mehta",
+          branch: "Downtown Branch",
+          performance: 76,
+          convertedDate: "2026-03-19",
+          projects: 3,
+          assignments: 79,
+          attendance: 80,
+        },
+        {
+          name: "Priya Nair",
+          branch: "Northside Campus",
+          performance: 89,
+          convertedDate: "2026-03-17",
+          projects: 4,
+          assignments: 91,
+          attendance: 90,
+        },
+      ];
+
+      const pendingLeadsTotal = 28;
+      const convertedLeadsTotal = 20;
+      let currentFilter = "month";
+
+      // chart instances
+      let branchChart = null;
+      let staffChart = null;
+      let revenueChart = null;
+      let studentPerfChart = null;
+      let activityChart = null;
+      let enrollmentChart = null;
+
+      // helpers
+      function formatToWords(amount) {
+        if (amount >= 100000) return (amount / 100000).toFixed(1) + " Lakh";
+        if (amount >= 1000) return (amount / 1000).toFixed(0) + "K";
+        return amount;
+      }
+
+      function getFilteredAcademicData(filter) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const weekStart = new Date(today);
+        weekStart.setDate(today.getDate() - today.getDay());
+        if (filter === "today") {
+          return studentsAcademic.filter(
+            (s) =>
+              new Date(s.convertedDate).toDateString() === today.toDateString(),
+          );
+        }
+        if (filter === "week") {
+          return studentsAcademic.filter(
+            (s) => new Date(s.convertedDate) >= weekStart,
+          );
+        }
+        return studentsAcademic;
+      }
+
+      function getFilteredRevenue(filter) {
+        if (filter === "today")
+          return branchRevenueINR.map((r) => Math.floor(r * 0.08));
+        if (filter === "week")
+          return branchRevenueINR.map((r) => Math.floor(r * 0.25));
+        return [...branchRevenueINR];
+      }
+
+      function getPerformanceDistribution(students) {
+        let dist = {
+          "Excellent (90%+)": 0,
+          "Good (75-89%)": 0,
+          "Average (60-74%)": 0,
+          "Needs Improvement (<60%)": 0,
+        };
+        students.forEach((s) => {
+          if (s.performance >= 90) dist["Excellent (90%+)"]++;
+          else if (s.performance >= 75) dist["Good (75-89%)"]++;
+          else if (s.performance >= 60) dist["Average (60-74%)"]++;
+          else dist["Needs Improvement (<60%)"]++;
+        });
+        return dist;
+      }
+
+      function getActivityAverages(students) {
+        if (!students.length)
+          return { projects: 0, quizScore: 0, assignments: 0, attendance: 0 };
+        const totals = students.reduce(
+          (acc, s) => {
+            let quizScoreRaw = s.performance * 0.6 + s.assignments * 0.4;
+            const quizScore = Math.min(100, Math.round(quizScoreRaw));
+            acc.projects += s.projects;
+            acc.quizScore += quizScore;
+            acc.assignments += s.assignments;
+            acc.attendance += s.attendance;
+            return acc;
+          },
+          { projects: 0, quizScore: 0, assignments: 0, attendance: 0 },
+        );
+        const len = students.length;
+        return {
+          projects: totals.projects / len,
+          quizScore: totals.quizScore / len,
+          assignments: totals.assignments / len,
+          attendance: totals.attendance / len,
+        };
+      }
+
+      function getEnrollmentByBranch(students) {
+        const map = {
+          "Downtown Branch": 0,
+          "Northside Campus": 0,
+          "West End Hub": 0,
+        };
+        students.forEach((s) => {
+          if (map[s.branch] !== undefined) map[s.branch]++;
+        });
+        return [
+          map["Downtown Branch"],
+          map["Northside Campus"],
+          map["West End Hub"],
+        ];
+      }
+
+      function destroyCharts() {
+        if (branchChart) {
+          branchChart.destroy();
+          branchChart = null;
+        }
+        if (staffChart) {
+          staffChart.destroy();
+          staffChart = null;
+        }
+        if (revenueChart) {
+          revenueChart.destroy();
+          revenueChart = null;
+        }
+        if (studentPerfChart) {
+          studentPerfChart.destroy();
+          studentPerfChart = null;
+        }
+        if (activityChart) {
+          activityChart.destroy();
+          activityChart = null;
+        }
+        if (enrollmentChart) {
+          enrollmentChart.destroy();
+          enrollmentChart = null;
+        }
+      }
+
+      // render all charts
+      function initAllCharts() {
+        destroyCharts();
+        const filteredAcademic = getFilteredAcademicData(currentFilter);
+        const filteredRevenue = getFilteredRevenue(currentFilter);
+        const top5Staff = [...staffMaster]
+          .sort((a, b) => b.revenueContribution - a.revenueContribution)
+          .slice(0, 5);
+
+        // 1) Branch Revenue Chart (removed "(Pie)" text from heading in HTML, so chart title is clean)
+        const branchCtx = document
+          .getElementById("branchPieChart")
+          ?.getContext("2d");
+        if (branchCtx) {
+          branchChart = new Chart(branchCtx, {
+            type: "pie",
+            data: {
+              labels: branches,
+              datasets: [
+                {
+                  data: filteredRevenue,
+                  backgroundColor: ["#9bc4a0", "#e3b1c1", "#c2e0c0"],
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                tooltip: {
+                  callbacks: {
+                    label: (ctx) => `${ctx.label}: ${formatToWords(ctx.raw)}`,
+                  },
+                },
+              },
+            },
+          });
+        }
+
+        // 2) Staff pie
+        const staffCtx = document
+          .getElementById("staffPieChart")
+          ?.getContext("2d");
+        if (staffCtx) {
+          staffChart = new Chart(staffCtx, {
+            type: "pie",
+            data: {
+              labels: top5Staff.map((s) => s.name.split(" ")[0]),
+              datasets: [
+                {
+                  data: top5Staff.map((s) => s.revenueContribution),
+                  backgroundColor: [
+                    "#c9e4c5",
+                    "#f8d5e0",
+                    "#e0bbe4",
+                    "#b5d3e7",
+                    "#ffe0b5",
+                  ],
+                },
+              ],
+            },
+            options: { responsive: true },
+          });
+        }
+
+        // 3) Revenue distribution pie
+        const revCtx = document
+          .getElementById("revenuePieChart")
+          ?.getContext("2d");
+        if (revCtx) {
+          revenueChart = new Chart(revCtx, {
+            type: "pie",
+            data: {
+              labels: branches,
+              datasets: [
+                {
+                  data: filteredRevenue,
+                  backgroundColor: ["#a8e6cf", "#ffd3b5", "#ffaaa5"],
+                },
+              ],
+            },
+            options: { responsive: true },
+          });
+        }
+
+        // 4) Student performance distribution
+        const perfDist = getPerformanceDistribution(filteredAcademic);
+        const perfCtx = document
+          .getElementById("studentPerfChart")
+          ?.getContext("2d");
+        if (perfCtx) {
+          studentPerfChart = new Chart(perfCtx, {
+            type: "pie",
+            data: {
+              labels: Object.keys(perfDist),
+              datasets: [
+                {
+                  data: Object.values(perfDist),
+                  backgroundColor: ["#4caf50", "#ff9800", "#ffc107", "#f44336"],
+                },
+              ],
+            },
+            options: { responsive: true },
+          });
+        }
+
+        // 5) Activity Metrics
+        const actAvg = getActivityAverages(filteredAcademic);
+        const actCtx = document
+          .getElementById("activityBarChart")
+          ?.getContext("2d");
+        if (actCtx) {
+          activityChart = new Chart(actCtx, {
+            type: "bar",
+            data: {
+              labels: [
+                "Projects (count)",
+                "Quiz Score (%)",
+                "Assignments (%)",
+                "Attendance (%)",
+              ],
+              datasets: [
+                {
+                  label: "Average Metrics",
+                  data: [
+                    actAvg.projects,
+                    actAvg.quizScore,
+                    actAvg.assignments,
+                    actAvg.attendance,
+                  ],
+                  backgroundColor: ["#80cbc4", "#ffb74d", "#81c784", "#ba68c8"],
+                  borderRadius: 10,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 100,
+                  title: { display: true, text: "Value" },
+                },
+              },
+              plugins: {
+                tooltip: {
+                  callbacks: { label: (ctx) => `${ctx.raw.toFixed(1)}` },
+                },
+              },
+            },
+          });
+        }
+
+        // 6) Enrollment chart
+        const enrollData = getEnrollmentByBranch(filteredAcademic);
+        const enrollCtx = document
+          .getElementById("enrollmentBarChart")
+          ?.getContext("2d");
+        if (enrollCtx) {
+          enrollmentChart = new Chart(enrollCtx, {
+            type: "bar",
+            data: {
+              labels: branches,
+              datasets: [
+                {
+                  label: "Enrolled Students",
+                  data: enrollData,
+                  backgroundColor: "#e6a0b7",
+                  borderRadius: 14,
+                  barPercentage: 0.65,
+                  categoryPercentage: 0.8,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                tooltip: {
+                  callbacks: { label: (ctx) => `${ctx.raw} students` },
+                },
+                legend: { position: "top" },
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  title: { display: true, text: "Number of Students" },
+                  grid: { color: "#f0e0e6" },
+                },
+                x: {
+                  title: { display: true, text: "Campus / Branch" },
+                  ticks: { font: { weight: 500 } },
+                },
+              },
+            },
+          });
+        }
+      }
+
+      // render stats and filter buttons
+      function renderUI() {
+        const filteredAcademic = getFilteredAcademicData(currentFilter);
+        const filteredRevenue = getFilteredRevenue(currentFilter);
+        const totalRev = filteredRevenue.reduce((a, b) => a + b, 0);
+
+        let converted = convertedLeadsTotal;
+        let pending = pendingLeadsTotal;
+        if (currentFilter === "today") {
+          converted = Math.floor(convertedLeadsTotal * 0.25);
+          pending = Math.floor(pendingLeadsTotal * 0.2);
+        } else if (currentFilter === "week") {
+          converted = Math.floor(convertedLeadsTotal * 0.5);
+          pending = Math.floor(pendingLeadsTotal * 0.5);
+        }
+
+        // stats grid
+        document.getElementById("statsGrid").innerHTML = `
+      <div class="stat-card"><h3><i class="fas fa-user-graduate"></i> All Students</h3><div class="stat-number">${filteredAcademic.length}</div></div>
+      <div class="stat-card"><h3><i class="fas fa-check-circle"></i> Converted</h3><div class="stat-number">${converted}</div></div>
+      <div class="stat-card"><h3><i class="fas fa-hourglass-half"></i> Pending Leads</h3><div class="stat-number">${pending}</div></div>
+      <div class="stat-card"><h3><i class="fas fa-chart-line"></i> Total Revenue</h3><div class="stat-number">${formatToWords(totalRev)}</div></div>
+    `;
+
+        // Revenue section - REMOVED "(Pie)" text from Branch Revenue heading
+        document.getElementById("revenueCharts").innerHTML = `
+      <div class="chart-card"><h3><i class="fas fa-building"></i> Branch Revenue</h3><canvas id="branchPieChart"></canvas></div>
+      <div class="chart-card"><h3><i class="fas fa-user-tie"></i> Top 5 Staff Contribution</h3><canvas id="staffPieChart"></canvas></div>
+      <div class="chart-card"><h3><i class="fas fa-chart-pie"></i> Revenue Distribution</h3><canvas id="revenuePieChart"></canvas></div>
+    `;
+
+        // Student performance section
+        document.getElementById("studentCharts").innerHTML = `
+      <div class="chart-card"><h3><i class="fas fa-chart-simple"></i> Performance Distribution</h3><canvas id="studentPerfChart"></canvas></div>
+      <div class="chart-card"><h3><i class="fas fa-chart-line"></i> Activity Metrics (Projects, Quiz, Assignments, Attendance)</h3><canvas id="activityBarChart"></canvas></div>
+    `;
+
+        // Filter buttons
+        const filterBarHtml = ["today", "week", "month"]
+          .map(
+            (f) =>
+              `<button class="filter-btn ${currentFilter === f ? "active" : ""}" data-filter="${f}">${f === "today" ? "Today" : f === "week" ? "This Week" : "This Month"}</button>`,
+          )
+          .join("");
+        document.getElementById("filterBar").innerHTML = filterBarHtml;
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.onclick = () => {
+            currentFilter = btn.getAttribute("data-filter");
+            renderUI();
+            initAllCharts();
+          };
+        });
+
+        initAllCharts();
+      }
+
+      // live clock
+      function updateDateTime() {
+        const now = new Date();
+        const dateTimeStr = `<i class="far fa-calendar-alt"></i> ${now.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })} | <i class="far fa-clock"></i> ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+        const dateElem = document.getElementById("liveDateTime");
+        if (dateElem) dateElem.innerHTML = dateTimeStr;
+      }
+
+      // logout demo
+      document.getElementById("logoutBtn")?.addEventListener("click", () => {
+        alert("Logged out! (Demo session closed)");
+      });
+
+      // initial render
+      renderUI();
+      setInterval(updateDateTime, 1000);
+      updateDateTime();
+    </script>
+
+    <!-- Bootstrap JS Bundle (for optional interactions, but not strictly needed) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

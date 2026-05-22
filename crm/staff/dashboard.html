@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Staff CRM</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #fff9fa 0%,
+          #fff0f5 25%,
+          #f0fff0 50%,
+          #e8f5e9 75%,
+          #e0f2e0 100%
+        );
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        color: #1e293b;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        background: linear-gradient(145deg, #ffffff 0%, #fafafa 100%);
+        color: #1e293b;
+        padding: 20px 0;
+        overflow-y: auto;
+        z-index: 1000;
+        box-shadow: 2px 0 20px rgba(255, 182, 193, 0.15);
+        border-right: 1px solid #ffe6eb;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar-header {
+        padding: 0 24px 24px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .sidebar-header h3 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ff6b8b, #6b9b6b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .user-info {
+        padding: 20px 24px;
+        border-bottom: 1px solid #ffe6eb;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(145deg, #ffb6c7, #b4e0b4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e293b;
+        font-size: 24px;
+        box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+      }
+
+      .user-details {
+        flex: 1;
+      }
+
+      .user-name {
+        font-weight: 700;
+        color: #1e293b;
+        font-size: 16px;
+      }
+
+      .user-id {
+        font-size: 12px;
+        color: #ff6b8b;
+        font-weight: 600;
+      }
+
+      .nav-links-container {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .nav-link {
+        color: #334155;
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: all 0.2s;
+        cursor: pointer;
+        border-left: 4px solid transparent;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: #fff1f3;
+        color: #ff6b8b;
+        border-left-color: #ff6b8b;
+      }
+
+      .nav-link i {
+        width: 22px;
+        font-size: 18px;
+        color: #6b9b6b;
+      }
+
+      .nav-link:hover i,
+      .nav-link.active i {
+        color: #ff6b8b;
+      }
+
+      .main-content {
+        margin-left: 280px;
+        padding: 20px;
+      }
+
+      .top-bar {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        padding: 15px 25px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(255, 182, 193, 0.15);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #ffe6eb;
+      }
+
+      .staff-info h4 {
+        margin: 0;
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      .staff-info span {
+        color: #6b9b6b;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .logout-btn {
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1.5px solid #ffd9e0;
+        padding: 8px 22px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .logout-btn:hover {
+        background: #fff1f3;
+        border-color: #ff6b8b;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+      }
+
+      .stat-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(5px);
+        padding: 24px;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(255, 182, 193, 0.1);
+        transition: all 0.2s;
+        border-left: 4px solid;
+        border: 1px solid #ffe6eb;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+
+      .stat-card.commitment {
+        border-left-color: #6b9b6b;
+      }
+      .stat-card.lead {
+        border-left-color: #ff6b8b;
+      }
+      .stat-card.pending {
+        border-left-color: #98fb98;
+      }
+      .stat-card.registered {
+        border-left-color: #3cb371;
+      }
+      .stat-card.rejected {
+        border-left-color: #ffb6c1;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(255, 107, 139, 0.15);
+        background: #ffffff;
+      }
+
+      .stat-value {
+        font-size: 34px;
+        font-weight: 700;
+        color: #1e293b;
+        line-height: 1.2;
+        margin-bottom: 6px;
+      }
+
+      .stat-label {
+        color: #475569;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .section-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(5px);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(107, 155, 107, 0.1);
+        border: 1px solid #e6f3e6;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      .card-header h5 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0;
+      }
+
+      .card-header h5 i {
+        margin-right: 10px;
+        color: #ff6b8b;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1.5px solid #ffe6eb;
+        border-radius: 12px;
+        font-size: 14px;
+        background: #ffffff;
+        color: #1e293b;
+        transition: all 0.2s;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: #ffb6c7;
+        box-shadow: 0 0 0 3px rgba(255, 182, 199, 0.2);
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 40px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 600;
+      }
+
+      .btn-success {
+        background: #6b9b6b;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background: #5a835a;
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: #ff6b8b;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #ff4d6d;
+        transform: scale(0.98);
+      }
+
+      .btn-danger {
+        background: #dc3545;
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background: #bb2d3b;
+        transform: scale(0.98);
+      }
+
+      .btn-warning {
+        background: #ffc107;
+        color: #1e293b;
+      }
+
+      .btn-warning:hover {
+        background: #e0a800;
+        transform: scale(0.98);
+      }
+
+      .search-box {
+        margin-bottom: 15px;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 14px 20px;
+        border: 1.5px solid #ffe6eb;
+        border-radius: 40px;
+        font-size: 14px;
+        background: #ffffff;
+        color: #1e293b;
+      }
+
+      .search-box input:focus {
+        outline: none;
+        border-color: #ffb6c7;
+      }
+
+      .table-responsive {
+        overflow-x: auto;
+        border-radius: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #fff5f7;
+        padding: 16px 20px;
+        text-align: left;
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 13px;
+        border-bottom: 1px solid #ffe6eb;
+      }
+
+      td {
+        padding: 16px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      tr:hover {
+        background: #fffafb;
+      }
+
+      .action-btn {
+        padding: 6px 12px;
+        margin: 0 4px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .action-btn.view {
+        background: #e6f3ff;
+        color: #2c7da0;
+      }
+
+      .action-btn.edit {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      .action-btn.delete {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      .action-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(0.95);
+      }
+
+      .mobile-toggle {
+        display: none;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1001;
+        background: #ffffff;
+        color: #ff6b8b;
+        border: 1px solid #ffd9e0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          position: fixed;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+        }
+
+        .mobile-toggle {
+          display: block;
+        }
+      }
+
+      .badge {
+        padding: 6px 12px;
+        border-radius: 40px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .badge-primary {
+        background: #fff1f3;
+        color: #ff6b8b;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="mobile-toggle" id="sidebarToggle">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>Staff CRM</h3>
+      </div>
+
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="user-details">
+          <div class="user-name">Loading...</div>
+          <div class="user-id">Loading...</div>
+        </div>
+      </div>
+
+      <div class="nav-links-container">
+        <nav>
+          <a href="dashboard.html" class="nav-link active">
+            <i class="fas fa-home"></i> Dashboard
+          </a>
+          <a href="attendance.html" class="nav-link">
+            <i class="fas fa-calendar-check"></i> Staff Attendance
+          </a>
+          <a href="commitment.html" class="nav-link">
+            <i class="fas fa-clock"></i> Commitments
+          </a>
+          <a href="lead.html" class="nav-link">
+            <i class="fas fa-chart-line"></i> Lead Generate
+          </a>
+          <a href="registered.html" class="nav-link">
+            <i class="fas fa-user-graduate"></i> Registered
+          </a>
+          <a href="pending.html" class="nav-link">
+            <i class="fas fa-hourglass-half"></i> Pending
+          </a>
+          <a href="rejected.html" class="nav-link">
+            <i class="fas fa-times-circle"></i> Rejected
+          </a>
+          <a href="courses.html" class="nav-link">
+            <i class="fas fa-book"></i> Courses
+          </a>
+          <a href="trainers.html" class="nav-link">
+            <i class="fas fa-chalkboard-teacher"></i> Trainers
+          </a>
+          <a href="payment.html" class="nav-link">
+            <i class="fas fa-credit-card"></i> Payment Details
+          </a>
+          <a href="reports.html" class="nav-link">
+            <i class="fas fa-file-alt"></i> View Reports
+          </a>
+          <a href="support.html" class="nav-link">
+            <i class="fab fa-whatsapp"></i> Admin Support
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="staff-info">
+          <h4>Welcome, <span id="staffName">Sarah Johnson</span></h4>
+          <span
+            ><i class="far fa-calendar-alt"></i> <span id="currentDate"></span
+          ></span>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div class="stats-grid">
+        <a href="commitment.html" class="stat-card commitment">
+          <div class="stat-value" id="statCommitment">0</div>
+          <div class="stat-label">Commitments</div>
+        </a>
+        <a href="lead.html" class="stat-card lead">
+          <div class="stat-value" id="statLeads">0</div>
+          <div class="stat-label">Active Leads</div>
+        </a>
+        <a href="pending.html" class="stat-card pending">
+          <div class="stat-value" id="statPending">0</div>
+          <div class="stat-label">Pending Tasks</div>
+        </a>
+        <a href="registered.html" class="stat-card registered">
+          <div class="stat-value" id="statRegistered">0</div>
+          <div class="stat-label">Registered</div>
+        </a>
+        <a href="rejected.html" class="stat-card rejected">
+          <div class="stat-value" id="statRejected">0</div>
+          <div class="stat-label">Rejected</div>
+        </a>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="row">
+        <div class="section-card">
+          <div class="card-header">
+            <h5><i class="fas fa-plus-circle"></i> Quick Add Lead</h5>
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              class="form-control"
+              id="quickLeadName"
+              placeholder="Student Name"
+            />
+          </div>
+          <div class="form-group">
+            <select class="form-control" id="quickLeadCourse">
+              <option value="">Select Course</option>
+              <option value="Web Development">Web Development</option>
+              <option value="Data Science">Data Science</option>
+              <option value="UI/UX Design">UI/UX Design</option>
+              <option value="Mobile Development">Mobile Development</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              class="form-control"
+              id="quickLeadKnowledge"
+              placeholder="Knowledge Level"
+            />
+          </div>
+          <div class="form-group">
+            <input
+              type="email"
+              class="form-control"
+              id="quickLeadEmail"
+              placeholder="Email"
+            />
+          </div>
+          <div class="form-group">
+            <input
+              type="tel"
+              class="form-control"
+              id="quickLeadPhone"
+              placeholder="Phone"
+            />
+          </div>
+          <button class="btn btn-success" onclick="quickAddLead()">
+            Add Lead
+          </button>
+        </div>
+
+        <div class="section-card">
+          <div class="card-header">
+            <h5><i class="fas fa-search"></i> Search Students</h5>
+          </div>
+          <div class="search-box">
+            <input
+              type="text"
+              id="globalSearch"
+              placeholder="Search by name or course..."
+            />
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Course</th>
+                  <th style="min-width: 180px">Action</th>
+                </tr>
+              </thead>
+              <tbody id="searchResults"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Student Modal -->
+    <div
+      id="viewStudentModal"
+      class="modal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 182, 193, 0.3);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        class="modal-content"
+        style="
+          background: #ffffff;
+          padding: 28px;
+          border-radius: 28px;
+          width: 90%;
+          max-width: 600px;
+          max-height: 90vh;
+          overflow-y: auto;
+          border: 2px solid #ffe6eb;
+          box-shadow: 0 20px 60px rgba(255, 107, 139, 0.15);
+        "
+      >
+        <div
+          class="modal-header"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #ffe6eb;
+          "
+        >
+          <h3
+            style="margin: 0; color: #1e293b; font-size: 22px; font-weight: 600"
+          >
+            Student Details
+          </h3>
+          <button
+            class="close-btn"
+            onclick="closeModal('viewStudentModal')"
+            style="
+              background: none;
+              border: none;
+              font-size: 28px;
+              cursor: pointer;
+              color: #94a3b8;
+            "
+          >
+            &times;
+          </button>
+        </div>
+        <div class="student-details-form" id="viewStudentDetails"></div>
+        <button
+          class="btn btn-primary"
+          onclick="closeModal('viewStudentModal')"
+          style="
+            margin-top: 16px;
+            width: 100%;
+            background: #ff6b8b;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 24px;
+            font-weight: 600;
+          "
+        >
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div
+      id="editStudentModal"
+      class="modal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 182, 193, 0.3);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        class="modal-content"
+        style="
+          background: #ffffff;
+          padding: 28px;
+          border-radius: 28px;
+          width: 90%;
+          max-width: 700px;
+          max-height: 90vh;
+          overflow-y: auto;
+          border: 2px solid #ffe6eb;
+          box-shadow: 0 20px 60px rgba(255, 107, 139, 0.15);
+        "
+      >
+        <div
+          class="modal-header"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #ffe6eb;
+          "
+        >
+          <h3
+            style="margin: 0; color: #1e293b; font-size: 22px; font-weight: 600"
+          >
+            Edit Student
+          </h3>
+          <button
+            class="close-btn"
+            onclick="closeModal('editStudentModal')"
+            style="
+              background: none;
+              border: none;
+              font-size: 28px;
+              cursor: pointer;
+              color: #94a3b8;
+            "
+          >
+            &times;
+          </button>
+        </div>
+        <form id="editStudentForm">
+          <input type="hidden" id="editStudentId" />
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  color: #334155;
+                  font-weight: 600;
+                "
+                >Full Name *</label
+              >
+              <input type="text" class="form-control" id="editName" required />
+            </div>
+            <div class="form-group">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  color: #334155;
+                  font-weight: 600;
+                "
+                >Course *</label
+              >
+              <select class="form-control" id="editCourse" required>
+                <option value="Web Development">Web Development</option>
+                <option value="Data Science">Data Science</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Mobile Development">Mobile Development</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  color: #334155;
+                  font-weight: 600;
+                "
+                >Phone *</label
+              >
+              <input type="tel" class="form-control" id="editPhone" required />
+            </div>
+            <div class="form-group">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  color: #334155;
+                  font-weight: 600;
+                "
+                >Email</label
+              >
+              <input type="email" class="form-control" id="editEmail" />
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  color: #334155;
+                  font-weight: 600;
+                "
+                >Knowledge Level</label
+              >
+              <select class="form-control" id="editKnowledge">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  color: #334155;
+                  font-weight: 600;
+                "
+                >Status</label
+              >
+              <select class="form-control" id="editStatus">
+                <option value="lead">Lead</option>
+                <option value="pending">Pending</option>
+                <option value="registered">Registered</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  color: #334155;
+                  font-weight: 600;
+                "
+                >Source</label
+              >
+              <input type="text" class="form-control" id="editSource" />
+            </div>
+            <div class="form-group">
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  color: #334155;
+                  font-weight: 600;
+                "
+                >Date of Birth</label
+              >
+              <input type="date" class="form-control" id="editDob" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label
+              style="
+                display: block;
+                margin-bottom: 6px;
+                color: #334155;
+                font-weight: 600;
+              "
+              >Address</label
+            >
+            <textarea class="form-control" id="editAddress" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label
+              style="
+                display: block;
+                margin-bottom: 6px;
+                color: #334155;
+                font-weight: 600;
+              "
+              >Qualification</label
+            >
+            <input type="text" class="form-control" id="editQualification" />
+          </div>
+        </form>
+        <div style="display: flex; gap: 10px; margin-top: 20px">
+          <button
+            class="btn btn-success"
+            onclick="saveStudentChanges()"
+            style="flex: 2"
+          >
+            Save Changes
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="closeModal('editStudentModal')"
+            style="flex: 1"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div
+      id="deleteConfirmModal"
+      class="modal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 182, 193, 0.3);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        class="modal-content"
+        style="
+          background: #ffffff;
+          padding: 28px;
+          border-radius: 28px;
+          width: 90%;
+          max-width: 400px;
+          border: 2px solid #ffe6eb;
+          box-shadow: 0 20px 60px rgba(255, 107, 139, 0.15);
+          text-align: center;
+        "
+      >
+        <i
+          class="fas fa-exclamation-triangle"
+          style="font-size: 48px; color: #dc3545; margin-bottom: 16px"
+        ></i>
+        <h3 style="margin: 0 0 10px 0; color: #1e293b; font-size: 20px">
+          Confirm Delete
+        </h3>
+        <p
+          style="color: #475569; margin-bottom: 20px"
+          id="deleteStudentName"
+        ></p>
+        <div style="display: flex; gap: 10px">
+          <button
+            class="btn btn-danger"
+            onclick="confirmDelete()"
+            style="flex: 1"
+          >
+            Delete
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="closeModal('deleteConfirmModal')"
+            style="flex: 1"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sample Data
+      let students = [
+        {
+          id: "STU001",
+          name: "Alice Johnson",
+          course: "Web Development",
+          phone: "123-456-7890",
+          email: "alice@email.com",
+          knowledge: "Beginner",
+          status: "lead",
+          source: "Website",
+          address: "123 Main St",
+          dob: "1995-05-15",
+          qualification: "Bachelor's",
+        },
+        {
+          id: "STU002",
+          name: "Bob Smith",
+          course: "Data Science",
+          phone: "123-456-7891",
+          email: "bob@email.com",
+          knowledge: "Intermediate",
+          status: "pending",
+          source: "Referral",
+          address: "456 Oak Ave",
+          dob: "1994-08-22",
+          qualification: "Master's",
+        },
+        {
+          id: "STU003",
+          name: "Carol White",
+          course: "UI/UX Design",
+          phone: "123-456-7892",
+          email: "carol@email.com",
+          knowledge: "Advanced",
+          status: "registered",
+          source: "Walk-in",
+          address: "789 Pine Rd",
+          dob: "1993-11-10",
+          qualification: "Bachelor's",
+        },
+        {
+          id: "STU004",
+          name: "David Brown",
+          course: "Mobile Development",
+          phone: "123-456-7893",
+          email: "david@email.com",
+          knowledge: "Beginner",
+          status: "lead",
+          source: "Social Media",
+          address: "321 Elm St",
+          dob: "1996-02-28",
+          qualification: "Associate",
+        },
+        {
+          id: "STU005",
+          name: "Eva Green",
+          course: "Cloud Computing",
+          phone: "123-456-7894",
+          email: "eva@email.com",
+          knowledge: "Intermediate",
+          status: "rejected",
+          source: "Website",
+          address: "654 Cedar Ln",
+          dob: "1992-09-03",
+          qualification: "Bachelor's",
+        },
+        {
+          id: "STU006",
+          name: "Frank Miller",
+          course: "Web Development",
+          phone: "123-456-7895",
+          email: "frank@email.com",
+          knowledge: "Advanced",
+          status: "lead",
+          source: "Referral",
+          address: "987 Birch Dr",
+          dob: "1991-12-17",
+          qualification: "Master's",
+        },
+        {
+          id: "STU007",
+          name: "Grace Lee",
+          course: "Data Science",
+          phone: "123-456-7896",
+          email: "grace@email.com",
+          knowledge: "Intermediate",
+          status: "registered",
+          source: "Walk-in",
+          address: "147 Spruce Way",
+          dob: "1995-07-08",
+          qualification: "Bachelor's",
+        },
+        {
+          id: "STU008",
+          name: "Henry Wilson",
+          course: "UI/UX Design",
+          phone: "123-456-7897",
+          email: "henry@email.com",
+          knowledge: "Beginner",
+          status: "pending",
+          source: "Social Media",
+          address: "258 Willow Ct",
+          dob: "1994-04-19",
+          qualification: "Associate",
+        },
+      ];
+
+      let commitments = [
+        {
+          student: "Alice Johnson",
+          type: "Course Demo",
+          datetime: "2026-03-09T10:00",
+          status: "pending",
+        },
+        {
+          student: "Bob Smith",
+          type: "Fee Payment",
+          datetime: "2026-03-09T14:30",
+          status: "pending",
+        },
+        {
+          student: "Carol White",
+          type: "Document Submission",
+          datetime: "2026-03-09T11:00",
+          status: "completed",
+        },
+      ];
+
+      let pendingTasks = [
+        {
+          student: "David Brown",
+          task: "Course Material",
+          dueDate: "2026-03-10",
+          priority: "High",
+          status: "pending",
+        },
+        {
+          student: "Eva Green",
+          task: "Document Verification",
+          dueDate: "2026-03-09",
+          priority: "High",
+          status: "pending",
+        },
+        {
+          student: "Frank Miller",
+          task: "Demo Session",
+          dueDate: "2026-03-11",
+          priority: "Medium",
+          status: "pending",
+        },
+      ];
+
+      let rejectedStudents = [
+        {
+          name: "Eva Green",
+          course: "Cloud Computing",
+          reason: "Incomplete documents",
+          date: "2026-03-05",
+        },
+        {
+          name: "Henry Adams",
+          course: "Web Development",
+          reason: "Eligibility criteria",
+          date: "2026-03-06",
+        },
+        {
+          name: "Iris Chen",
+          course: "Data Science",
+          reason: "Background verification",
+          date: "2026-03-07",
+        },
+      ];
+
+      let studentToDelete = null;
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        loadUserInfo();
+        updateDateTime();
+        updateStats();
+        globalSearch();
+
+        document
+          .getElementById("globalSearch")
+          ?.addEventListener("keyup", globalSearch);
+      });
+
+      function loadUserInfo() {
+        let staffInfo = localStorage.getItem("loggedInStaff");
+        if (staffInfo) {
+          let staff = JSON.parse(staffInfo);
+          document.querySelector(".user-name").textContent = staff.name;
+          document.querySelector(".user-id").textContent =
+            `Staff ID: ${staff.id}`;
+          document.getElementById("staffName").textContent = staff.name;
+        } else {
+          window.location.href = "index.html";
+        }
+      }
+
+      function updateDateTime() {
+        let now = new Date();
+        document.getElementById("currentDate").textContent =
+          now.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+      }
+
+      function updateStats() {
+        document.getElementById("statCommitment").textContent =
+          commitments.length;
+        document.getElementById("statLeads").textContent = students.filter(
+          (s) => s.status === "lead",
+        ).length;
+        document.getElementById("statPending").textContent =
+          pendingTasks.length;
+        document.getElementById("statRegistered").textContent = students.filter(
+          (s) => s.status === "registered",
+        ).length;
+        document.getElementById("statRejected").textContent =
+          rejectedStudents.length;
+      }
+
+      function globalSearch() {
+        let searchTerm =
+          document.getElementById("globalSearch")?.value?.toLowerCase() || "";
+        let tbody = document.getElementById("searchResults");
+        if (!tbody) return;
+
+        tbody.innerHTML = "";
+
+        let allStudents = students.filter(
+          (s) =>
+            s.name.toLowerCase().includes(searchTerm) ||
+            s.course.toLowerCase().includes(searchTerm),
+        );
+
+        allStudents.slice(0, 5).forEach((student) => {
+          let row = tbody.insertRow();
+          row.innerHTML = `
+            <td>${student.name}</td>
+            <td>${student.course}</td>
+            <td>
+              <button class="action-btn view" onclick="viewStudent('${student.id}')" title="View">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="action-btn edit" onclick="editStudent('${student.id}')" title="Edit">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="action-btn delete" onclick="deleteStudent('${student.id}')" title="Delete">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          `;
+        });
+      }
+
+      function viewStudent(studentId) {
+        let student = students.find((s) => s.id === studentId);
+        if (student) {
+          let detailsDiv = document.getElementById("viewStudentDetails");
+          detailsDiv.innerHTML = `
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+              <div class="form-group">
+                <label style="display: block; margin-bottom: 6px; color: #334155; font-weight: 600;">Full Name:</label>
+                <input type="text" class="form-control" value="${student.name}" readonly>
+              </div>
+              <div class="form-group">
+                <label style="display: block; margin-bottom: 6px; color: #334155; font-weight: 600;">Course:</label>
+                <input type="text" class="form-control" value="${student.course}" readonly>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+              <div class="form-group">
+                <label style="display: block; margin-bottom: 6px; color: #334155; font-weight: 600;">Phone:</label>
+                <input type="text" class="form-control" value="${student.phone}" readonly>
+              </div>
+              <div class="form-group">
+                <label style="display: block; margin-bottom: 6px; color: #334155; font-weight: 600;">Email:</label>
+                <input type="email" class="form-control" value="${student.email || "N/A"}" readonly>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+              <div class="form-group">
+                <label style="display: block; margin-bottom: 6px; color: #334155; font-weight: 600;">Knowledge Level:</label>
+                <input type="text" class="form-control" value="${student.knowledge || "N/A"}" readonly>
+              </div>
+              <div class="form-group">
+                <label style="display: block; margin-bottom: 6px; color: #334155; font-weight: 600;">Status:</label>
+                <input type="text" class="form-control" value="${student.status}" readonly>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+              <div class="form-group">
+                <label style="display: block; margin-bottom: 6px; color: #334155; font-weight: 600;">Source:</label>
+                <input type="text" class="form-control" value="${student.source || "N/A"}" readonly>
+              </div>
+              <div class="form-group">
+                <label style="display: block; margin-bottom: 6px; color: #334155; font-weight: 600;">Date of Birth:</label>
+                <input type="text" class="form-control" value="${student.dob || "N/A"}" readonly>
+              </div>
+            </div>
+            <div class="form-group">
+              <label style="display: block; margin-bottom: 6px; color: #334155; font-weight: 600;">Address:</label>
+              <textarea class="form-control" rows="2" readonly>${student.address || "N/A"}</textarea>
+            </div>
+            <div class="form-group">
+              <label style="display: block; margin-bottom: 6px; color: #334155; font-weight: 600;">Qualification:</label>
+              <input type="text" class="form-control" value="${student.qualification || "N/A"}" readonly>
+            </div>
+          `;
+          document.getElementById("viewStudentModal").style.display = "flex";
+        }
+      }
+
+      function editStudent(studentId) {
+        let student = students.find((s) => s.id === studentId);
+        if (student) {
+          document.getElementById("editStudentId").value = student.id;
+          document.getElementById("editName").value = student.name;
+          document.getElementById("editCourse").value = student.course;
+          document.getElementById("editPhone").value = student.phone;
+          document.getElementById("editEmail").value = student.email || "";
+          document.getElementById("editKnowledge").value =
+            student.knowledge || "Beginner";
+          document.getElementById("editStatus").value = student.status;
+          document.getElementById("editSource").value = student.source || "";
+          document.getElementById("editDob").value = student.dob || "";
+          document.getElementById("editAddress").value = student.address || "";
+          document.getElementById("editQualification").value =
+            student.qualification || "";
+
+          document.getElementById("editStudentModal").style.display = "flex";
+        }
+      }
+
+      function saveStudentChanges() {
+        let studentId = document.getElementById("editStudentId").value;
+        let studentIndex = students.findIndex((s) => s.id === studentId);
+
+        if (studentIndex !== -1) {
+          students[studentIndex] = {
+            ...students[studentIndex],
+            name: document.getElementById("editName").value,
+            course: document.getElementById("editCourse").value,
+            phone: document.getElementById("editPhone").value,
+            email: document.getElementById("editEmail").value,
+            knowledge: document.getElementById("editKnowledge").value,
+            status: document.getElementById("editStatus").value,
+            source: document.getElementById("editSource").value,
+            dob: document.getElementById("editDob").value,
+            address: document.getElementById("editAddress").value,
+            qualification: document.getElementById("editQualification").value,
+          };
+
+          closeModal("editStudentModal");
+          globalSearch();
+          updateStats();
+          alert("Student updated successfully!");
+        }
+      }
+
+      function deleteStudent(studentId) {
+        let student = students.find((s) => s.id === studentId);
+        if (student) {
+          studentToDelete = studentId;
+          document.getElementById("deleteStudentName").textContent =
+            `Are you sure you want to delete "${student.name}"?`;
+          document.getElementById("deleteConfirmModal").style.display = "flex";
+        }
+      }
+
+      function confirmDelete() {
+        if (studentToDelete) {
+          students = students.filter((s) => s.id !== studentToDelete);
+          closeModal("deleteConfirmModal");
+          globalSearch();
+          updateStats();
+          alert("Student deleted successfully!");
+          studentToDelete = null;
+        }
+      }
+
+      function quickAddLead() {
+        let name = document.getElementById("quickLeadName").value;
+        let course = document.getElementById("quickLeadCourse").value;
+        let knowledge = document.getElementById("quickLeadKnowledge").value;
+        let email = document.getElementById("quickLeadEmail").value;
+        let phone = document.getElementById("quickLeadPhone").value;
+
+        if (name && course && phone) {
+          let newLead = {
+            id:
+              "STU" +
+              Math.floor(Math.random() * 1000)
+                .toString()
+                .padStart(3, "0"),
+            name: name,
+            course: course,
+            knowledge: knowledge,
+            email: email,
+            phone: phone,
+            status: "lead",
+            source: "Quick Add",
+            address: "",
+            dob: "",
+            qualification: "",
+          };
+
+          students.push(newLead);
+          updateStats();
+          globalSearch();
+
+          document.getElementById("quickLeadName").value = "";
+          document.getElementById("quickLeadCourse").value = "";
+          document.getElementById("quickLeadKnowledge").value = "";
+          document.getElementById("quickLeadEmail").value = "";
+          document.getElementById("quickLeadPhone").value = "";
+
+          alert("Lead added successfully");
+        } else {
+          alert("Please fill required fields (Name, Course, Phone)");
+        }
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+      }
+
+      function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          localStorage.removeItem("loggedInStaff");
+          window.location.href = "index.html";
+        }
+      }
+
+      document
+        .getElementById("sidebarToggle")
+        ?.addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("active");
+        });
+
+      // Close modals when clicking outside
+      window.onclick = function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.style.display = "none";
+        }
+      };
+    </script>
+  </body>
+</html>
